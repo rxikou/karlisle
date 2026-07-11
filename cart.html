@@ -10,6 +10,7 @@
     <link href="https://fonts.googleapis.com/css2?family=League+Gothic&display=swap" rel="stylesheet">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
@@ -37,9 +38,52 @@
             </ul>
         </nav>
     </header>
-    <main style="padding: 80px 20px; text-align: center; font-family: 'Roboto Mono', monospace;">
-        <h1 style="font-family: 'League Gothic', sans-serif; font-size: 72px; margin: 0 0 16px;">Your Cart</h1>
-        <p>The cart is currently empty.</p>
+    <main class="cart-page">
+        <h1 class="cart-title">Your Cart</h1>
+        <div class="cart-container">
+            <div class="cart-items">
+                <div class="cart-item">
+                    <img src="https://medias.jeanpaulgaultier.com/cdn-cgi/image/width=360,quality=90,format=avif/medias/sys_master/images/h9f/hf9/9640695791646/9640695726110/9640695726110.png" alt="Le Male Elixir">
+                    <div class="cart-item-details">
+                        <h2>LE MALE ELIXIR</h2>
+                        <p>Jean Paul Gaultier</p>
+                        <p class="cart-item-price">Php 6399</p>
+                    </div>
+                    <div class="cart-item-actions">
+                        <input type="number" value="1" min="1" class="cart-quantity">
+                        <button class="remove-btn">REMOVE</button>
+                    </div>
+                </div>
+                <div class="cart-item">
+                    <img src="https://pinoyfragrance.com/cdn/shop/products/Maison-Martin-Margiela-Jazz-Club-EDT-1_1.jpg?v=1667741706" alt="Jazz Club">
+                    <div class="cart-item-details">
+                        <h2>JAZZ CLUB</h2>
+                        <p>Maison Margiela</p>
+                        <p class="cart-item-price">Php 5999</p>
+                    </div>
+                    <div class="cart-item-actions">
+                        <input type="number" value="1" min="1" class="cart-quantity">
+                        <button class="remove-btn">REMOVE</button>
+                    </div>
+                </div>
+            </div>
+            <div class="cart-summary">
+                <h2>Order Summary</h2>
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <span>Php 12398</span>
+                </div>
+                <div class="summary-row">
+                    <span>Shipping</span>
+                    <span>Free</span>
+                </div>
+                <div class="summary-row total-row">
+                    <span>Total</span>
+                    <span>Php 12398</span>
+                </div>
+                <button class="checkout-btn">PROCEED TO CHECKOUT</button>
+            </div>
+        </div>
     </main>
 </body>
 </html>
