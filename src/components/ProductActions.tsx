@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { useCartStore } from '@/store/cartStore';
 import { useUiStore } from '@/store/uiStore';
+import { MAX_QUANTITY } from '@/lib/limits';
 import Link from 'next/link';
 
 interface ProductActionsProps {
@@ -19,24 +20,25 @@ interface ProductActionsProps {
 
 export default function ProductActions({ product }: ProductActionsProps) {
   const [quantity, setQuantity] = useState(1);
-  const [selectedSize, setSelectedSize] = useState(product.size || '100ml Eau de Parfum');
   const [isAdding, setIsAdding] = useState(false);
   const addItem = useCartStore((state) => state.addItem);
   const showToast = useUiStore((state) => state.showToast);
+  const size = product.size || '100ml Eau de Parfum';
 
   const handleAddToCart = () => {
     setIsAdding(true);
-    for (let i = 0; i < quantity; i++) {
-      addItem({
+    addItem(
+      {
         id: product.id,
         slug: product.slug,
         name: product.name,
         brand: product.brand,
         price: product.price,
         imageUrl: product.imageUrl,
-        size: selectedSize,
-      });
-    }
+        size,
+      },
+      quantity
+    );
 
     showToast(`${product.name.toUpperCase()} (x${quantity})`, 'Added to your shopping bag');
     setTimeout(() => setIsAdding(false), 800);
@@ -45,23 +47,8 @@ export default function ProductActions({ product }: ProductActionsProps) {
   return (
     <div className="product-pdp-actions">
       <div className="size-selector-section">
-        <label className="action-label">BOTTLE SIZE & CONCENTRATION</label>
-        <div className="size-options">
-          <button
-            type="button"
-            className={`size-pill ${selectedSize === product.size ? 'active' : ''}`}
-            onClick={() => setSelectedSize(product.size || '100ml Eau de Parfum')}
-          >
-            {product.size || '100ml Full Bottle'}
-          </button>
-          <button
-            type="button"
-            className={`size-pill ${selectedSize === '2ml Discovery Vial' ? 'active' : ''}`}
-            onClick={() => setSelectedSize('2ml Discovery Vial')}
-          >
-            2ml Discovery Vial (Included Free)
-          </button>
-        </div>
+        <p className="action-label">BOTTLE SIZE & CONCENTRATION</p>
+        <p>{size}. A complimentary 2ml discovery vial comes with your order.</p>
       </div>
 
       <div className="pdp-buy-row">
@@ -76,7 +63,7 @@ export default function ProductActions({ product }: ProductActionsProps) {
           <span>{quantity}</span>
           <button
             type="button"
-            onClick={() => setQuantity((q) => q + 1)}
+            onClick={() => setQuantity((q) => Math.min(MAX_QUANTITY, q + 1))}
             aria-label="Increase quantity"
           >
             +
