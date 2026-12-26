@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>François Grégoire mockup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..500&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#16161a;--serif:'Bodoni Moda','Bodoni 72',Didot,'Times New Roman',serif;--sans:'Hanken Grotesk','Segoe UI',system-ui,sans-serif;--gut:max(16px,4vw);--ease:cubic-bezier(.65,0,.2,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip;transition:background-color .7s var(--ease),color .4s}
+body.swap,body.swap *{transition:none!important}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.04;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,4.2vw,56px)}h2{font-size:clamp(30px,3.6vw,48px)}h3{font-size:24px}
+h1:focus{outline:none}
+p{margin:0;max-width:62ch}
+a{color:inherit}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+svg{display:block}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600;border-radius:2px;transition:background-color .2s,color .2s}
+.btn:hover{background:transparent;color:var(--ink)}
+.btn.line{background:transparent;color:var(--ink)}.btn.line:hover{background:var(--ink);color:var(--bg)}
+.btn[disabled]{opacity:.5;pointer-events:none}
+.txt{background:none;border:0;padding:0;min-height:44px;text-decoration:underline;text-underline-offset:4px}
+
+/* header */
+header{position:relative;z-index:5;display:flex;align-items:center;gap:28px;padding:0 var(--gut);height:68px}
+header .logo{font:500 24px/1 var(--serif);text-decoration:none;margin-right:auto;white-space:nowrap}
+header nav{display:flex;gap:26px}
+header nav a,header .bag,#menu{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:500;background:none;border:0;padding:0;white-space:nowrap}
+header a:hover,header [aria-current]{text-decoration:underline;text-underline-offset:6px}
+#menu{display:none}
+
+/* the organ */
+.stage{position:relative;overflow:clip;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.stage.drag{cursor:grabbing}
+.stage>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.shelf{fill:color-mix(in srgb,var(--bg) 84%,var(--ink));transition:fill .7s var(--ease)}
+.vial{position:absolute;left:0;top:0;padding:0;border:0;background:none;text-align:center;will-change:transform}
+.vial svg{margin:0 auto;height:var(--vh);transition:transform .35s var(--ease),opacity .35s}
+.vial span{display:flex;align-items:center;justify-content:center;height:var(--rail);font-size:13px;line-height:1.1;font-weight:500;color:var(--ink)}
+.vial b{font-weight:500;padding:3px 7px;border-radius:2px;transition:background-color .25s,color .25s}
+.vial:hover svg{transform:translateY(-5%)}
+.vial.dim svg{opacity:.36}
+.vial[aria-pressed=true] svg{transform:translateY(-7%) scale(1.13);transform-origin:50% 100%;opacity:1}
+.vial[aria-pressed=true] b{background:var(--ink);color:var(--bg)}
+.vial:focus-visible{outline:none}.vial:focus-visible b{outline:2px solid var(--ink);outline-offset:2px}
+.turn{position:absolute;z-index:3;bottom:2px;width:44px;height:44px;padding:0;border-radius:50%;border:1.5px solid var(--ink);background:var(--bg);font-size:20px;line-height:1;transition:background-color .7s var(--ease)}
+.turn:hover{background:var(--ink);color:var(--bg);transition-duration:.2s}
+.turn[disabled]{opacity:0;pointer-events:none}
+.turn.l{left:calc(50% - 50px)}.turn.r{left:calc(50% + 6px)}
+.tiers .turn{position:static;flex:0 0 48px;height:auto;border-radius:0}.tiers .turn[disabled]{opacity:.35}
+.tiers{display:none;margin:0 var(--gut) 10px;border:1.5px solid var(--ink);border-radius:2px}
+.tiers button{flex:1;min-height:44px;border:0;background:none;font-weight:600}
+.tiers [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.desk{background:color-mix(in srgb,var(--bg) 90%,var(--ink));transition:background-color .7s var(--ease);padding:0 var(--gut)}
+.desk>div{max-width:1240px;margin:auto;display:grid;grid-template-columns:minmax(0,1.1fr) 200px minmax(0,1.1fr);gap:clamp(20px,4vw,64px);align-items:center;min-height:300px;padding:22px 0}
+.lead svg{height:266px;margin:auto}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;min-height:44px;align-items:center}
+.chip{min-height:40px;padding:0 14px;border-radius:20px;border:1.5px solid var(--ink);background:none;font-weight:500;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.chip:hover,.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.hit h2{font-size:clamp(30px,3.2vw,44px)}
+.hit h2+p{margin-top:8px}
+.hit .row{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-top:16px}
+.near{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.near a{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px 0 6px;border-radius:20px;text-decoration:none;font-weight:500;font-size:15px}
+
+/* bands */
+.band{padding:clamp(48px,7vw,104px) var(--gut)}
+.in{max-width:1240px;margin:auto}
+.white{background:#fff;color:#16161a;--bg:#fff;--ink:#16161a}
+.head{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:end;justify-content:space-between;margin-bottom:28px}
+.wall{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.wall a{display:flex;flex-direction:column;padding:22px 18px 18px;background:var(--bg);color:var(--ink);text-decoration:none;min-height:360px}
+.wall .bottle{height:200px;margin:0 auto 22px;transition:transform .4s var(--ease)}
+.wall a:hover .bottle{transform:translateY(-8px)}
+.wall h3{margin-top:auto}.wall p{font-size:15px;margin-top:4px}
+.maison{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);background:#123a3c;color:#f2f7f3;--bg:#123a3c;--ink:#f2f7f3}
+.maison>svg{width:100%;height:100%;min-height:380px}
+.maison>div{padding:clamp(36px,6vw,96px) var(--gut) clamp(36px,6vw,96px) clamp(20px,5vw,80px);align-self:center;display:grid;gap:18px}
+.journal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px)}
+.journal article{display:grid;grid-template-rows:auto auto 1fr;gap:12px}
+.journal .pic{display:grid;place-items:end center;height:220px;padding-top:24px;overflow:hidden}
+.journal .pic svg{height:200px}
+
+/* perfume page */
+.pdp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,88px);max-width:1240px;margin:auto;padding:12px var(--gut) 72px;align-items:start}
+.pdp .shot{position:sticky;top:16px}
+.pdp .shot .bottle{height:min(74vh,660px);max-width:100%;margin:auto}
+.pdp h1{font-size:clamp(46px,7vw,96px);line-height:.94}
+.pdp .say{font:italic 400 clamp(20px,2vw,26px)/1.3 var(--serif);margin:14px 0 18px}
+.dry{margin:28px 0;border-top:1.5px solid var(--ink)}
+.dry div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;align-items:center;border-bottom:1.5px solid var(--ink);padding:10px 0}
+.dry small{display:block;font-size:14px}
+.dry b{font-weight:600}
+.dry span{display:flex;flex-wrap:wrap;gap:8px}
+fieldset{border:0;margin:0 0 20px;padding:0}
+legend,label.l{font-weight:600;margin-bottom:8px;display:block;padding:0}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.opts label{position:relative;border:1.5px solid var(--ink);border-radius:2px;padding:10px 12px;cursor:pointer;min-height:62px}
+.opts input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer;margin:0}
+.opts label:has(:checked){background:var(--ink);color:var(--bg)}
+.opts label:has(:focus-visible){outline:2px solid var(--ink);outline-offset:3px}
+.opts b{display:block;font-weight:600}
+.f{width:100%;min-height:48px;padding:10px 14px;border:1.5px solid var(--ink);border-radius:2px;background:transparent}
+.f::placeholder{color:currentColor;opacity:.72}
+textarea.f{min-height:88px;resize:vertical}
+.hint{font-size:14px;margin-top:6px}
+.buy{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
+.buy strong{font:500 30px/1 var(--serif)}
+.pager{display:grid;grid-template-columns:1fr 1fr}
+.pager a{padding:30px var(--gut);background:var(--bg);color:var(--ink);text-decoration:none;font:500 clamp(22px,3vw,36px)/1.1 var(--serif)}
+.pager a:last-child{text-align:right}.pager small{display:block;font:500 15px/1.6 var(--sans)}
+
+/* quiet pages */
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 26px;align-items:center}
+.tools .f{flex:1 1 240px;max-width:360px}
+.case{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;background:#16161a;padding:clamp(14px,2vw,26px);border-radius:6px}
+.slot{height:clamp(120px,17vw,210px);border-radius:4px;border:0;padding:8px 2px;background:#26262c;color:#fff;display:grid;justify-items:center;align-content:center;gap:8px;font-size:13px;line-height:1.15}
+.slot svg{height:clamp(66px,10vw,130px)}
+.pick{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:24px 0}
+.pick button{min-height:92px;border:0;background:var(--bg);color:var(--ink);padding:12px;text-align:left;font:500 19px/1.1 var(--serif);display:flex;flex-direction:column;justify-content:space-between}
+.pick small{font:500 14px/1.3 var(--sans)}
+.two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:start;margin-top:28px}
+.item{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:18px;padding:18px 0;border-top:1px solid #c9c9cf}
+.item .th{height:124px;display:grid;place-items:center;background:var(--bg)}.item .th svg{height:104px}
+.item h3 a{text-decoration:none}
+.qty{display:inline-flex;align-items:center;border:1.5px solid var(--ink);border-radius:2px;margin-top:10px}
+.qty button{width:44px;height:44px;border:0;background:none;font-size:18px}
+.qty span{min-width:26px;text-align:center}
+.sum{border:1.5px solid var(--ink);padding:24px;display:grid;gap:12px}
+.sum div{display:flex;justify-content:space-between;gap:16px}
+.sum .tot{border-top:1.5px solid var(--ink);padding-top:14px;font:500 26px/1.1 var(--serif)}
+.form{display:grid;gap:16px}.form .half{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form .opts{grid-template-columns:repeat(4,minmax(0,1fr))}.form .opts label{min-height:50px}
+.check{display:flex;gap:12px;align-items:center;min-height:44px;font-weight:500}.check input{width:22px;height:22px;accent-color:var(--ink)}
+footer{background:#16161a;color:#f4f4f6;--ink:#f4f4f6;padding:56px var(--gut) 40px}
+footer .in{display:flex;flex-wrap:wrap;gap:24px 56px;align-items:start}
+footer .logo{font:500 34px/1.1 var(--serif);margin-right:auto}
+footer nav{display:flex;flex-wrap:wrap;gap:0 26px}footer nav a{display:inline-flex;align-items:center;min-height:44px}
+footer p{flex-basis:100%;max-width:none;font-size:15px}
+#toast{position:fixed;z-index:20;left:50%;bottom:22px;translate:-50% 0;background:#16161a;color:#fff;padding:10px 12px 10px 20px;border-radius:2px;display:flex;gap:16px;align-items:center;max-width:calc(100vw - 32px);width:max-content;min-height:56px;box-shadow:0 8px 30px #0005}
+#toast[hidden]{display:none}#toast a{font-weight:600;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}
+
+@media(max-width:1000px){header{gap:16px}header nav{gap:16px}header nav a,header .bag{font-size:15px}.wall{grid-template-columns:repeat(2,minmax(0,1fr))}.wall a{min-height:320px}}
+@media(max-width:860px){
+ header{gap:20px;height:60px}header .logo{font-size:21px}#menu{display:inline-flex}
+ header nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;padding:4px var(--gut) 20px;background:var(--bg);border-bottom:1.5px solid var(--ink)}
+ header nav.open{display:flex}header nav a{min-height:50px;font:500 25px/1 var(--serif)}
+ .maison,.journal,.two{grid-template-columns:minmax(0,1fr)}.maison>div{padding-left:var(--gut)}
+ .pdp{grid-template-columns:minmax(0,1fr)}.pdp .shot{position:static}.pdp .shot .bottle{height:min(52vh,430px)}
+}
+@media(max-width:860px){
+ .tiers{display:flex}
+ .desk>div{grid-template-columns:112px minmax(0,1fr);gap:16px 20px;padding:20px 0 28px}
+ .ask{grid-column:1/-1}.lead svg{height:180px}
+ .pick{grid-template-columns:repeat(2,minmax(0,1fr))}.case{gap:5px}
+ .item{grid-template-columns:76px minmax(0,1fr)}.item>strong{grid-column:2}
+ .form .half{grid-template-columns:1fr}.form .opts{grid-template-columns:1fr 1fr}
+ .wall a{padding:16px 14px;min-height:290px}.wall .bottle{height:160px}.wall h3{font-size:21px}
+}
+/* the flood: a new page opens as a circle of its own colour, and the bottle travels */
+::view-transition-old(root){animation:none}
+::view-transition-new(root){animation:flood .8s var(--ease)}
+::view-transition-group(bottle){animation-duration:.8s;animation-timing-function:cubic-bezier(.65,0,.2,1)}
+@keyframes flood{from{clip-path:circle(0 at var(--x,50%) var(--y,50%))}to{clip-path:circle(150% at var(--x,50%) var(--y,50%))}}
+@media(prefers-reduced-motion:reduce){*,::before,::after{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <linearGradient id="metal"><stop offset="0" stop-color="#8b8b95"/><stop offset=".3" stop-color="#f7f7fa"/><stop offset=".62" stop-color="#b4b4bd"/><stop offset="1" stop-color="#6d6d78"/></linearGradient>
+ <linearGradient id="edge"><stop offset="0" stop-opacity=".3"/><stop offset=".22" stop-opacity="0"/><stop offset=".74" stop-opacity="0"/><stop offset="1" stop-opacity=".36"/></linearGradient>
+ <symbol id="vial" viewBox="0 0 60 100">
+  <rect x="7" y="29" width="46" height="69" rx="8" fill="#fff" fill-opacity=".5"/>
+  <rect x="23" y="19" width="14" height="14" fill="#fff" fill-opacity=".6"/>
+  <path d="M11 47h38v40a6 6 0 0 1-6 6H17a6 6 0 0 1-6-6z" fill="currentColor"/>
+  <path d="M11 47h38v40a6 6 0 0 1-6 6H17a6 6 0 0 1-6-6z" fill="url(#edge)"/>
+  <ellipse cx="30" cy="47" rx="19" ry="2.6" fill="#fff" fill-opacity=".45"/>
+  <rect x="7.6" y="29.6" width="44.8" height="67.8" rx="7.5" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.2"/>
+  <rect x="14" y="35" width="4" height="54" rx="2" fill="#fff" fill-opacity=".7"/>
+  <rect x="19" y="1" width="22" height="21" rx="3" fill="url(#metal)"/>
+ </symbol>
+</svg>
+
+<header>
+ <a class="logo" href="#organ">François Grégoire</a>
+ <nav id="nav" aria-label="Main"><a href="#organ">The organ</a><a href="#perfumes">Perfumes</a><a href="#discovery">Discovery set</a><a href="#journal">Journal</a><a href="#maison">Maison</a><a href="#search">Search</a></nav>
+ <a class="bag" href="#bag">Bag&nbsp;<span id="count">0</span></a>
+ <button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+</header>
+<main id="app"></main>
+<footer><div class="in">
+ <div class="logo">François Grégoire</div>
+ <nav aria-label="Footer"><a href="#organ">The organ</a><a href="#perfumes">Perfumes</a><a href="#discovery">Discovery set</a><a href="#journal">Journal</a><a href="#maison">Maison</a><a href="#bag">Bag</a></nav>
+ <p>Design mockup of a concept house. Perfumes, prices and stories are samples, and nothing is sold here.</p>
+</div></footer>
+<div id="toast" role="status" hidden></div>
+
+<script>
+{
+const $=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const peso=n=>'₱'+n.toLocaleString('en-PH');
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+
+/* ---------- content ---------- */
+const P=[
+{s:'premiere-pluie',n:['Première','Pluie'],f:'Citrus and green',t:'Rain on warm stone',d:'The first storm after a dry season. Leaves are crushed underfoot, the pavement steams, and vetiver holds the cool of the earth.',a:['Calamansi leaf','Petrichor'],b:['Black tea','Petitgrain'],c:['Vetiver','Cedar'],bg:'#2f5650',ink:'#eef5f0',l:['#b5dccb','#3f8273']},
+{s:'sampaguita-minuit',n:['Sampaguita','Minuit'],f:'Floral',t:'White flowers after dark',d:'Garlands left on a car mirror overnight. The flowers turn softer and closer as black tea and clean musk settle around them.',a:['Bergamot','Neroli'],b:['Sampaguita','Black tea'],c:['Musk','Sandalwood'],bg:'#1c2a5e',ink:'#f1f2fb',l:['#cfd6fa','#4d60c8']},
+{s:'elemi',n:['Élémi'],f:'Resin and amber',t:'Resin and light',d:'Bright, peppery resin from the Philippines, warmed until it smokes. Iris powders the edges and benzoin keeps it glowing.',a:['Manila elemi','Pink pepper'],b:['Incense','Iris'],c:['Benzoin','Cedar'],bg:'#ecd98f',ink:'#2a2208',l:['#fff3bd','#d8ae34']},
+{s:'ilocos',n:['Ilocos'],f:'Resin and amber',t:'Curing barn at dusk',d:'Tobacco leaves hang from the rafters while the light goes copper. Rum, saffron and vanilla deepen as the night cools.',a:['Saffron','Black pepper'],b:['Tobacco leaf','Rum'],c:['Vanilla','Tonka'],bg:'#7a3f14',ink:'#fff1e2',l:['#eda65a','#93470f']},
+{s:'ylang-solaire',n:['Ylang','Solaire'],f:'Floral',t:'Skin, salt and sun',d:'Yellow flowers picked before the heat arrives, then a whole day on the water. Coconut and sandalwood stay on the skin like warmth.',a:['Sea salt','Bergamot'],b:['Ylang-ylang','Coconut'],c:['Vanilla','Sandalwood'],bg:'#f6b81f',ink:'#271a02',l:['#ffe88c','#ec8f06']},
+{s:'encre',n:['Encre'],f:'Woody',t:'A letter being written',d:'Wet ink, a wooden desk and a drawer lined with paper. Iris makes it cool, cedar makes it steady.',a:['Violet leaf','Pink pepper'],b:['Ink accord','Iris'],c:['Cedar','Vetiver'],bg:'#2b1d3d',ink:'#f3eefa',l:['#9c86d6','#33205f']},
+{s:'verre-noir',n:['Verre','Noir'],f:'Leather',t:'Lacquer and leather',d:'A dark room with one lamp on. Black pepper strikes first, incense follows, and leather is what you remember.',a:['Black pepper','Saffron'],b:['Incense','Rum'],c:['Leather','Labdanum'],bg:'#5a0f1c',ink:'#fdecec',l:['#d2465a','#4d0914']},
+{s:'dalandan',n:['Dalandan'],f:'Citrus and green',t:'Peel under a fingernail',d:'Green-skinned oranges split open at a roadside stall. Neroli and petitgrain keep the whole tree in view, from leaf to blossom.',a:['Green orange','Neroli'],b:['Petitgrain','Ylang-ylang'],c:['Musk','Amber'],bg:'#ea6a20',ink:'#1f0b00',l:['#ffcb85','#dd560d']},
+{s:'abaca',n:['Abaca'],f:'Woody',t:'Clean woven fibre',d:'Sun-dried cloth, a straw mat, a window open to the sea. The quietest perfume in the house, and the closest to skin.',a:['Sea salt','Petrichor'],b:['Hay','Linen'],c:['Ambrette','Musk'],bg:'#ddd6c6',ink:'#26221a',l:['#f8f3e4','#c4b385']},
+{s:'quai-de-nuit',n:['Quai','de Nuit'],f:'Leather',t:'Platform, violet and steel',d:'The last train has gone. Cold rails, a suede glove and someone wearing violets two benches away.',a:['Violet leaf','Metal accord'],b:['Tobacco leaf','Iris'],c:['Suede','Amber'],bg:'#bd8896',ink:'#1d0b12',l:['#efc6d0','#97495f']}];
+P.forEach(p=>{p.name=p.n.join(' ');p.all=[...p.a,...p.b,...p.c]});
+const by=s=>P.find(p=>p.s===s);
+const T=[['Top','First 15 minutes','a'],['Heart','Next few hours','b'],['Base','What stays','c']];
+const N=[
+[['Calamansi leaf','#9ccb4a'],['Petrichor','#7d9aa0'],['Manila elemi','#f0d264'],['Pink pepper','#e88a93'],['Bergamot','#cfd64a'],['Sea salt','#cfe6ea'],['Saffron','#e2571e'],['Black pepper','#4b4540'],['Neroli','#fbe9c0'],['Green orange','#7fae2e'],['Violet leaf','#5f8f5c'],['Metal accord','#aeb6c2']],
+[['Sampaguita','#fbfbef'],['Black tea','#8a3f1c'],['Coconut','#fff6e6'],['Petitgrain','#a3bf62'],['Ylang-ylang','#ffd22e'],['Iris','#a99ae0'],['Incense','#9b8f88'],['Rum','#a8561c'],['Tobacco leaf','#8d5a2b'],['Ink accord','#232a5c'],['Hay','#d9bd66'],['Linen','#eee9dc']],
+[['Vetiver','#6b7a3a'],['Musk','#f0e2dc'],['Cedar','#b9764a'],['Vanilla','#f2dba0'],['Sandalwood','#d2a273'],['Tonka','#6a3a24'],['Amber','#e08a1c'],['Benzoin','#c9692c'],['Leather','#4a2417'],['Labdanum','#5e2f12'],['Suede','#b98d7c'],['Ambrette','#e6cfa4']]];
+const SIZES=[['10 ml',1450],['50 ml',5900],['100 ml',8900]],ENG=350,WRAP=250,SET=1250;
+
+/* ---------- drawings ---------- */
+let uid=0;
+const lum=h=>{const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(v=>v<=.03928?v/12.92:((v+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2]};
+const bottle=(p,o={})=>{const i='b'+uid++,big=Math.max(...p.n.map(x=>x.length)),fs=Math.min(26,172/big),y0=p.n.length>1?282:294;
+return `<svg class="bottle" viewBox="30 0 240 440" ${o.alt?`role="img" aria-label="${p.name} bottle"`:'aria-hidden="true"'}>
+<defs><linearGradient id="${i}l" x2="0" y2="1"><stop offset="0" stop-color="${p.l[0]}"/><stop offset="1" stop-color="${p.l[1]}"/></linearGradient>
+<linearGradient id="${i}g"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset=".18" stop-color="#fff" stop-opacity=".28"/><stop offset=".8" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity=".6"/></linearGradient></defs>
+<ellipse cx="150" cy="426" rx="112" ry="9" fill="#000" fill-opacity=".24"/>
+<path d="M56 158q0-38 38-42l28-4V88h56v24l28 4q38 4 38 42v242q0 24-24 24H80q-24 0-24-24z" fill="url(#${i}g)"/>
+<path d="M70 186h160v186q0 18-18 18H88q-18 0-18-18z" fill="url(#${i}l)"/>
+<path d="M70 186h160v186q0 18-18 18H88q-18 0-18-18z" fill="url(#edge)"/>
+<path d="M148 104h4v268h-4z" fill="#fff" fill-opacity=".3"/>
+<ellipse cx="150" cy="186" rx="80" ry="6.5" fill="#fff" fill-opacity=".42"/>
+<path d="M70 398q80 14 160 0l-6 16q-74 9-148 0z" fill="#fff" fill-opacity=".45"/>
+<path d="M56 158q0-38 38-42l28-4V88h56v24l28 4q38 4 38 42v242q0 24-24 24H80q-24 0-24-24z" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2"/>
+<path d="M80 170v196" stroke="#fff" stroke-opacity=".75" stroke-width="7" stroke-linecap="round"/><path d="M222 200v150" stroke="#fff" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/>
+<rect x="118" y="80" width="64" height="16" rx="2" fill="url(#metal)"/>
+<rect x="104" y="8" width="92" height="74" rx="7" fill="#1a1a1f"/><rect x="104" y="8" width="92" height="74" rx="7" fill="url(#edge)"/><path d="M116 16v58" stroke="#fff" stroke-opacity=".5" stroke-width="5" stroke-linecap="round"/><path d="M110 12h80" stroke="#fff" stroke-opacity=".3" stroke-width="2"/>
+<rect x="90" y="236" width="120" height="96" fill="#fdfdfb"/><rect x="94" y="240" width="112" height="88" fill="none" stroke="#1a1a1f" stroke-width=".8"/>
+<g text-anchor="middle" fill="#1a1a1f" font-family="Bodoni Moda,Didot,serif"><text x="150" y="256" font-size="9">François Grégoire</text>${p.n.map((w,k)=>`<text x="150" y="${y0+k*fs*.98}" font-size="${fs}" font-weight="500">${w}</text>`).join('')}<text x="150" y="321" font-size="8.5" font-family="Hanken Grotesk,sans-serif">Paris, Manila</text></g>
+<text class="eng" x="150" y="364" text-anchor="middle" font-family="Bodoni Moda,Didot,serif" font-style="italic" font-size="19" fill="${lum(p.l[1])>.3?'#241c08':'#fff'}">${esc(o.eng||'')}</text></svg>`};
+const vial=c=>`<svg viewBox="0 0 60 100" aria-hidden="true" style="color:${c}"><use href="#vial"/></svg>`;
+const mid=p=>p.l[1];
+const vars=p=>`--bg:${p.bg};--ink:${p.ink}`;
+const capiz=()=>{ /* capiz-shell window, slid open on zinc roofs */
+ let s='';const tint=['#f3efe2','#e9e6dc','#f7f1dd','#dfe6df','#f1e3cf','#e6ecea'];
+ for(let y=0;y<8;y++)for(let x=0;x<10;x++){if(x>2&&x<7)continue;const k=(x*7+y*13+x*y)%6;s+=`<rect x="${x*72+5}" y="${y*72+5}" width="62" height="62" fill="${tint[k]}"/><path d="M${x*72+5} ${y*72+67}L${x*72+7+k*7} ${y*72+5}h${12+k*2}L${x*72+27+k*2} ${y*72+67}z" fill="#fff" fill-opacity=".5"/>`}
+ const roof=(x,y,w,h,c,d)=>`<path d="M${x} 576V${y+h}l${w*.12} ${-h}h${w*.76}l${w*.12} ${h}V576z" fill="${c}"/><path d="M${x+w*.88} ${y}l${w*.12} ${h}V576h${-w*.2}V${y}z" fill="${d}"/>`+[.2,.32,.6,.7].map(k=>`<rect x="${x+w*k}" y="${y-22}" width="7" height="24" fill="#d9774a"/>`).join('')+[.24,.52].map(k=>`<path d="M${x+w*k} ${y+h*.92}v-${h*.4}q${w*.07} -14 ${w*.14} 0v${h*.4}z" fill="#ffd27a"/>`).join('');
+ return `<svg viewBox="0 0 720 576" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A capiz-shell window slid open on a view of Paris rooftops"><defs><linearGradient id="sky" x2="0" y2="1"><stop offset="0" stop-color="#f08c5a"/><stop offset="1" stop-color="#fbd9a0"/></linearGradient></defs><rect width="720" height="576" fill="#4a2a1a"/><svg x="216" y="0" width="288" height="576" viewBox="216 0 288 576"><rect x="216" width="288" height="576" fill="url(#sky)"/><circle cx="412" cy="196" r="46" fill="#fff0c9"/>${roof(196,330,170,70,'#b98f8c','#a47a7a')}${roof(340,300,190,80,'#a9808a','#936b78')}${roof(226,420,220,84,'#6f7f8f','#5b6a7a')}${roof(410,450,170,80,'#5d6d7d','#4b5a69')}</svg>${s}<path d="M216 0h12v576h-12zM492 0h12v576h-12z" fill="#2f190e"/><path d="M228 0h9v576h-9z" fill="#000" fill-opacity=".22"/></svg>`};
+
+/* ---------- bag ---------- */
+let bag={items:[],wrap:false,msg:''};
+try{const b=JSON.parse(localStorage.getItem('fg-mock'));if(b&&Array.isArray(b.items))bag=b}catch{}
+const save=()=>{try{localStorage.setItem('fg-mock',JSON.stringify(bag))}catch{}$('#count').textContent=bag.items.reduce((n,i)=>n+i.q,0)};
+const add=it=>{const k=[it.s,it.size,it.eng,(it.set||[]).join()].join('|'),o=bag.items.find(i=>i.k===k);o?o.q++:bag.items.push({...it,k,q:1});save();toast(it.label+' is in your bag','#bag','View bag')};
+const total=()=>bag.items.reduce((n,i)=>n+i.q*i.price,0)+(bag.wrap&&bag.items.length?WRAP:0);
+let tt;const toast=(m,h,l)=>{const t=$('#toast');t.innerHTML=`<span>${esc(m)}</span>${h?`<a href="${h}">${l}</a>`:''}`;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,5000)};
+
+/* ---------- organ ---------- */
+let picks=['Ylang-ylang'],tier=1,organ=null;
+const rank=()=>P.map((p,i)=>({p,i,m:picks.filter(n=>p.all.includes(n)).length})).filter(r=>!picks.length||r.m).sort((a,b)=>b.m-a.m||a.i-b.i);
+const list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a.at(-1);
+const leadOf=()=>picks.length?rank()[0].p:by('ylang-solaire');
+const theme=p=>{const r=document.documentElement.style;r.setProperty('--bg',p?p.bg:'#fff');r.setProperty('--ink',p?p.ink:'#16161a')};
+const paint=()=>{const r=rank(),p=leadOf(),full=r.filter(x=>x.m===picks.length).length;
+ theme(p);
+ const ok=new Set(P.filter(q=>picks.every(n=>q.all.includes(n))).flatMap(q=>q.all));
+ $$('.vial').forEach(v=>{const on=picks.includes(v.dataset.n);v.setAttribute('aria-pressed',on);v.classList.toggle('dim',picks.length>0&&!on&&!ok.has(v.dataset.n))});
+ $('#status').textContent=!picks.length?'Pick up to three notes from the shelves.':full?`${full} ${full>1?'perfumes hold':'perfume holds'} ${list(picks)}.`:`No perfume holds all of these. ${p.name} comes closest, with ${r[0].m} of ${picks.length}.`;
+ $('#chips').innerHTML=picks.map(n=>`<button class="chip" data-drop="${n}" aria-label="Remove ${n}">${n} <span aria-hidden="true">×</span></button>`).join('')+(picks.length?'<button class="txt" data-drop="">Clear</button>':'');
+ $('#lead').href='#perfume-'+p.s;$('#lead').setAttribute('aria-label','Open '+p.name);$('#lead').innerHTML=bottle(p);
+ $('#hit').innerHTML=`<h2>${p.name}</h2><p>${p.t}</p><div class="row"><a class="btn" href="#perfume-${p.s}">Open perfume</a><span>From ${peso(SIZES[0][1])}</span></div><div class="near">${(picks.length?r:P.map(p=>({p}))).filter(x=>x.p!==p).slice(0,2).map(x=>`<a href="#perfume-${x.p.s}" style="background:${x.p.bg};color:${x.p.ink};box-shadow:0 0 0 1.5px ${p.ink}"><svg width="18" height="30" viewBox="0 0 60 100" style="color:${mid(x.p)}" aria-hidden="true"><use href="#vial"/></svg>${x.p.name}</a>`).join('')}</div>`};
+const toggle=n=>{if(picks.includes(n))picks=picks.filter(x=>x!==n);else{if(picks.length>2)toast(picks[0]+' was put back to make room');picks=[...picks,n].slice(-3)}paint()};
+const mountOrgan=()=>{
+ const st=$('.stage'),shelf=$('.stage>svg'),vs=$$('.vial');let W=0,u,step,vh,rail,H,cy,max=0,narrow,rot=0,tgt=0,raf=0;
+ const hOf=t=>(narrow?0:t-1)*(vh+rail+12)+vh/2;
+ const draw=()=>{if(!W)return;vs.forEach(v=>{const t=+v.dataset.t,th=(v.dataset.i-5.5+(t%2?.25:-.25))*step-rot,off=Math.abs(th)>1.22||(narrow&&t!==tier),s=2/(1+Math.cos(th));
+   v.style.opacity=off?0:1;v.style.pointerEvents=off?'none':'auto';
+   if(!off)v.style.transform=`translate(${W/2+W*Math.tan(th/2)-u/2}px,${cy+hOf(t)*s-vh}px) scale(${s})`});
+  $('.turn.l').disabled=tgt<=-max+.01;$('.turn.r').disabled=tgt>=max-.01};
+ const loop=()=>{rot+=(tgt-rot)*(calm.matches?1:.13);if(Math.abs(tgt-rot)<.0006){rot=tgt;raf=0}else raf=requestAnimationFrame(loop);draw()};
+ const go=x=>{tgt=Math.max(-max,Math.min(max,x));if(!raf)raf=requestAnimationFrame(loop)};
+ const size=()=>{W=st.clientWidth;if(!W)return;narrow=matchMedia('(max-width:860px)').matches;u=narrow?Math.max(82,Math.min(128,W*.215)):Math.min(W*.108,Math.max(96,innerHeight*.134));step=2*u/W;vh=u*(narrow?1.15:.76);rail=narrow?38:30;
+  const L=$('.turn.l'),R=$('.turn.r'),bar=$('.tiers');if(narrow){bar.prepend(L);bar.append(R)}else st.append(L,R);
+  const up=(narrow?0:vh+rail+12)+vh/2;cy=up*1.25+(narrow?16:10);H=cy+(up+rail)*1.25+4;max=Math.max(0,5.75*step-.72);
+  st.style.height=H+'px';st.style.setProperty('--vh',vh+'px');st.style.setProperty('--rail',rail+'px');vs.forEach(v=>{v.style.width=u+'px';v.style.transformOrigin=`50% ${vh}px`});
+  shelf.innerHTML=(narrow?[1]:[0,1,2]).map(t=>{const a=[],b=[];for(let d=-1.2;d<=1.21;d+=.06){const s=2/(1+Math.cos(d)),x=(W/2+W*Math.tan(d/2)).toFixed(1);a.push(x+' '+(cy+hOf(t)*s).toFixed(1));b.unshift(x+' '+(cy+(hOf(t)+rail)*s).toFixed(1))}return `<path class="shelf" d="M${a.concat(b).join('L')}z"/>`}).join('');
+  tgt=Math.max(-max,Math.min(max,tgt));rot=tgt;draw()};
+ const show=v=>go((v.dataset.i-5.5)*step*(narrow?1:.8));
+ const rove=v=>vs.forEach(x=>x.tabIndex=x===v?0:-1);
+ const setTier=t=>{tier=t;$$('[data-tier]').forEach((b,i)=>b.setAttribute('aria-pressed',i===t));if(narrow){const c=vs.find(v=>v.tabIndex===0);if(!c||+c.dataset.t!==t)rove(vs[t*12+Math.max(0,Math.min(11,Math.round(tgt/step+5.5)))])}draw()};
+ let sx=0,s0=0,moved=false,down=false,lx=0,lt=0,vel=0;
+ st.addEventListener('pointerdown',e=>{if(e.target.closest('.turn')||e.button)return;down=true;moved=false;sx=lx=e.clientX;s0=tgt;vel=0;lt=e.timeStamp});
+ st.addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-sx;if(!moved&&Math.abs(dx)>7){moved=true;st.classList.add('drag');st.setPointerCapture(e.pointerId)}
+  if(moved){const dt=Math.max(1,e.timeStamp-lt);vel=.7*vel+.3*(e.clientX-lx)/dt;lx=e.clientX;lt=e.timeStamp;go(s0-dx*2/W)}});
+ const up=()=>{if(down&&moved){go(tgt-vel*300/W);setTimeout(()=>moved=false)}down=false;st.classList.remove('drag')};
+ st.addEventListener('pointerup',up);st.addEventListener('pointercancel',up);
+ st.addEventListener('click',e=>{if(moved)return;const v=e.target.closest('.vial');if(v){rove(v);toggle(v.dataset.n)}});
+ st.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){e.preventDefault();go(tgt+e.deltaX*2/W)}},{passive:false});
+ st.addEventListener('keydown',e=>{const v=e.target.closest('.vial');if(!v)return;let t=+v.dataset.t,i=+v.dataset.i;
+  if(e.key==='ArrowRight')i++;else if(e.key==='ArrowLeft')i--;else if(e.key==='ArrowDown')t++;else if(e.key==='ArrowUp')t--;else if(e.key==='Home')i=0;else if(e.key==='End')i=11;else return;
+  e.preventDefault();const n=vs.find(x=>+x.dataset.t===t&&+x.dataset.i===i);if(n){rove(n);if(narrow&&t!==tier)setTier(t);n.focus({preventScroll:true});show(n)}});
+ st.addEventListener('focusin',e=>{const v=e.target.closest('.vial');if(v&&v.matches(':focus-visible'))show(v)});
+ $('.turn.l').onclick=()=>go(tgt-step*3);$('.turn.r').onclick=()=>go(tgt+step*3);
+ $$('[data-tier]').forEach((b,i)=>b.onclick=()=>setTier(i));
+ $('#chips').onclick=e=>{const b=e.target.closest('[data-drop]');if(!b)return;picks=b.dataset.drop?picks.filter(n=>n!==b.dataset.drop):[];paint();($('#chips button')||$('.vial[tabindex="0"]')).focus({preventScroll:true})};
+ const ro=new ResizeObserver(()=>st.clientWidth!==W&&size());ro.observe(st);addEventListener('resize',size);
+ organ={stop(){ro.disconnect();removeEventListener('resize',size);cancelAnimationFrame(raf)}};
+ const first=vs.find(v=>v.dataset.n===picks[0])||vs[16];rove(first);size();setTier(narrow?+first.dataset.t:tier);if(narrow){show(first);rot=tgt;draw()}
+};
+
+/* ---------- views ---------- */
+const card=p=>`<a href="#perfume-${p.s}" style="${vars(p)}">${bottle(p)}<h3>${p.name}</h3><p>${p.t}</p></a>`;
+const sumRows=()=>bag.items.map(i=>`<div><span>${esc(i.label)}, ${i.size}${i.eng?', engraved':''}${i.q>1?' × '+i.q:''}</span><span>${peso(i.q*i.price)}</span></div>`).join('')+(bag.wrap?`<div><span>Gift wrap</span><span>${peso(WRAP)}</span></div>`:'')+`<div><span>Delivery</span><span>Included</span></div><div class="tot"><span>Total</span><span>${peso(total())}</span></div>`;
+const V={
+organ:()=>`<div class="stage" role="group" aria-label="Perfumer's organ: 36 ingredient vials. Arrow keys move, Enter picks."><svg aria-hidden="true"></svg>${N.map((r,t)=>r.map(([n,c],i)=>`<button class="vial" data-n="${n}" data-t="${t}" data-i="${i}" tabindex="-1" aria-pressed="false">${vial(c)}<span><b>${n}</b></span></button>`).join('')).join('')}<button class="turn l" aria-label="Turn the organ left">←</button><button class="turn r" aria-label="Turn the organ right">→</button></div>
+<div class="tiers" role="group" aria-label="Shelf">${T.map(t=>`<button data-tier>${t[0]}</button>`).join('')}</div>
+<section class="desk"><div><div class="ask"><h1 tabindex="-1">Choose what you want to smell</h1><p id="status" role="status" style="margin-top:12px"></p><div class="chips" id="chips"></div></div><a class="lead" id="lead"></a><div class="hit" id="hit"></div></div></section>
+<section class="band white"><div class="in"><div class="head"><h2>Ten perfumes, ten colours</h2><a href="#perfumes">Filter the line</a></div></div><div class="wall in">${P.map(card).join('')}</div></section>
+<section class="maison" id="maison">${capiz()}<div><h2>One window, two cities</h2><p>François Grégoire composes between Paris and Manila. One city gives the craft: patience, structure, the discipline of the organ. The other gives the materials: elemi resin, ylang-ylang, sampaguita, calamansi, tobacco.</p><p>Every perfume starts from an ingredient you could point to on a map, and ends as a colour you could recognise across a room.</p><div><a class="btn" href="#discovery">Try five at home</a></div></div></section>
+<section class="band white" id="journal"><div class="in"><div class="head"><h2>From the journal</h2></div><div class="journal">
+<article><div class="pic" style="background:#ecd98f">${vial('#d8ae34')}</div><h3>Elemi, the resin that smells of light</h3><p>Manila elemi seeps from cuts in the bark of a tree that grows in the Philippines. It arrives soft and pale, and smells of lemon peel, pepper and pine at once.</p></article>
+<article><div class="pic" style="background:#1c2a5e">${vial('#f4f4ea')}</div><h3>A garland worn for one evening</h3><p>Sampaguita is the national flower of the Philippines, strung by hand and sold on the street. Its scent changes by the hour, which is why ours is set at midnight.</p></article>
+<article><div class="pic" style="background:#f6b81f">${vial('#ec8f06')}</div><h3>Why ylang-ylang is picked early</h3><p>The flowers are gathered in the morning, when their scent is fullest. By noon the heat has taken the brightest part away.</p></article></div></div></section>`,
+perfumes:()=>`<section class="band" style="padding-top:28px"><div class="in"><h1 tabindex="-1">Perfumes</h1><div class="tools"><label class="vh" for="q">Search perfumes or notes</label><input class="f" id="q" type="search" placeholder="Search a perfume or a note" autocomplete="off">${['All',...new Set(P.map(p=>p.f))].map((f,i)=>`<button class="chip" data-f="${f}" aria-pressed="${!i}">${f}</button>`).join('')}</div><p id="found" role="status" style="margin-bottom:16px"></p></div><div class="wall in" id="grid"></div></section>`,
+perfume:p=>{const i=P.indexOf(p),a=P[(i+9)%10],b=P[(i+1)%10];return `<section class="pdp"><div class="shot">${bottle(p,{alt:1})}</div><form id="buy"><h1 tabindex="-1">${p.n.join('<br>')}</h1><p class="say">${p.t}</p><p>${p.d}</p>
+<div class="dry">${T.map(t=>`<div><p><b>${t[0]}</b><small>${t[1]}</small></p><span>${p[t[2]].map(n=>`<a class="chip" href="#organ" data-note="${n}" title="Find ${n} on the organ">${n}</a>`).join('')}</span></div>`).join('')}</div>
+<fieldset><legend>Size</legend><div class="opts">${SIZES.map((s,k)=>`<label><input type="radio" name="size" value="${k}" ${k===1?'checked':''}><b>${s[0]}</b>${peso(s[1])}</label>`).join('')}</div></fieldset>
+<fieldset><label class="l" for="eng">Engrave the glass, ${peso(ENG)}</label><input class="f" id="eng" maxlength="14" placeholder="A name or a date" autocomplete="off" aria-describedby="enghint"><p class="hint" id="enghint">Up to 14 characters. It appears on the bottle as you type.</p></fieldset>
+<div class="buy"><button class="btn">Add to bag</button><strong id="price"></strong></div></form></section>
+<nav class="pager" aria-label="More perfumes"><a href="#perfume-${a.s}" style="${vars(a)}"><small>Previous</small>${a.name}</a><a href="#perfume-${b.s}" style="${vars(b)}"><small>Next</small>${b.name}</a></nav>`},
+discovery:()=>`<section class="band" style="padding-top:28px"><div class="in"><h1 tabindex="-1">Five vials to live with</h1><p style="margin:12px 0 24px">Nobody can smell a website. Choose five 2 ml vials, wear each for a day, then decide.</p><div class="case" id="case"></div><div class="pick" id="pick"></div><div class="buy"><button class="btn" id="addset">Add set to bag</button><strong>${peso(SET)}</strong><span id="left" role="status"></span></div></div></section>`,
+bag:()=>`<section class="band" style="padding-top:28px"><div class="in" id="bagbox"></div></section>`,
+checkout:()=>`<section class="band" style="padding-top:28px"><div class="in"><h1 tabindex="-1">Checkout</h1><div class="two"><form class="form" id="pay"><div class="half"><p><label class="l" for="nm">Full name</label><input class="f" id="nm" autocomplete="name" required></p><p><label class="l" for="em">Email</label><input class="f" id="em" type="email" autocomplete="email" required></p></div><p style="max-width:none"><label class="l" for="ad">Delivery address</label><input class="f" id="ad" autocomplete="street-address" required></p><div class="half"><p><label class="l" for="ct">City</label><input class="f" id="ct" autocomplete="address-level2" required></p><p><label class="l" for="pc">Postal code</label><input class="f" id="pc" inputmode="numeric" pattern="[0-9]{4}" title="Four digits" autocomplete="postal-code" required></p></div><fieldset style="margin:0"><legend>Pay with</legend><div class="opts">${['GCash','Maya','QR Ph','Card'].map((m,i)=>`<label><input type="radio" name="m" ${i?'':'checked'}><b>${m}</b></label>`).join('')}</div></fieldset><div><button class="btn">Place sample order</button><p class="hint">This is a mockup. Nothing is sent and no payment is taken.</p></div></form><div class="sum">${sumRows()}</div></div></div></section>`,
+order:()=>`<section class="band"><div class="in" style="display:grid;gap:18px"><h1 tabindex="-1">Thank you. Your sample order is complete.</h1><p>In the real shop, this page appears only after the payment provider confirms the payment, and only you can open it.</p><div><a class="btn" href="#organ">Back to the organ</a></div></div></section>`};
+
+const bagView=()=>{const box=$('#bagbox');
+ if(!bag.items.length){box.innerHTML='<h1 tabindex="-1">Your bag is empty</h1><p style="margin:14px 0 24px">Start from an ingredient you love, or try five vials at home.</p><div class="buy"><a class="btn" href="#organ">Go to the organ</a><a class="btn line" href="#discovery">Build a discovery set</a></div>';return}
+ box.innerHTML=`<h1 tabindex="-1">Your bag</h1><div class="two"><div>${bag.items.map((it,k)=>{const p=by(it.s);return `<div class="item"><div class="th" style="${p?vars(p):'--bg:#16161a'}">${p?bottle(p,{eng:it.eng}):vial('#f6b81f')}</div><div><h3>${p?`<a href="#perfume-${p.s}">${p.name}</a>`:'Discovery set'}</h3><p>${it.size}${it.eng?`, engraved “${esc(it.eng)}”`:''}${it.set?': '+it.set.map(s=>by(s).name).join(', '):''}</p><div class="qty"><button data-k="${k}" data-d="-1" aria-label="${it.q>1?'One fewer':'Remove'} ${esc(it.label)}">−</button><span>${it.q}</span><button data-k="${k}" data-d="1" aria-label="One more ${esc(it.label)}">+</button></div></div><strong>${peso(it.q*it.price)}</strong></div>`}).join('')}</div>
+ <div><div class="sum">${sumRows()}<a class="btn" href="#checkout">Checkout</a></div><label class="check" style="margin-top:14px"><input type="checkbox" id="wrap" ${bag.wrap?'checked':''}>Gift wrap, ${peso(WRAP)}</label>${bag.wrap?`<label class="l" for="msg" style="margin-top:8px">Card message</label><textarea class="f" id="msg" maxlength="160">${esc(bag.msg)}</textarea>`:''}</div></div>`;
+ $('#wrap').onchange=e=>{bag.wrap=e.target.checked;save();bagView();$('#wrap').focus()};
+ const m=$('#msg');if(m)m.oninput=()=>{bag.msg=m.value;save()};
+ $$('.qty button').forEach(b=>b.onclick=()=>{const it=bag.items[b.dataset.k];it.q+=+b.dataset.d;if(it.q<1)bag.items.splice(b.dataset.k,1);save();bagView();($(`.qty [data-k="${b.dataset.k}"][data-d="${b.dataset.d}"]`)||$('#bagbox h1')).focus()})};
+
+let set=['ylang-solaire','encre'];
+const setView=()=>{$('#case').innerHTML=[0,1,2,3,4].map(i=>{const p=by(set[i]);return p?`<button class="slot" data-s="${p.s}" aria-label="Take out ${p.name}">${vial(mid(p))}<span>${p.name}</span></button>`:'<div class="slot"><span>Empty</span></div>'}).join('');
+ $('#pick').innerHTML=P.map(p=>{const on=set.includes(p.s);return `<button data-s="${p.s}" style="${vars(p)}" aria-pressed="${on}">${p.name}<small>${on?'In your set':'Add'}</small></button>`}).join('');
+ $('#left').textContent=set.length<5?`${5-set.length} more to choose`:'Your set is complete';$('#addset').disabled=set.length<5};
+
+const plain=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const after={
+ organ(){mountOrgan();paint()},
+ perfumes(){theme();let f='All';const q=$('#q'),run=()=>{const s=plain(q.value.trim()),r=P.filter(p=>(f==='All'||p.f===f)&&plain(p.name+' '+p.t+' '+p.all.join(' ')).includes(s));$('#grid').innerHTML=r.map(card).join('');$('#found').textContent=r.length?`${r.length} ${r.length>1?'perfumes':'perfume'}`:'Nothing matches. Try another note, such as iris or cedar.'};
+  q.oninput=run;$$('[data-f]').forEach(b=>b.onclick=()=>{f=b.dataset.f;$$('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));run()});run()},
+ perfume(p){theme(p);const f=$('#buy'),e=$('#eng'),pr=()=>{const s=SIZES[f.size.value];$('#price').textContent=peso(s[1]+(e.value.trim()?ENG:0));$('.pdp .eng').textContent=e.value};
+  f.oninput=pr;pr();f.onsubmit=ev=>{ev.preventDefault();const s=SIZES[f.size.value],g=e.value.trim();add({s:p.s,label:p.name,size:s[0],eng:g,price:s[1]+(g?ENG:0)})}},
+ discovery(){theme();setView();const click=e=>{const b=e.target.closest('[data-s]');if(!b)return;const s=b.dataset.s,from=b.parentNode.id;if(set.includes(s))set=set.filter(x=>x!==s);else if(set.length<5)set.push(s);else return toast('Your set is full. Take one out first.');setView();($(`#${from} [data-s="${s}"]`)||$(`#pick [data-s="${s}"]`)).focus({preventScroll:true})};
+  $('#case').onclick=click;$('#pick').onclick=click;$('#addset').onclick=()=>add({s:'',label:'Discovery set',size:'5 × 2 ml',eng:'',set:[...set],price:SET})},
+ bag(){theme();bagView()},
+ checkout(){theme();if(!bag.items.length){location.replace('#bag');return}$('#pay').onsubmit=e=>{e.preventDefault();bag={items:[],wrap:false,msg:''};save();location.hash='order'}},
+ order(){theme()}};
+
+/* ---------- routing and the flood ---------- */
+let from=null,cur='';
+const render=()=>{const h=location.hash.slice(1)||'organ',p=h.startsWith('perfume-')&&by(h.slice(8));
+ const v=p?'perfume':h==='search'?'perfumes':V[h]&&h!=='perfume'?h:'organ',key=p?h:v;
+ $('#nav').classList.remove('open');$('#menu').setAttribute('aria-expanded',false);
+ if(key!==cur){document.body.classList.add('swap');organ?.stop();organ=null;$('#app').innerHTML=V[v](p);cur=key;after[v](p);scrollTo(0,0);requestAnimationFrame(()=>requestAnimationFrame(()=>document.body.classList.remove('swap')))}
+ $$('header nav a').forEach(a=>a.getAttribute('href')==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ document.title=(p?p.name+', ':'')+'François Grégoire mockup';
+ if(h==='journal'||h==='maison')$('#'+h).scrollIntoView();else if(h==='organ')scrollTo(0,0);if(h==='search')$('#q').focus()};
+addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const r=a.getBoundingClientRect();
+ if(a.dataset.note){picks=[a.dataset.note];tier=N.findIndex(t=>t.some(n=>n[0]===a.dataset.note))}
+ from={x:e.clientX||r.left+r.width/2,y:e.clientY||r.top+r.height/2,b:a.querySelector('.bottle')};$('#toast').hidden=true;
+ if(a.getAttribute('href')===location.hash){e.preventDefault();render()}});
+addEventListener('hashchange',()=>{$('#toast').hidden=true;const f=from;from=null;const done=()=>{if(!/^#(journal|maison|search)$/.test(location.hash))$('#app h1')?.focus({preventScroll:true})};
+ if(!document.startViewTransition||calm.matches||/^#(journal|maison|search)$/.test(location.hash)){render();done();return}
+ const s=document.documentElement.style;s.setProperty('--x',(f?f.x:innerWidth/2)+'px');s.setProperty('--y',(f?f.y:innerHeight/2)+'px');
+ if(f?.b)f.b.style.viewTransitionName='bottle';let hero;
+ const t=document.startViewTransition(()=>{if(f?.b)f.b.style.viewTransitionName='';render();hero=f?.b&&$('.pdp .bottle');if(hero)hero.style.viewTransitionName='bottle'});
+ t.ready.catch(()=>{});
+ t.finished.catch(()=>{}).finally(()=>{if(hero)hero.style.viewTransitionName='';done()})});
+$('#menu').onclick=()=>{const o=$('#nav').classList.toggle('open');$('#menu').setAttribute('aria-expanded',o)};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#nav').classList.contains('open')){$('#menu').click();$('#menu').focus()}});
+save();render();
+}
+</script>
+</body>
+</html>
