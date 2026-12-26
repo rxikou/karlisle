@@ -1,12 +1,15 @@
 "use client";
 
-import { useState, useEffect } from 'react';
+import { useSyncExternalStore } from 'react';
 import Link from 'next/link';
 import { useUiStore } from '@/store/uiStore';
 import { useCartStore } from '@/store/cartStore';
 
+const subscribe = () => () => {};
+
 export default function Header() {
-  const [mounted, setMounted] = useState(false);
+  // The bag lives in the browser, so its count appears only after hydration.
+  const mounted = useSyncExternalStore(subscribe, () => true, () => false);
   const openNewsletterModal = useUiStore((state) => state.openNewsletterModal);
   const isMobileMenuOpen = useUiStore((state) => state.isMobileMenuOpen);
   const toggleMobileMenu = useUiStore((state) => state.toggleMobileMenu);
@@ -14,18 +17,14 @@ export default function Header() {
   
   const itemCount = useCartStore((state) => state.getItemCount());
 
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
   return (
     <>
       <header>
-        <div className="mobile-toggle-btn" onClick={toggleMobileMenu} aria-label="Toggle navigation">
+        <button type="button" className="mobile-toggle-btn" onClick={toggleMobileMenu} aria-label="Menu" aria-expanded={isMobileMenuOpen}>
           <span></span>
           <span></span>
           <span></span>
-        </div>
+        </button>
 
         <nav className="primary-nav">
           <ul>
@@ -95,7 +94,7 @@ export default function Header() {
           <div className="mobile-menu-drawer" onClick={(e) => e.stopPropagation()}>
             <div className="mobile-menu-header">
               <h3>FRANÇOIS GRÉGOIRE</h3>
-              <button className="mobile-close-btn" onClick={closeMobileMenu}>&times;</button>
+              <button type="button" className="mobile-close-btn" onClick={closeMobileMenu} aria-label="Close menu">&times;</button>
             </div>
             <ul className="mobile-nav-list">
               <li><Link href="/" onClick={closeMobileMenu}>HOME</Link></li>
