@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { formatPrice } from '@/lib/utils';
+import { MAX_QUANTITY } from '@/lib/limits';
 
 interface CartItemProps {
   id: string;
@@ -12,8 +13,8 @@ interface CartItemProps {
   imageUrl: string;
   size?: string;
   quantity: number;
-  onRemove: (id: string) => void;
-  onUpdateQuantity: (id: string, quantity: number) => void;
+  onRemove: (id: string, size?: string) => void;
+  onUpdateQuantity: (id: string, quantity: number, size?: string) => void;
 }
 
 export default function CartItem({
@@ -50,7 +51,8 @@ export default function CartItem({
           <button 
             type="button" 
             className="qty-btn"
-            onClick={() => onUpdateQuantity(id, Math.max(1, quantity - 1))}
+            onClick={() => onUpdateQuantity(id, quantity - 1, size)}
+            aria-label={`Decrease quantity of ${name}`}
             disabled={quantity <= 1}
           >
             -
@@ -59,7 +61,9 @@ export default function CartItem({
           <button 
             type="button" 
             className="qty-btn"
-            onClick={() => onUpdateQuantity(id, quantity + 1)}
+            onClick={() => onUpdateQuantity(id, quantity + 1, size)}
+            disabled={quantity >= MAX_QUANTITY}
+            aria-label={`Increase quantity of ${name}`}
           >
             +
           </button>
@@ -67,7 +71,7 @@ export default function CartItem({
         <button 
           type="button" 
           className="remove-btn" 
-          onClick={() => onRemove(id)}
+          onClick={() => onRemove(id, size)}
         >
           Remove
         </button>

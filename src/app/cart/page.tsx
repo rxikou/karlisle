@@ -35,7 +35,7 @@ export default function Cart() {
             <div className="cart-items-list">
               {items.map((item) => (
                 <CartItem
-                  key={item.id}
+                  key={`${item.id}-${item.size ?? ''}`}
                   {...item}
                   onRemove={removeItem}
                   onUpdateQuantity={updateQuantity}
