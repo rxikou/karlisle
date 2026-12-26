@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { connection } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import ProductCard from '@/components/ProductCard';
 
@@ -8,6 +9,9 @@ export const metadata = {
 };
 
 export default async function Home() {
+  // Read products per visit: prices stay current and builds never need the database.
+  await connection();
+
   const featuredProducts = await prisma.product.findMany({
     where: { featured: true },
     take: 4,
