@@ -4,8 +4,9 @@ import { prisma } from '@/lib/prisma';
 import { formatPrice } from '@/lib/utils';
 
 export const metadata = {
-  title: 'Order Confirmed | François Grégoire',
+  title: 'Order Received | François Grégoire',
   description: 'Thank you for your order with François Grégoire Haute Parfumerie.',
+  robots: { index: false, follow: false },
 };
 
 export default async function OrderSuccessPage({
@@ -17,10 +18,17 @@ export default async function OrderSuccessPage({
 
   const order = await prisma.order.findUnique({
     where: { id: orderId },
-    include: {
+    // Anyone with the link can open this page, so personal details are never loaded.
+    select: {
+      id: true,
+      createdAt: true,
+      totalAmount: true,
       orderItems: {
-        include: {
-          product: true,
+        select: {
+          id: true,
+          quantity: true,
+          price: true,
+          product: { select: { name: true, brand: true, size: true, imageUrl: true } },
         },
       },
     },
@@ -44,7 +52,7 @@ export default async function OrderSuccessPage({
           <p className="success-house">FRANÇOIS GRÉGOIRE &bull; PARIS</p>
           <h1 className="success-title">MERCI POUR VOTRE COMMANDE</h1>
           <p className="success-subtitle">
-            Your fragrance order has been received and confirmed in our boutique registry.
+            Your test order has been received. No payment was taken.
           </p>
         </div>
 
@@ -59,21 +67,18 @@ export default async function OrderSuccessPage({
           </div>
           <div className="meta-col">
             <span className="meta-label">STATUS</span>
-            <span className="meta-val status-confirmed">{order.status}</span>
+            <span className="meta-val">Awaiting payment</span>
           </div>
           <div className="meta-col">
-            <span className="meta-label">PAYMENT METHOD</span>
-            <span className="meta-val">Verified Test Transaction</span>
+            <span className="meta-label">PAYMENT</span>
+            <span className="meta-val">Not taken (test order)</span>
           </div>
         </div>
 
         <div className="success-section">
           <h2>SHIPPING DESTINATION</h2>
           <div className="shipping-details-card">
-            <p className="recipient-name"><strong>{order.customerName}</strong></p>
-            <p>{order.shippingAddress}</p>
-            <p>{order.city}, {order.postalCode}</p>
-            <p className="recipient-email">Confirmation dispatched to: <em>{order.customerEmail}</em></p>
+            <p>Your name, address and email are saved with the order. They are not shown here because anyone with this link can open the page.</p>
           </div>
         </div>
 
@@ -118,7 +123,7 @@ export default async function OrderSuccessPage({
           </div>
           <div className="tot-divider"></div>
           <div className="tot-row final-total">
-            <span>Total Paid</span>
+            <span>Order Total</span>
             <span>{formatPrice(order.totalAmount)}</span>
           </div>
         </div>
