@@ -57,7 +57,6 @@ export default function CheckoutPage() {
         items: items.map((i) => ({
           productId: i.id,
           quantity: i.quantity,
-          price: i.price,
         })),
       });
 
@@ -169,6 +168,9 @@ export default function CheckoutPage() {
                   id="postalCode"
                   type="text"
                   required
+                  inputMode="numeric"
+                  pattern="[0-9]{4}"
+                  title="Four digits"
                   placeholder="e.g. 1634"
                   value={form.postalCode}
                   onChange={(e) => setForm({ ...form, postalCode: e.target.value })}
@@ -222,8 +224,10 @@ export default function CheckoutPage() {
               </label>
             </div>
 
+            <p>This is a test order. No payment is taken.</p>
+
             {errorMessage && (
-              <div className="checkout-error-banner">
+              <div className="checkout-error-banner" role="alert">
                 {errorMessage}
               </div>
             )}
@@ -233,7 +237,7 @@ export default function CheckoutPage() {
               className="place-order-btn"
               disabled={isSubmitting}
             >
-              {isSubmitting ? 'CONFIRMING ORDER WITH NEON POSTGRES...' : `CONFIRM ORDER &bull; ${formatPrice(total)}`}
+              {isSubmitting ? 'PLACING ORDER...' : `PLACE TEST ORDER • ${formatPrice(total)}`}
             </button>
           </form>
         </div>
@@ -245,7 +249,7 @@ export default function CheckoutPage() {
             
             <div className="checkout-items-mini-list">
               {items.map((item) => (
-                <div key={item.id} className="checkout-item-mini">
+                <div key={`${item.id}-${item.size ?? ''}`} className="checkout-item-mini">
                   <img src={item.imageUrl} alt={item.name} />
                   <div className="mini-info">
                     <h4>{item.name}</h4>
