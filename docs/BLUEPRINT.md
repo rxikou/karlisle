@@ -62,6 +62,8 @@ Type checking passes. Lint has 1 error and 19 warnings. There are no automated t
 
 ### Must fix before anything is public
 
+**Phase 0 status, 2026-12-26:** 1, 2, 4, 5 and 6 are fixed. For 3, orders are now saved as `PENDING_PAYMENT`; saving the payment method needs a database change and moves to phase 4. For 7, the photos go when our own perfumes replace them in phase 3. Builds no longer need the database.
+
 | # | Problem | Where |
 |---|---|---|
 | 1 | Next.js 16.2.10 has published critical advisories, including remote code execution on Windows-hosted servers and through AVIF images. `npm audit` names 16.5.3 as the fix | `package.json` |
