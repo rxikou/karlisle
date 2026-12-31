@@ -1,5 +1,5 @@
 {
-  "name": "next-app",
+  "name": "karlisle",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -8,7 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "test": "tsx --test tests/order.test.ts tests/cart.test.ts"
+    "test": "tsx --test tests/order.test.ts tests/bag.test.ts tests/perfumes.test.ts"
   },
   "dependencies": {
     "@prisma/client": "^5.22.0",
