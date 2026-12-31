@@ -1,0 +1,137 @@
+/* Words on the left like every other section, vials on the right half, under the second story of the journal.
+   .vials is exactly as large as the six vials; the paper around them hangs outside it and melts away. So the last vial ends
+   on the page's right edge and the button ends level with the glass. The extra space above separates it from the journal. */
+.set {
+  align-items: stretch;
+  row-gap: 0;
+  overflow-x: clip;
+  padding-top: calc(var(--room) * 1.7);
+  grid-template-rows: 1fr auto;
+}
+
+.set h2,
+.words {
+  grid-column: 1 / 7;
+}
+
+.set h2 {
+  align-self: end;
+}
+
+.words p {
+  margin-top: 16px;
+}
+
+.words :global(.buy) {
+  margin-top: 28px;
+}
+
+.vials {
+  position: relative;
+  grid-column: 7 / 13;
+  grid-row: 1 / 3;
+  aspect-ratio: 1208 / 650;
+  --melt: linear-gradient(90deg, #0000 3%, #000 9%, #000 87%, #0009 92%, #0002 96%, #0000 99%),
+    linear-gradient(#0000 2%, #0003 6%, #000 16%, #000 86%, #0003 94%, #0000 98%);
+}
+
+.vials > * {
+  position: absolute;
+  left: -12%;
+  top: -29.23%;
+  width: 126.66%;
+  max-width: none;
+  pointer-events: none;
+  -webkit-mask: var(--melt);
+  -webkit-mask-composite: source-in;
+  mask: var(--melt);
+  mask-composite: intersect;
+}
+
+.vials img {
+  height: auto;
+}
+
+.pour {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .set {
+    grid-template-rows: none;
+    padding-top: 96px;
+  }
+
+  .set h2,
+  .vials,
+  .words {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+
+  .vials {
+    margin: 58px 0 44px;
+  }
+
+  .words p {
+    margin: 0;
+  }
+
+  .words :global(.buy) {
+    margin-top: 22px;
+  }
+}
+
+/* The vials fill, one after the other */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .vials {
+      view-timeline: --vials block 0px;
+    }
+
+    .pour {
+      display: block;
+      aspect-ratio: 3 / 2;
+    }
+
+    @keyframes fill {
+      from {
+        --y: 82%;
+        opacity: 1;
+      }
+      88% {
+        --y: 47.6%;
+        opacity: 1;
+      }
+      to {
+        --y: 47%;
+        opacity: 0;
+      }
+    }
+
+    @keyframes clear {
+      to {
+        opacity: 0;
+      }
+    }
+
+    .pour i {
+      position: absolute;
+      top: 0;
+      height: 100%;
+      background-image: url('../../images/home/vials-empty.webp');
+      background-repeat: no-repeat;
+      -webkit-mask: linear-gradient(#000 calc(var(--y) - 0.25%), #0000 calc(var(--y) + 0.35%));
+      mask: linear-gradient(#000 calc(var(--y) - 0.25%), #0000 calc(var(--y) + 0.35%));
+      animation: fill linear both;
+      animation-timeline: --vials;
+      animation-range: cover calc(25% + var(--i) * 1.4%) cover calc(40% + var(--i) * 1.4%);
+    }
+
+    .pour .paper {
+      -webkit-mask: none;
+      mask: none;
+      animation-name: clear;
+    }
+  }
+}

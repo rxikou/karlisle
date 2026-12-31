@@ -1,0 +1,231 @@
+/* Names, bottle and right column share one top line and one ground line.
+   --B is the height of the glass bottle (53.2% of its picture), --G the space under the ground line.
+   Six names at 1.2 line height measure 6.7 letters from the top of the first to the foot of the last. */
+.hero {
+  position: relative;
+  padding: 0 var(--g);
+  overflow: clip visible;
+}
+
+.hero label {
+  display: block;
+  width: max-content;
+  cursor: pointer;
+}
+
+.hero label span {
+  display: block;
+  margin-left: -0.05em;
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  color: var(--grey);
+  transition: color 0.3s;
+}
+
+.hero input {
+  position: absolute;
+  opacity: 0;
+}
+
+.hero input:checked ~ span {
+  color: var(--ink);
+}
+
+.hero input:focus-visible ~ span {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.hero h1 {
+  letter-spacing: -0.025em;
+}
+
+.bottle {
+  aspect-ratio: 1000 / 1240;
+  pointer-events: none;
+}
+
+.bottle img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.55s;
+}
+
+.bottle img[data-on] {
+  opacity: 1;
+}
+
+.words p {
+  font-size: clamp(17px, 1.2vw, 22px);
+  line-height: 1.45;
+  text-wrap: balance;
+}
+
+@media (min-width: 901px) {
+  .hero {
+    --H: clamp(650px, 100svh - var(--ban), 1200px);
+    --B: min(var(--H) - 230px, 42vw, 760px);
+    --G: calc((var(--H) - 76px - var(--B)) / 2);
+    --n: calc(var(--B) / 6.7);
+    --h: calc(var(--B) / 0.532);
+    --t: clamp(27px, 2.85vw, 56px);
+    height: var(--H);
+  }
+
+  .hero h1 {
+    position: absolute;
+    left: var(--side);
+    right: var(--g);
+    bottom: calc(var(--G) + var(--B) - 1.9725 * var(--t));
+    font-size: var(--t);
+    line-height: 1.08;
+  }
+
+  .hero fieldset {
+    position: absolute;
+    left: var(--g);
+    bottom: calc(var(--G) - 0.2525 * var(--n));
+    z-index: 1;
+  }
+
+  .hero label span {
+    font-size: var(--n);
+    line-height: 1.2;
+  }
+
+  .bottle {
+    position: absolute;
+    left: 54%;
+    bottom: calc(var(--G) - 0.232 * var(--h));
+    height: var(--h);
+    transform: translateX(-42%);
+  }
+
+  .words {
+    position: absolute;
+    left: var(--side);
+    right: var(--g);
+    bottom: var(--G);
+  }
+
+  .words :global(.buy) {
+    display: grid;
+    gap: 14px;
+    margin-top: 16px;
+    justify-items: start;
+  }
+}
+
+@media (max-width: 900px) {
+  .hero {
+    display: flex;
+    flex-direction: column;
+    padding: 92px var(--g) 30px;
+  }
+
+  .hero h1 {
+    margin-bottom: 16px;
+    font-size: min(8.4vw, 56px);
+    line-height: 1.05;
+  }
+
+  .hero fieldset {
+    display: grid;
+    grid-template: repeat(3, auto) / auto auto;
+    grid-auto-flow: column;
+    justify-content: space-between;
+  }
+
+  .hero label span {
+    font-size: min(8.3vw, 60px);
+    line-height: 1.36;
+  }
+
+  .bottle {
+    position: relative;
+    align-self: center;
+    height: min(135vw, 56svh);
+    margin: -7svh 0 -6svh;
+    transform: translateX(8%);
+  }
+
+  .words {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 12px;
+  }
+
+  .words :global(.buy) {
+    justify-content: space-between;
+  }
+}
+
+@media (max-width: 350px) {
+  .words :global(.buy),
+  .words :global(.two) {
+    gap: 12px;
+    font-size: 18px;
+  }
+
+  .words :global(.btn) {
+    padding: 12px;
+  }
+}
+
+/* The words leave first, the bottle stays a little longer */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .hero {
+      view-timeline: --hero block 0px;
+    }
+
+    @keyframes leave {
+      to {
+        opacity: 0;
+        translate: 0 -30px;
+      }
+    }
+
+    @keyframes linger {
+      50% {
+        opacity: 1;
+      }
+      to {
+        opacity: 0;
+        translate: 0 24vh;
+      }
+    }
+
+    /* On a phone the button is under the bottle, so the bottle stays in its place */
+    @keyframes fade {
+      50% {
+        opacity: 1;
+      }
+      to {
+        opacity: 0;
+      }
+    }
+
+    .hero :is(h1, fieldset),
+    .words {
+      animation: leave linear both;
+      animation-timeline: --hero;
+      animation-range: exit 8% exit 52%;
+    }
+
+    .bottle {
+      animation: linger linear both;
+      animation-timeline: --hero;
+      animation-range: exit 0% exit 66%;
+    }
+
+    @media (max-width: 900px) {
+      .bottle {
+        animation-name: fade;
+      }
+    }
+  }
+}

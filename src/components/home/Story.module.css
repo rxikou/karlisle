@@ -1,0 +1,86 @@
+.photo {
+  overflow: hidden;
+  height: clamp(300px, 64svh, 46vw);
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.dune {
+  grid-column: 1 / 8;
+}
+
+.dune img {
+  object-position: 58% 50%;
+}
+
+.cap {
+  grid-column: 8 / 13;
+}
+
+@media (max-width: 900px) {
+  .photo {
+    height: 50vw;
+  }
+}
+
+@media (max-width: 599px) {
+  .photo {
+    grid-column: 1 / -1;
+    height: auto;
+    aspect-ratio: 1 / 1.05;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .story {
+    --edge: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 9C7 2 13 1 21 6S35 15 45 9 58 1 66 4 88 15 100 7V100H0z'/%3E%3C/svg%3E");
+  }
+
+  @keyframes open {
+    from {
+      -webkit-mask-position: 0 -400%;
+      mask-position: 0 -400%;
+    }
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      translate: 0 14px;
+    }
+  }
+
+  .photo[data-reveal] {
+    -webkit-mask: var(--edge) 0 100% / 100% 125% no-repeat;
+    mask: var(--edge) 0 100% / 100% 125% no-repeat;
+  }
+
+  .photo[data-reveal='wait'] {
+    -webkit-mask-position: 0 -400%;
+    mask-position: 0 -400%;
+  }
+
+  .photo[data-reveal='in'] {
+    animation: open 1.7s var(--calm) both;
+  }
+
+  .cap[data-reveal='in'] {
+    animation-delay: 0.25s;
+  }
+
+  .story :is(h2, p)[data-reveal='wait'] {
+    opacity: 0;
+  }
+
+  .story :is(h2, p)[data-reveal='in'] {
+    animation: rise 0.9s var(--calm) both;
+  }
+
+  .story p[data-reveal='in'] {
+    animation-delay: 0.12s;
+  }
+}

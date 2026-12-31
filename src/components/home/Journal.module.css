@@ -1,0 +1,87 @@
+.journal .head {
+  padding-bottom: clamp(28px, 3vw, 48px);
+}
+
+.lead {
+  position: relative;
+  display: block;
+  text-decoration: none;
+}
+
+/* The plain photo melts into the page: no faint edge where the backgrounds almost match */
+.lead img {
+  width: 100%;
+  height: min(88svh, 52vw);
+  object-fit: cover;
+  object-position: 50% 46%;
+  -webkit-mask: linear-gradient(90deg, #0000 7%, #000 27%), linear-gradient(#0000, #000 13%, #000 87%, #0000);
+  -webkit-mask-composite: source-in;
+  mask: linear-gradient(90deg, #0000 7%, #000 27%), linear-gradient(#0000, #000 13%, #000 87%, #0000);
+  mask-composite: intersect;
+}
+
+.lead > div {
+  position: absolute;
+  left: var(--g);
+  top: clamp(28px, 3.4vw, 56px);
+  width: calc(5 * var(--col) + 4 * var(--gap));
+}
+
+.lead h3 {
+  margin-bottom: 20px;
+  font-size: clamp(32px, 3.5vw, 56px);
+  line-height: 1.04;
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--gap);
+  padding: var(--gap) var(--g) 0;
+}
+
+@media (max-width: 900px) {
+  .lead img {
+    height: auto;
+    aspect-ratio: 4 / 5;
+    -webkit-mask: linear-gradient(#0000, #000 13%, #000 87%, #0000);
+    mask: linear-gradient(#0000, #000 13%, #000 87%, #0000);
+  }
+
+  .lead > div {
+    position: static;
+    width: auto;
+    padding: 20px var(--g) 14px;
+  }
+
+  .pair {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+    padding-top: 22px;
+  }
+}
+
+/* The photos move a little slower than the page */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .lead {
+      view-timeline: --lead block 0px;
+    }
+
+    @keyframes slower {
+      from {
+        translate: 0 -46px;
+      }
+      to {
+        translate: 0 46px;
+      }
+    }
+
+    .lead img {
+      animation: slower linear both;
+      animation-timeline: --lead;
+      animation-range: cover 0% cover 100%;
+      will-change: translate;
+    }
+  }
+}
