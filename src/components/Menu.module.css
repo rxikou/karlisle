@@ -1,0 +1,180 @@
+/* The logo sits exactly on the one in the header, so only the rest changes. */
+.menu {
+  inset: 0;
+  width: 100%;
+  padding: var(--menu-top, 0px) var(--g) 0;
+  background: var(--paper);
+  grid-template-columns: 7fr 5fr;
+  grid-template-rows: var(--hh) 1fr;
+  gap: 0 var(--gap);
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+}
+
+.menu[open] {
+  display: grid;
+}
+
+.bar {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.bar .close {
+  --drop: 1px;
+  padding: 8px 0;
+  font-weight: 400;
+}
+
+.logo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.names {
+  align-self: center;
+  padding-bottom: 84px;
+}
+
+.names a {
+  display: block;
+  width: max-content;
+  font-size: min(7vw, (100svh - var(--menu-top, 0px)) * 0.112, 112px);
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  font-weight: 500;
+  text-decoration: none;
+  color: var(--grey);
+  transition: color 0.4s;
+}
+
+.names a:is(:hover, :focus-visible, [data-on]) {
+  color: var(--ink);
+}
+
+.bottles {
+  position: relative;
+  min-height: 0;
+}
+
+.bottles img {
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  height: min(96svh, 54vw);
+  width: auto;
+  max-width: none;
+  transform: translate(-46%, -50%);
+  opacity: 0;
+  transition: opacity 0.55s;
+}
+
+.bottles img[data-on] {
+  opacity: 1;
+}
+
+.more {
+  position: absolute;
+  right: var(--g);
+  bottom: 34px;
+  left: var(--g);
+}
+
+.more ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 30px;
+}
+
+.more a {
+  --drop: -2px;
+  display: inline-block;
+  padding: 4px 0;
+}
+
+/* The names arrive one after the other, once */
+.names li,
+.more,
+.bottles {
+  transition: opacity 0.6s ease, transform 0.8s var(--calm);
+}
+
+.names li {
+  transition-delay: 60ms;
+}
+
+.names li:nth-child(2) {
+  transition-delay: 105ms;
+}
+
+.names li:nth-child(3) {
+  transition-delay: 150ms;
+}
+
+.names li:nth-child(4) {
+  transition-delay: 195ms;
+}
+
+.names li:nth-child(5) {
+  transition-delay: 240ms;
+}
+
+.names li:nth-child(6) {
+  transition-delay: 285ms;
+}
+
+.bottles {
+  transition-delay: 0.12s;
+}
+
+.more {
+  transition-delay: 0.34s;
+}
+
+@starting-style {
+  .menu[open] .names li {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  .menu[open] :is(.more, .bottles) {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 900px) {
+  .menu {
+    grid-template-columns: 1fr;
+    grid-template-rows: var(--hh) 1fr auto;
+  }
+
+  .bottles {
+    display: none;
+  }
+
+  .names {
+    padding: 0;
+  }
+
+  .names a {
+    font-size: min(13.5vw, (100svh - var(--menu-top, 0px)) * 0.094);
+    line-height: 1.2;
+  }
+
+  .more {
+    position: static;
+    padding: 0 0 30px;
+  }
+
+  .more ul {
+    gap: 8px 22px;
+  }
+
+  .more a {
+    padding: 6px 0;
+  }
+}

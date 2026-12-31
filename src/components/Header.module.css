@@ -1,0 +1,29 @@
+/* Menu, the logo and the bag. It stays at the top. */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  height: var(--hh);
+  margin-bottom: calc(-1 * var(--hh));
+  padding: 0 var(--g);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: background 0.4s;
+}
+
+.header[data-scrolled] {
+  background: var(--paper);
+}
+
+.logo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.word {
+  --drop: 1px;
+  padding: 8px 0;
+}

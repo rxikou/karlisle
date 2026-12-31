@@ -1,0 +1,51 @@
+/* The logo is 7043 by 1319. The stamp is drawn at its larger size, so it is sharp in both places. */
+.logo {
+  --height: 36px;
+  --stamp: 46px;
+  --scale: 0.7826;
+  display: block;
+  position: relative;
+  width: calc(var(--height) * 5.3396);
+  height: var(--height);
+  fill: var(--ink);
+}
+
+.stamp {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--stamp);
+  height: var(--stamp);
+  max-width: none;
+  transform-origin: 0 0;
+  transform: scale(var(--scale));
+  transition: transform 0.75s var(--calm);
+}
+
+.name {
+  position: absolute;
+  right: 0;
+  top: 0;
+  height: 100%;
+  width: 73.65%;
+  will-change: opacity;
+  transition: opacity 0.5s 0.3s;
+}
+
+.logo[data-stamped] .stamp {
+  transform: translate(calc(var(--height) * 2.6698 - var(--stamp) / 2), calc(var(--height) / 2 - var(--stamp) / 2)) scale(1);
+  transition-delay: 0.14s;
+}
+
+.logo[data-stamped] .name {
+  opacity: 0;
+  transition: opacity 0.32s;
+}
+
+@media (max-width: 900px) {
+  .logo {
+    --height: 27px;
+    --stamp: 40px;
+    --scale: 0.675;
+  }
+}

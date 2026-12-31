@@ -1,54 +1,51 @@
+import Image from 'next/image';
 import Link from 'next/link';
+import { perfumes } from '@/data/perfumes';
+import { GIFT_PRICE } from '@/data/products';
+import logo from '@/images/karlisle-white.svg';
+import { formatPrice } from '@/lib/money';
+import { pages } from './links';
+import styles from './Footer.module.css';
 
-export default function Footer() {
+/** A band of the carved cap, then black. It lies under the page, and the page uncovers it. */
+export function Footer() {
   return (
-    <footer className="luxury-footer">
-      <div className="footer-container">
-        <div className="footer-col brand-col">
-          <h3>FRANÇOIS GRÉGOIRE</h3>
-          <p className="footer-desc">
-            Purveyor of niche and haute French perfumery. Bringing timeless olfactory artistry directly to the Philippine market.
-          </p>
-          <p className="footer-location">
-            Flagship Atelier: Bonifacio Global City, Taguig &bull; Paris 8e
-          </p>
+    <footer className={styles.footer}>
+      <div className={styles.band} />
+      <div className={styles.columns}>
+        <div className={styles.logo}>
+          <Image src={logo} alt="Karlisle" />
         </div>
-
-        <div className="footer-col">
-          <h4>THE HOUSES</h4>
+        <nav className={styles.perfumes} aria-label="All perfumes">
+          <h2>Perfumes</h2>
           <ul>
-            <li><Link href="/catalog/jean-paul-gaultier">Jean Paul Gaultier</Link></li>
-            <li><Link href="/catalog/maison-margiela">Maison Margiela</Link></li>
-            <li><Link href="/catalog/maison-francis-kurkdjian">Maison Francis Kurkdjian</Link></li>
-            <li><Link href="/catalog">All Fragrances</Link></li>
+            {perfumes.map(({ slug, name }) => (
+              <li key={slug}>
+                <Link className="draw" href={`/perfumes/${slug}`}>
+                  {name}
+                </Link>
+              </li>
+            ))}
           </ul>
-        </div>
-
-        <div className="footer-col">
-          <h4>CLIENT SERVICE</h4>
+        </nav>
+        <nav className={styles.explore} aria-label="Explore">
+          <h2>Explore</h2>
           <ul>
-            <li><Link href="/cart">My Shopping Bag</Link></li>
-            <li><Link href="/checkout">Express Checkout</Link></li>
-            <li><span>Authenticity Guarantee</span></li>
-            <li><span>Complimentary 2ml Samples</span></li>
+            {pages.map(({ href, name }) => (
+              <li key={href}>
+                <Link className="draw" href={href}>
+                  {name}
+                </Link>
+              </li>
+            ))}
           </ul>
-        </div>
-
-        <div className="footer-col">
-          <h4>NEWSLETTER & VIP</h4>
-          <p className="newsletter-perk">
-            Receive early access to limited release batches and private fragrance previews.
-          </p>
-          <div className="footer-secure-tag">
-            <span>🔒 SSL Secured &bull; Neon Cloud Database</span>
-          </div>
+        </nav>
+        <div className={styles.know}>
+          <h2>Good to know</h2>
+          <p>Free delivery in the Philippines. Any order can be a gift for {formatPrice(GIFT_PRICE)}.</p>
         </div>
       </div>
-
-      <div className="footer-bottom">
-        <p>&copy; {new Date().getFullYear()} François Grégoire Haute Parfumerie. All rights reserved.</p>
-        <p className="footer-tech-tag">Built with Next.js 16, React 19, TypeScript &amp; Neon PostgreSQL</p>
-      </div>
+      <p className={styles.end}>Karlisle is a concept store made for a portfolio. Nothing here is for sale.</p>
     </footer>
   );
 }

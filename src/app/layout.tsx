@@ -1,35 +1,55 @@
-import type { Metadata } from 'next';
+// First, so the styles of each part can build on it
 import './globals.css';
-import Header from '@/components/Header';
-import Footer from '@/components/Footer';
-import NewsletterModal from '@/components/NewsletterModal';
-import Toast from '@/components/Toast';
+import type { Metadata } from 'next';
+import localFont from 'next/font/local';
+import { Bag } from '@/components/Bag';
+import { Banner } from '@/components/Banner';
+import { BANNER_SCRIPT } from '@/components/bannerScript';
+import { Footer } from '@/components/Footer';
+import { Header } from '@/components/Header';
+import { Menu } from '@/components/Menu';
+import { Status } from '@/components/Status';
+import { Waves } from '@/components/Waves';
+
+const jost = localFont({ src: './fonts/Jost.woff2', weight: '100 900', variable: '--font-jost' });
+
+// Jost has no peso sign, so ₱ alone comes from Hanken Grotesk
+const peso = localFont({
+  src: './fonts/Peso.woff2',
+  weight: '100 900',
+  variable: '--font-peso',
+  adjustFontFallback: false,
+  declarations: [{ prop: 'unicode-range', value: 'U+20B1' }],
+});
 
 export const metadata: Metadata = {
-  title: 'François Grégoire',
-  description: 'Minimalist eCommerce platform for premium fragrances',
+  title: { default: 'Karlisle: six perfumes, one simple bottle', template: '%s | Karlisle' },
+  description: 'Six perfumes from places and plants in the Philippines, in one simple glass bottle with a carved cap.',
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
-    <html lang="en">
+    <html
+      lang="en"
+      className={`${jost.variable} ${peso.variable}`}
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+    >
       <head>
-        <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=League+Gothic&display=swap" rel="stylesheet" />
-        <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&display=swap" rel="stylesheet" />
+        <script dangerouslySetInnerHTML={{ __html: BANNER_SCRIPT }} />
       </head>
       <body>
-        <Toast />
-        <NewsletterModal />
+        <a className="skip" href="#main">
+          Skip to content
+        </a>
+        <Waves />
+        <Banner />
         <Header />
-        {children}
+        <main id="main">{children}</main>
         <Footer />
+        <Menu />
+        <Bag />
+        <Status />
       </body>
     </html>
   );

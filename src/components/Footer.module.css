@@ -1,0 +1,110 @@
+.footer {
+  margin-top: var(--room);
+  background: var(--ink);
+  color: #fff;
+  font-size: 18px;
+}
+
+.band {
+  height: clamp(120px, 13vw, 220px);
+  background: url('../images/textures/cap-band.webp') 50% 50% / cover;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: var(--gap);
+  padding: clamp(44px, 4.4vw, 76px) var(--g) 0;
+}
+
+.logo {
+  grid-column: 1 / 6;
+}
+
+.logo img {
+  height: clamp(150px, 13vw, 210px);
+  width: auto;
+}
+
+.perfumes {
+  grid-column: 6 / 9;
+}
+
+.explore {
+  grid-column: 9 / 11;
+}
+
+.know {
+  grid-column: 11 / 13;
+}
+
+.footer h2 {
+  font-size: 18px;
+  letter-spacing: 0;
+  line-height: 1.3;
+  margin-bottom: 8px;
+}
+
+.footer p {
+  font-size: 17px;
+  line-height: 1.45;
+  max-width: 36ch;
+}
+
+.footer .end {
+  padding: clamp(40px, 4vw, 68px) var(--g) calc(30px + var(--bar));
+  color: var(--line);
+  max-width: none;
+}
+
+.footer a {
+  --drop: -2px;
+  display: inline-block;
+  padding: 4px 0;
+}
+
+.footer :focus-visible {
+  outline-color: #fff;
+}
+
+@media (max-width: 900px) {
+  .columns {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 32px;
+  }
+
+  .logo,
+  .know {
+    grid-column: 1 / -1;
+  }
+
+  .perfumes,
+  .explore {
+    grid-column: auto;
+  }
+
+  .footer a {
+    padding: 6px 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .footer {
+      view-timeline: --foot block 0px;
+      overflow: clip;
+    }
+
+    @keyframes under {
+      from {
+        translate: 0 -420px;
+      }
+    }
+
+    .footer > * {
+      animation: under linear both;
+      animation-timeline: --foot;
+      animation-range: entry 0% entry 100%;
+    }
+  }
+}
