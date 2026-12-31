@@ -48,3 +48,8 @@ next-env.d.ts
 
 # browser test logs
 /.playwright-mcp/
+
+# design: renders and generated patterns
+/design/build/
+/design/assets/
+__pycache__/

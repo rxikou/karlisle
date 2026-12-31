@@ -14,6 +14,9 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // Archived static site.
     "legacy/**",
+    // HTML mockups and picture scripts, not part of the app.
+    "docs/**",
+    "design/**",
   ]),
 ]);
 
