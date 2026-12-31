@@ -1,0 +1,28 @@
+/* Buttons and links. This is the brand standard (docs/brand/index.html). Loaded last.
+   Black buttons turn into the carved cap, outline buttons into carved paper.
+   Text buttons and the chosen note stand on a still wave: the small wave from the A in the logo.
+   Menu words and other links have no line until you point at them; then the wave is drawn once. */
+:root{--wave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='8' viewBox='0 0 64 8'%3E%3Cpath d='M0 4C5 1.2 9 1.2 14 4S23 6.9 29 4 37 2 42 4 59 6.8 64 4' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3C/svg%3E");
+--wave-bold:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='8' viewBox='0 0 64 8'%3E%3Cpath d='M0 4C5 1.2 9 1.2 14 4S23 6.9 29 4 37 2 42 4 59 6.8 64 4' fill='none' stroke='%23000' stroke-width='2.4'/%3E%3C/svg%3E")}
+.head nav a,.menu nav a,.line,.p-more a,.words button,.p-next h3,.bagb,.menub{position:relative}
+.p-next h3{width:max-content;max-width:100%}.menu nav a{width:max-content;min-width:100%}
+.head nav a::after,.menu nav a::after,.line::after,.p-more a::after,.words button::after,.p-next h3::after,.bagb::after,.menub::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:8px;background:currentColor;-webkit-mask:var(--wave) 0 50%/64px 8px repeat-x;mask:var(--wave) 0 50%/64px 8px repeat-x;pointer-events:none}
+.head nav a::after,.menu nav a::after,.p-more a::after,.p-next h3::after,.bagb::after,.menub::after{clip-path:inset(0 100% 0 0);opacity:0;transition:opacity .25s,clip-path 0s .25s}
+.head nav a::after,.bagb::after,.menub::after{bottom:1px}.menu nav a::after{bottom:4px}.p-next h3::after{bottom:-7px}.p-more a::after{bottom:-6px}
+
+/* still waves: never drawn, never moving */
+.line,.line:hover,.l-f a:hover>div .line{border-bottom:1px solid transparent;padding-bottom:2px;text-decoration:none}
+.words button,.words button:hover,.words [aria-pressed=true]{border-color:transparent}.words button::after{bottom:-7px;opacity:0;transition:opacity .3s}.words [aria-pressed=true]::after{opacity:1;-webkit-mask-image:var(--wave-bold);mask-image:var(--wave-bold)}
+
+.btn,.qty button,.step{position:relative;isolation:isolate;overflow:hidden}.btn,.btn:hover{background:var(--ink)}
+.btn::before,:is(.qty button,.step)::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url(images/button-cap.webp) 40% 50%/auto 130%;opacity:0;transition:opacity .45s}
+.btn.out,.btn.out:hover{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}.btn.out::before{inset:1.5px;background:url(images/waves.webp) 62% 40%/520px auto}
+:is(.qty button,.step)::before{background-size:auto 150%;transition-duration:.3s}:is(.qty button,.step){transition:color .2s .05s}
+.btn:focus-visible::before,:is(.qty button,.step):focus-visible::before,.btn.on::before,.step.on::before{opacity:1}:is(.qty button,.step):focus-visible,.step.on{color:#fff}.btn:active::before{filter:brightness(.72)}.btn.out:active::before{filter:brightness(.94)}
+@media(hover:hover){
+.head nav a:hover{border-color:transparent}.words button:hover::after{opacity:1}
+.line:hover::after,a:hover>div .line::after{-webkit-mask-image:var(--wave-bold);mask-image:var(--wave-bold)}
+.p-more a{transition:text-decoration-color .2s}.p-more a:hover{text-decoration-thickness:1px;text-decoration-color:transparent}.p-next a:hover h3{text-decoration:none}
+:is(.head nav a,.menu nav a,.p-more a,.bagb,.menub):hover::after,.p-next a:hover h3::after{opacity:1;clip-path:inset(0);transition:opacity .1s,clip-path .5s cubic-bezier(.3,.6,.2,1)}
+.btn:hover::before,:is(.qty button,.step):hover::before{opacity:1}:is(.qty button,.step):hover{color:#fff}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}

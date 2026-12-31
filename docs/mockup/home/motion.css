@@ -1,0 +1,36 @@
+/* The chosen scroll effects of the home page. The extra HTML comes from design/motion.py. Loaded last.
+   Everything here follows the scrollbar, so nothing moves unless you scroll, except the two photos under "Waves you can feel":
+   those open once and stay still. Browsers without scroll timelines, and people who ask for less motion, get the plain page. */
+@property --y{syntax:'<percentage>';inherits:true;initial-value:47%}
+.fr{display:block;overflow:clip}.pour{display:none}
+@media(prefers-reduced-motion:no-preference){
+/* Waves you can feel: the photos open from a wave-shaped edge. motion.js adds "wait", then "in" */
+#story{--edge:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 9C7 2 13 1 21 6S35 15 45 9 58 1 66 4 88 15 100 7V100H0z'/%3E%3C/svg%3E")}
+@keyframes rise{from{opacity:0;translate:0 14px}}@keyframes open{from{-webkit-mask-position:0 -400%;mask-position:0 -400%}}
+#story .ph.wait{-webkit-mask:var(--edge) 0 -400%/100% 125% no-repeat;mask:var(--edge) 0 -400%/100% 125% no-repeat}#story :is(h2,p).wait{opacity:0}
+#story .ph.in{-webkit-mask:var(--edge) 0 100%/100% 125% no-repeat;mask:var(--edge) 0 100%/100% 125% no-repeat;animation:open 1.7s var(--calm) both}#story .carved.in{animation-delay:.25s}
+#story :is(h2,p).in{animation:rise .9s var(--calm) both}#story p.in{animation-delay:.12s}
+@supports(animation-timeline:view()){
+/* First screen: the words leave first, the bottle stays a little longer */
+.c-hero{view-timeline:--top block 0px}@keyframes leave{to{opacity:0;translate:0 -30px}}@keyframes linger{50%{opacity:1}to{opacity:0;translate:0 24vh}}
+.c-hero :is(fieldset,h1,.c-buy){animation:leave linear both;animation-timeline:--top;animation-range:exit 8% exit 52%}
+.c-hero .bottle{animation:linger linear both;animation-timeline:--top;animation-range:exit 0% exit 66%}
+@media(max-width:900px){@keyframes linger{50%{opacity:1}to{opacity:0}}} /* on a phone the button is under the bottle, so the bottle stays in its place */
+/* Notes: they darken in reading order while the bottle rises */
+.f-notes{view-timeline:--notes block 0px}@keyframes ink{from{opacity:.16}}@keyframes up{from{translate:0 90px}to{translate:0 -30px}}
+.f-notes .words li{animation:ink linear both;animation-timeline:--notes;animation-range:cover calc(20% + var(--i)*1.05%) cover calc(27% + var(--i)*1.05%)}
+.f-notes .hit>img{animation:up linear both;animation-timeline:--notes;animation-range:cover}
+/* Journal: the photos move a little slower than the page */
+@keyframes lead{from{translate:0 -46px}to{translate:0 46px}}@keyframes drift{to{translate:0 calc(-100%*.15/1.15)}}
+.f-lead{view-timeline:--lead block 0px}.f-lead img{animation:lead linear both;animation-timeline:--lead;animation-range:cover;will-change:translate}
+.f-two{view-timeline:--two block 0px}.fr{aspect-ratio:1/1.08}.f-read .fr img{height:115%;aspect-ratio:auto;max-width:none;animation:drift linear both;animation-timeline:--two;animation-range:cover;will-change:translate}
+/* Testers: the vials fill. The empty ones have the same place and the same soft edges as the photo under them */
+.vials{view-timeline:--vials block 0px}
+.pour{display:block;position:absolute;left:-12%;top:-29.23%;width:126.66%;aspect-ratio:3/2;pointer-events:none;-webkit-mask:var(--melt);-webkit-mask-composite:source-in;mask:var(--melt);mask-composite:intersect}
+@keyframes pour{from{--y:82%;opacity:1}88%{--y:47.6%;opacity:1}to{--y:47%;opacity:0}}@keyframes clear{to{opacity:0}}
+.pour i{position:absolute;top:0;height:100%;background-image:url(images/vials-empty.webp);background-repeat:no-repeat;-webkit-mask:linear-gradient(#000 calc(var(--y) - .25%),#0000 calc(var(--y) + .35%));mask:linear-gradient(#000 calc(var(--y) - .25%),#0000 calc(var(--y) + .35%));animation:pour linear both;animation-timeline:--vials;animation-range:cover calc(25% + var(--i)*1.4%) cover calc(40% + var(--i)*1.4%)}
+.pour .g{-webkit-mask:none;mask:none;animation-name:clear}
+/* Footer: it lies under the page, and the page uncovers it */
+.l-f .foot{view-timeline:--foot block 0px;overflow:clip}@keyframes under{from{translate:0 -420px}}
+.foot>*{animation:under linear both;animation-timeline:--foot;animation-range:entry 0% entry 100%}
+}}

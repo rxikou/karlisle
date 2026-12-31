@@ -1,0 +1,48 @@
+/* The banner, header, menu and footer on every page. The HTML comes from design/parts.py. Loaded last. */
+:root{--ban:40px;--hh:76px;--lh:36px;--small:46px;--calm:cubic-bezier(.45,.05,.15,1)}.noban{--ban:0px}
+
+/* Banner. Closing it folds it away; it stays closed on the next pages too. */
+.ban{position:relative;z-index:4;height:40px;display:flex;align-items:center;justify-content:center;padding:0 60px;font-size:16px;line-height:1.25;box-shadow:inset 0 -1px var(--line);overflow:hidden;transition:height .6s var(--calm),opacity .3s,visibility 0s .6s}
+.ban.off{height:0;opacity:0;visibility:hidden}.noban .ban:not(.off){display:none}
+.ban .x{position:absolute;right:calc(var(--g) - 12px);top:1px;width:36px;height:36px;display:grid;place-items:center;font-size:22px;line-height:1;transition:opacity .2s}.ban .x:hover{opacity:.55}.ban .x:focus-visible{outline-offset:-3px}
+
+/* Header: Menu, the logo and the bag. It stays at the top. */
+.head.h-b{position:sticky;inset:auto;top:0;height:var(--hh);margin-bottom:calc(-1*var(--hh));justify-content:space-between;transition:background .4s}
+.h-b .menub{display:block;margin:0}.h-b .logo,.menu-all .logo{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+/* The logo is 7043 by 1319: a round stamp, then the name. Scrolling fades the name, then the stamp glides to the middle.
+   Scrolling back does the same in reverse. The stamp is drawn at its larger size, so it is sharp in both. */
+.lk{display:block;position:relative;width:calc(var(--lh)*5.3396);height:var(--lh)}.lk path{fill:var(--ink)}
+.lk .st{position:absolute;left:0;top:0;width:var(--small);height:var(--small);max-width:none;transform-origin:0 0;transform:scale(calc(var(--k)));transition:transform .75s var(--calm)}
+.lk .nm{position:absolute;right:0;top:0;height:100%;width:73.65%;will-change:opacity;transition:opacity .5s .3s}
+.lk{--k:.7826}.few .lk .st{transform:translate(calc(var(--lh)*2.6698 - var(--small)/2),calc(var(--lh)/2 - var(--small)/2)) scale(1);transition-delay:.14s}.few .lk .nm{opacity:0;transition:opacity .32s}
+@media(min-width:901px){html .l-f .c-hero{--H:clamp(650px,100svh - var(--ban),1200px);height:var(--H);min-height:0}.p-top{--P:min(calc(100svh - 98px - var(--ban) - var(--gap)),calc((8*var(--col) + 7*var(--gap))*2/3))}}
+
+/* The menu and the bag fade in and out */
+dialog{flex-direction:column;opacity:0;transition:opacity .4s ease,overlay .4s allow-discrete,display .4s allow-discrete}dialog[open]{opacity:1}
+dialog::backdrop{opacity:0;transition:opacity .4s ease,overlay .4s allow-discrete,display .4s allow-discrete}dialog[open]::backdrop{opacity:1}
+@starting-style{dialog[open],dialog[open]::backdrop{opacity:0}}
+
+/* The menu: six names, large, with the bottle beside them. Its logo sits exactly on the one in the header, so only the rest changes. */
+.menu-all{position:fixed;inset:0;width:100%;height:100dvh;max-width:none;margin:0;padding:var(--at,0px) var(--g) 0;background:var(--paper);grid-template-columns:7fr 5fr;grid-template-rows:var(--hh) 1fr;gap:0 var(--gap);overflow:hidden auto;overscroll-behavior:contain}.menu-all[open]{display:grid}
+.menu-all ul{overflow:visible}.menu-all li{display:block;border:0;padding:0}.menu-all .bar{grid-column:1/-1;display:flex;align-items:center;position:relative}.menu-all .bar .line{padding:8px 0;font-weight:400}.menu-all .bar .line::after{bottom:1px}
+.menu-all .names{align-self:center;padding-bottom:84px}.names a{display:block;width:max-content;font-size:min(7vw,(100svh - var(--at,0px))*.112,112px);line-height:1.1;letter-spacing:-.04em;font-weight:500;text-decoration:none;color:#8b837b;transition:color .4s}.names a:is(:hover,:focus-visible,.on){color:var(--ink)}
+.menu-all .see{position:relative;min-height:0}.see img{position:absolute;left:50%;top:44%;height:min(96svh,54vw);width:auto;max-width:none;transform:translate(-46%,-50%);opacity:0;transition:opacity .55s}.see img.on{opacity:1}
+.menu-all .more{position:absolute;right:var(--g);bottom:34px;left:var(--g)}.more ul{display:flex;flex-wrap:wrap;gap:8px 30px}
+/* the names arrive one after the other, once */
+.names li,.menu-all .more,.menu-all .see{transition:opacity .6s ease,transform .8s var(--calm)}.names li{transition-delay:calc(60ms + var(--i,0)*45ms)}.menu-all .see{transition-delay:.12s}.menu-all .more{transition-delay:.34s}
+@starting-style{.menu-all[open] .names li{opacity:0;transform:translateY(12px)}.menu-all[open] :is(.more,.see){opacity:0}}
+.names li:nth-child(2){--i:1}.names li:nth-child(3){--i:2}.names li:nth-child(4){--i:3}.names li:nth-child(5){--i:4}.names li:nth-child(6){--i:5}
+
+/* Footer: a band of the carved cap, then black */
+.l-f .foot{display:block;justify-items:stretch;text-align:left;padding:0;margin-top:var(--room);font-size:18px;background:var(--ink);color:#fff}
+.foot .band{height:clamp(120px,13vw,220px);background:url(images/cap-band.webp) 50% 50%/cover}
+.foot .cols{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--gap);padding:clamp(44px,4.4vw,76px) var(--g) 0}.foot .c1{grid-column:1/6}.foot .c2{grid-column:6/9}.foot .c3{grid-column:9/11}.foot .c4{grid-column:11/13}.foot .c1 img{height:clamp(150px,13vw,210px);width:auto}
+.l-f .foot h2{font-size:18px;font-weight:500;letter-spacing:0;line-height:1.3;margin-bottom:8px}.foot p{font-size:17px;line-height:1.45;max-width:36ch}.foot .end{padding:clamp(40px,4vw,68px) var(--g) 30px;color:#c4beb6;max-width:none}.foot :focus-visible{outline-color:#fff}
+/* links in the menu and footer get the small wave, drawn once */
+.foot a,.more a{position:relative;display:inline-block;padding:4px 0;text-decoration:none}.foot a::after,.more a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:8px;background:currentColor;-webkit-mask:var(--wave) 0 50%/64px 8px repeat-x;mask:var(--wave) 0 50%/64px 8px repeat-x;pointer-events:none;clip-path:inset(0 100% 0 0);opacity:0;transition:opacity .25s,clip-path 0s .25s}
+.foot a:focus-visible::after,.more a:focus-visible::after{opacity:1;clip-path:inset(0)}@media(hover:hover){.foot a:hover::after,.more a:hover::after{opacity:1;clip-path:inset(0);transition:opacity .1s,clip-path .5s cubic-bezier(.3,.6,.2,1)}}
+
+@media(max-width:900px){:root{--hh:64px;--lh:27px;--small:40px}.lk{--k:.675}.ban{padding:0 44px 0 var(--g);justify-content:flex-start}.ban .x{right:6px}
+.menu-all{grid-template-columns:1fr;grid-template-rows:var(--hh) 1fr auto}.menu-all .see{display:none}.menu-all .names{padding:0}.names a{font-size:min(13.5vw,(100svh - var(--at,0px))*.094);line-height:1.2}.menu-all .more{position:static;padding:0 0 30px}.more ul{gap:8px 22px}.more a{padding:6px 0}
+.foot .cols{grid-template-columns:1fr 1fr;row-gap:32px}.foot .c1,.foot .c4{grid-column:1/-1}.foot .c2,.foot .c3{grid-column:auto}.foot a{padding:6px 0}.l-p .foot .end{padding-bottom:104px}}
+@media(prefers-reduced-motion:reduce){dialog::backdrop{transition:none!important}}
