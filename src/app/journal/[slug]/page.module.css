@@ -47,7 +47,7 @@
 
 .part h2 {
   grid-column: 1 / 6;
-  font-size: clamp(26px, 2.1vw, 38px);
+  font-size: clamp(24px, 2vw, 32px);
   line-height: 1.12;
   text-wrap: balance;
 }
