@@ -1,0 +1,256 @@
+/* Headings stand in the left five columns and the text in the next six, like the two halves of the home page */
+.head,
+.part {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: var(--gap);
+  align-items: last baseline;
+  padding: 0 var(--g);
+}
+
+.head {
+  padding-top: clamp(130px, 11vw, 200px);
+  padding-bottom: clamp(32px, 3.6vw, 60px);
+}
+
+.head h1 {
+  grid-column: 1 / 8;
+  font-size: clamp(42px, 4.35vw, 84px);
+  letter-spacing: -0.035em;
+  line-height: 1;
+  text-wrap: balance;
+}
+
+.head p {
+  grid-column: 8 / 13;
+  max-width: 34ch;
+  font-size: 19px;
+  text-wrap: pretty;
+}
+
+.cover {
+  padding: 0 var(--g);
+}
+
+.cover img {
+  width: 100%;
+  height: min(88svh, 54vw);
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+
+.part {
+  align-items: start;
+  row-gap: clamp(30px, 3vw, 48px);
+  padding-top: clamp(60px, 5.6vw, 100px);
+}
+
+.part h2 {
+  grid-column: 1 / 6;
+  font-size: clamp(26px, 2.1vw, 38px);
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+.text,
+.sources {
+  grid-column: 6 / 12;
+  max-width: 58ch;
+  font-size: clamp(18px, 1.17vw, 21px);
+  line-height: 1.55;
+}
+
+.text p {
+  text-wrap: pretty;
+}
+
+.text p + p {
+  margin-top: 1em;
+}
+
+.sources li + li {
+  margin-top: 8px;
+}
+
+.sources a {
+  text-underline-offset: 4px;
+}
+
+.numbers {
+  grid-column: 6 / 13;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--gap);
+}
+
+.numbers li {
+  border-top: 2px solid var(--ink);
+  padding-top: 14px;
+  font-size: 17px;
+  line-height: 1.4;
+}
+
+.numbers b {
+  display: block;
+  margin-bottom: 6px;
+  font-size: clamp(30px, 3vw, 54px);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+}
+
+.numbers span {
+  display: block;
+  max-width: 24ch;
+}
+
+.labels {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px var(--gap);
+}
+
+.labels img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 10px;
+}
+
+.perfume {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: var(--gap);
+  align-items: center;
+  padding: var(--room) var(--g) 0;
+}
+
+/* Only the bottle is as large as its place. Its shadow reaches far outside */
+.bottle {
+  position: relative;
+  grid-column: 2 / 6;
+  justify-self: center;
+  height: min(52svh, 31vw);
+  aspect-ratio: 0.6253;
+}
+
+.bottle img {
+  position: absolute;
+  left: -51.7%;
+  top: -44.4%;
+  width: 242.7%;
+  max-width: none;
+  height: auto;
+  pointer-events: none;
+}
+
+.perfume > :last-child {
+  position: relative;
+  grid-column: 6 / 12;
+}
+
+.perfume p {
+  margin: 10px 0 26px;
+  font-size: 19px;
+}
+
+.more {
+  padding: calc(var(--room) * 1.2) var(--g) 0;
+}
+
+.more > div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--gap);
+  margin-top: clamp(28px, 3vw, 48px);
+}
+
+@media (max-width: 900px) {
+  .head {
+    display: block;
+    padding-top: 92px;
+    padding-bottom: 26px;
+  }
+
+  .head h1 {
+    font-size: min(11vw, 64px);
+  }
+
+  .head p {
+    margin-top: 16px;
+  }
+
+  .cover img {
+    height: auto;
+    aspect-ratio: 4 / 5;
+    max-height: 68svh;
+  }
+
+  .part {
+    display: block;
+    padding-top: 48px;
+  }
+
+  .part h2 {
+    margin-bottom: 14px;
+  }
+
+  .numbers,
+  .labels {
+    margin-top: 28px;
+  }
+
+  .numbers {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .numbers b {
+    font-size: 32px;
+  }
+
+  .numbers span {
+    max-width: none;
+  }
+
+  .labels {
+    grid-template-columns: 1fr 1fr;
+    gap: 22px 16px;
+  }
+
+  .perfume {
+    grid-template-columns: 38% 1fr;
+    column-gap: 28px;
+    padding-top: 110px;
+  }
+
+  .bottle {
+    grid-column: 1;
+    width: 100%;
+    height: auto;
+  }
+
+  .perfume > :last-child {
+    grid-column: 2;
+  }
+
+  .perfume :global(.buy) {
+    display: grid;
+    gap: 12px;
+  }
+
+  .perfume :global(.two) {
+    flex-wrap: wrap;
+    gap: 8px 18px;
+  }
+
+  .more {
+    padding-top: 110px;
+  }
+
+  .more > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+}
