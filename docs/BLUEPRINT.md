@@ -1,50 +1,75 @@
-# François Grégoire: revamp blueprint
+# Karlisle: website blueprint
 
-Status: draft for approval. Written 2026-12-26. Nothing in the application has been changed yet.
+Status: home page approved and first real pages built 2026-12-31. Brand chosen 2026-12-30. First written 2026-12-26.
+
+**What changed on 2026-12-30:** the shop has a new brand, Karlisle, which replaces François Grégoire. It is a portfolio piece meant to win clients, so the plan is now a focused shop that can be finished and polished. It is a minimal luxury shop. The live 3D ideas moved to a separate future project in the `modern-3d-ecommerce` folder, outside this repo. The status of phase 0 is in section 3.
 
 ## 1. The idea in one paragraph
 
-François Grégoire becomes an original perfume house with its own line. Visitors browse it the way a perfumer works: at the **perfumer's organ**, a curved wall of ingredient vials. They pick notes, and the perfumes built from those notes come forward. Opening a perfume floods the page with that scent's own colour and light. Everything after that moment is quiet, fast and trustworthy, because that is where people buy.
+Karlisle is an original perfume brand with six perfumes in one simple glass bottle. **Its sign is the wave**: irregular waves in the round logo, carved into the cap and pressed into the box and label. The website is calm, on warm white paper, with large pictures, clear lettering and a fast path to buying. Colour comes only from the perfume in the bottle.
 
 ### Decisions already made
 
 | Topic | Decision |
 |---|---|
-| Brand | Original house. No resold brands, no borrowed photos |
-| Signature navigation | Perfumer's organ, plus a normal menu, search and keyboard access |
-| Mood | Scent as colour: neutral base, each perfume owns a palette |
-| Commerce | Client-ready on our own stack: Next.js, Neon, test-mode payments, admin |
-| Imagery | One 3D bottle design that we build |
-| Motion | Two big moments, quiet everywhere else |
-| Version 1 extras | Discovery set, engraving and gifting, accounts, journal |
+| Name | Karlisle |
+| Logo | Round stamp of irregular waves above KARLISLE in spaced capitals, with a small wave as the bar of the A. Vector files in `docs/brand/logo/final/` |
+| Bottle | Straight glass cylinder, wide dark metal cap carved with waves, white label |
+| Typography | Jost for everything |
+| Mood | Minimal luxury. Warm white paper on every page, near-black text. White only for the bag |
+| Audience | Shop owners who might hire us. The look, easy buying, phones and speed come first |
+| Shop size | Focused shop: browse, buy with a test payment, see the order. No customer accounts and no admin |
+| Imagery | Still pictures rendered from one bottle design that we own. No live 3D on the site |
+| Motion | The paper is plain until the pointer moves over it. Carved waves then rise slowly and softly under it, stay while it rests and sink back, as on Immersive Garden but fainter. Faint patches also appear by themselves about every 2 seconds, each time somewhere new and away from the pointer. The waves themselves never move. On hover, black buttons turn into the carved cap, slightly lighter than the button, and outline buttons into carved paper. Text buttons and the chosen note stand on a still wave, never a straight line. Menu words get the small wave when pointed at. Everything else only fades |
+| Extras | Build your sample set (six vials, ₱1,450), gift option, journal |
+| Way of working | Mock up the key pages, get them approved, then build |
 | Git | Create `staging` from `main`, then work on feature branches |
 
-### Proposed: a Paris and Manila house
+The brand standard for the whole website is `docs/brand/index.html`, written by `design/brandpage.py`. Every new page follows it. It loads the website's own styles, so it always shows the real buttons, type and waves.
 
-The current site already says "Paris & Manila". I suggest making that the story. Manila elemi, ylang-ylang, sampaguita, calamansi and Philippine tobacco are real materials with a real link to the place. It gives the brand something to say beyond "luxury".
+**Rejected, so not to bring back:** the name François Grégoire, tinted pages and rooms per perfume, capiz-window light, the square bottle, Ysabeau with EB Garamond, Gloock, and the upright and slanted Source Serif pairing (too close to Maison Crivelli).
 
-Working names for a line of ten. All need a trademark check before public use, and so does "François Grégoire" itself.
+**Decided:** irregular waves everywhere, on the cap, box, label and website.
 
-| Perfume | Character | Main notes | Colour |
-|---|---|---|---|
-| Première Pluie | Rain on warm stone | calamansi leaf, petrichor, vetiver | slate green |
-| Sampaguita Minuit | White flowers after dark | sampaguita, black tea, musk | midnight blue |
-| Élémi | Resin and light | Manila elemi, pink pepper, incense | pale gold |
-| Ilocos | Curing barn at dusk | tobacco leaf, rum, vanilla | tobacco amber |
-| Ylang Solaire | Skin, salt, sun | ylang-ylang, coconut, sea salt | saffron |
-| Encre | A letter being written | ink accord, iris, cedar | violet black |
-| Verre Noir | Lacquer and leather | black pepper, leather, labdanum | oxblood |
-| Dalandan | Peel under a fingernail | green orange, petitgrain, neroli | burnt orange |
-| Abaca | Clean woven fibre | hay, ambrette, linen | ecru |
-| Quai de Nuit | Platform, violet, steel | violet leaf, metal accord, suede | steel rose |
+### The range
+
+Names chosen on 2026-12-30. The notes and colours were matched to them. All names would need a trademark check before public use, and so does "Karlisle": "Carlisle" is a Parfums de Marly perfume.
+
+| Perfume | Main notes | Colour in the bottle |
+|---|---|---|
+| Ilocos | tobacco leaf, rum, vanilla | tobacco brown |
+| Elemi | Manila elemi, pink pepper, incense | pale gold |
+| Ylang Sunrise | ylang-ylang, coconut, sea salt | sunrise coral |
+| Burgos St. | wet pavement, leather, smoke | dusk blue |
+| Dalayap | dalayap zest, green leaf, vetiver | soft green |
+| Saresa | saresa berry, brown sugar, musk | cherry red |
 
 ## 2. What the references teach us
+
+### The picks that lead the design
+
+You rated 20 sites on 2026-12-30 (`docs/references/`). These eight lead this site:
+
+| Reference | What you liked | How we use it |
+|---|---|---|
+| Vyrao | Simplicity and subtle colours | Plain paper pages. Colour comes only from the perfume |
+| Maison Crivelli | Colour, lettering pairing, simple structure | A simple page structure. Our lettering stays clearly different |
+| Floraïku | Colour combinations, the brand's own artwork | The wave is our own artwork, with no stock photos |
+| Matière Première | Structure, premium and minimal | Few sections, one idea in each |
+| Perfumer H | Works when there are many photos | A matching picture set for all six perfumes |
+| ORMAIE | Simple | A plain perfume page with the buying choices in one column |
+| Abel | Colours that blend with the pictures, good motion | Calm pictures with slow fades |
+| Khamsa | Structure | Picture, products, story, in that order |
+
+Bílkovi Winery, Chawan, Oryzo, Esther Rum and Immersive Garden were also loved. They belong to the 3D project.
+
+### Earlier research
 
 | Reference | What is verified | What we take from it |
 |---|---|---|
 | [Cartier, Into the Wild](https://www.awwwards.com/sites/cartier-into-the-wild-1), Immersive Garden | Awwwards nominee, 26 Nov 2026. Three.js and GLSL. Lists "Drag Reveal", "Click Transition" and "Cursor Motion" as separate elements | Build each interaction as its own named, testable piece |
-| [Emotion Agency](https://tympanus.net/codrops/2026/12/18/emotion-agency/), Codrops | Draggable curved wall of 48 glass panels on desktop | Closest technical relative of our organ |
-| [197 Historias Ilustradas](https://tympanus.net/codrops/2026/12/21/197-historias-ilustradas/), Codrops | The team tried a curved WebGL grid and dropped it | Prototype the organ first, with a real go or no-go decision |
+| [Emotion Agency](https://tympanus.net/codrops/2026/12/18/emotion-agency/), Codrops | Draggable curved wall of 48 glass panels on desktop | Moved to the 3D project |
+| [197 Historias Ilustradas](https://tympanus.net/codrops/2026/12/21/197-historias-ilustradas/), Codrops | The team tried a curved WebGL grid and dropped it | Moved to the 3D project |
 | [BlackPepper, Comme des Garçons](https://www.awwwards.com/sites/blackpepper), 84.Paris | Site of the Day, 21 Jan 2017. Creativity scored 7.7, usability 6.17 | One perfume can own a whole world, but usability is where such sites lose points |
 | [Amaffi](https://videinfra.com/work/amaffi), Vide Infra | "Aroma wizard" by aroma, ingredient and occasion | Offer a guided route beside the visual one |
 | [Abel](https://abelfragrance.com/), Studio Almond | [Honorable Mention, 3 Jul 2025](https://www.awwwards.com/sites/abel-fragrance). Scent families in the menu, a quiz and a trial kit | Plain scent-family links belong in the normal menu |
@@ -52,17 +77,19 @@ Working names for a line of ten. All need a trademark check before public use, a
 | [Diptyque](https://www.diptyqueparis.com/) | Build-your-own set of five. One-line story on each card | Discovery set builder, one-line taglines |
 | [Byredo](https://www.byredo.com/) | Gift finder, samples and wrapping listed as services | Treat gifting as a route, not a checkbox |
 
-**The opening for us:** of the four storefronts I could read (Byredo, Le Labo, Diptyque, Abel), only Abel puts scent families in its menu. I saw no visual way to browse by ingredient on any of them.
+**The opening for us:** of the four storefronts I could read (Byredo, Le Labo, Diptyque, Abel), only Abel puts scent families in its menu. I saw no way to browse by ingredient on any of them. Matière Première, reviewed later, does offer it.
 
-Not reviewed: Aesop, Officine Universelle Buly, Perfumer H and Fueguia 1833 blocked or failed to load. The pages were read as text, so judge their motion yourself by opening the links.
+Not reviewed: Aesop blocked automated visits. Officine Universelle Buly, Perfumer H and Fueguia 1833 were reviewed later, in `docs/references/`. The pages in this table were read as text, so judge their motion yourself by opening the links.
 
 ## 3. Where the project stands today
 
-Type checking passes. Lint has 1 error and 19 warnings. There are no automated tests.
+**Built on 2026-12-31:** the home page, six perfume pages, three stories, the menu, the bag, and pages for "not found" and "something went wrong". The old shop, its photos and its styles are gone from the site; they are still in the git history. The order checks on the server and their tests are kept for phase 4.
+
+The lists below describe the old shop, as it was found on 2026-12-26.
 
 ### Must fix before anything is public
 
-**Phase 0 status, 2026-12-26:** 1, 2, 4, 5 and 6 are fixed. For 3, orders are now saved as `PENDING_PAYMENT`; saving the payment method needs a database change and moves to phase 4. For 7, the photos go when our own perfumes replace them in phase 3. Builds no longer need the database.
+**Phase 0 status, 2026-12-26:** 1, 2, 4, 5 and 6 are fixed. For 3, orders are now saved as `PENDING_PAYMENT`; payment itself is built in phase 4. For 7, the photos go when our own perfumes replace them in phase 3. Builds no longer need the database.
 
 | # | Problem | Where |
 |---|---|---|
@@ -92,89 +119,151 @@ Type checking passes. Lint has 1 error and 19 warnings. There are no automated t
 
 | Route | Purpose |
 |---|---|
-| `/` | Opens on the organ, then three perfumes, the house story and the discovery set |
-| `/organ` | Full organ. Selected notes live in the address, e.g. `?notes=iris,smoke` |
-| `/perfumes` | Plain grid with family, note and price filters |
-| `/perfumes/[slug]` | Colour-flooded perfume page |
-| `/discovery-set` | Choose five vials |
-| `/journal`, `/journal/[slug]` | Ingredient and perfumer stories |
-| `/maison` | The house, craft and contact |
-| `/bag`, `/checkout`, `/order/[token]` | Quiet buying path |
-| `/account` | Orders, addresses, scent shelf |
-| `/admin` | Client's back office |
-| `/legal/*` | Privacy, terms, returns, shipping |
+| `/` | Home page: the six names, the story, the note finder, the journal and the sample set. The menu links to these sections, so they need no pages of their own. Built |
+| `/perfumes/[slug]` | Perfume page. Built |
+| `/journal/[slug]` | Three short stories. Built |
+| `/sample-set` | Choose six vials |
+| `/checkout` | One page: contact, delivery, gift, payment |
+| `/order/[token]` | What was ordered |
+| `/about-this-project` | The case study, for visitors who might hire us |
 
-The header is always readable text: Perfumes, Discovery set, Journal, Maison, Search, Bag. A small vial button opens the organ from any page.
+The bag is a panel that opens over any page. The banner is one thin line, "Free delivery in the Philippines", and can be closed. The header has only Menu, the logo and Bag; the menu is a full page with the six names, the bottle beside them, and links to Story, By note, Journal and Sample set. When you scroll, the name in the logo fades and its stamp glides to the middle. The footer is a band of the carved cap, then black with the white logo and every link. All four are parts in `src/components`.
 
-### Big moment 1: the perfumer's organ
+### Perfume page
 
-- Three curved tiers hold about 36 vials: top, heart and base notes.
-- Drag, swipe or use arrow keys to turn it. Movement is damped so it settles softly.
-- Pick up to three notes. Vials glow, and matching perfumes rise in ranked order.
-- **It never shows an empty result.** Notes that cannot combine with your choice dim, and close matches are ranked below exact ones.
-- The real controls are ordinary buttons in the page. The 3D wall is drawn over them, so keyboards, screen readers and search engines get the same feature.
-- On phones, one tier shows at a time.
+One layout for all six. Pictures on the left, the buying column on the right, which stays in view while the pictures scroll. On a phone the picture comes first and the Add to bag button stays at the bottom of the screen.
 
-### Big moment 2: vial to perfume
+1. **Pictures:** two photos of the perfume with what it is made of, wide and from above, and two plain studio photos, in low sun and open. Phones show the portrait photo first. No page has more than two photos with props, so it stays calm.
+2. **Buying column:** name, one line of story, ₱5,900, 50 ml, Add to bag, delivery line, the gift price, and a link to try it in the sample set.
+3. **The notes:** what you smell in the first minutes, the next few hours and into the evening, in plain words. They are not links, because each note is in only one perfume.
+4. **The label:** its pattern shown large, with a line on what it stands for.
+5. **Next perfume:** the other five in a row, so nobody reaches a dead end.
 
-- The chosen vial becomes the bottle while its colour floods the page.
-- One system owns each transition. Either the 3D stage or the browser's View Transitions moves an object, never both.
-- View Transitions are still marked experimental in Next.js, so the site must work fully without them.
+### Sample set
 
-### Everywhere else
+- Six places, already filled with one of each, so buying takes one press.
+- Pressing a place swaps its perfume. The same perfume can be chosen more than once.
+- The vials in the picture change colour with a short fade.
+- ₱1,450 whatever the mix. The chosen six are listed in the bag and on the order.
 
-- Movement lasts 150 to 400 ms and only explains what changed.
-- Native scrolling. No scroll hijacking and no smooth-scroll library.
-- Checkout is nearly still. No popups. Newsletter sign-up sits in the footer.
+### Gift option
 
-### Three levels of visual quality
+- One switch in the bag: "Make it a gift, ₱250".
+- It adds waved wrapping paper and a card with a message of up to 120 characters, shown on a small picture of the card as it is typed.
+- One gift per order.
 
-| Level | Who gets it | What they see |
-|---|---|---|
-| Full | Capable desktops | Glass, refraction, live light |
-| Light | Most phones | Simpler glass, lower resolution |
-| Still | Reduced motion, no WebGL, data saver | Rendered images with soft fades |
+### Journal
+
+Three short stories. Every fact is checked against a source and linked.
+
+| Story | Picture |
+|---|---|
+| Why ylang-ylang is picked early | Ylang Sunrise in still water at sunrise |
+| Elemi, the resin from the Philippines | Elemi with resin, bark and pink pepper |
+| From a wave to a bottle cap | The cap up close, and the six label patterns |
+
+Stories are in `src/data/journal.ts`, not a content system.
+
+### Checkout
+
+- One page, no account, bag always visible.
+- **"Fill in sample details"** button, so a visitor can finish in seconds without typing real information.
+- **Test payment:** a clearly marked step with "Pay" and "Decline" buttons. No outside service, keys or test card numbers. A real provider such as PayMongo can replace it later behind the same interface.
+- Free delivery in the Philippines, to keep the total simple.
+- Every page says in the footer that nothing is for sale. Checkout says it at the top.
+
+### Motion
+
+The waves behave as on the first home page mockup and appear on paper-coloured sections only. Everything else fades in 150 to 500 ms. On the home page, scroll effects follow the scrollbar: the first screen’s words leave before the bottle, the notes darken one by one, journal photos move a little slower than the page, the sample vials fill, and the page uncovers the footer. The two photos under "Waves you can feel" open once from a wave-shaped edge. Native scrolling, no popups. Checkout is still. People who ask their device for less motion get still waves and instant changes.
 
 ### Design system
 
-- **Colour:** neutral paper and ink. Each perfume stores four colours: background, text, liquid, glow. An automated test checks text contrast at 4.5:1 or better.
-- **Type:** one high-contrast serif for names, one quiet sans for prices and forms, both self-hosted. You choose from three pairings in phase 1.
-- **Bottle:** one model with replaceable liquid, label and engraving. Card images, social images and email images are rendered from the same model, so everything matches and grids need no live 3D.
+- **Colour:** paper `#F3F1EC`, ink `#191615`, grey `#6D6660`, line `#DCD8D1` and white `#FFFFFF`. Each note has one colour, used only when it is pointed at or chosen.
+- **Spelling:** American on the website.
+- **Type:** Jost, self-hosted. It has no peso sign, so ₱ comes from Hanken Grotesk.
+- **Pictures:** all rendered by us. The source is in `design/`, with a guide.
 
-## 5. Infrastructure
-
-```mermaid
-flowchart LR
-  V[Visitor] --> N[Next.js on Vercel]
-  N --> D[(Neon Postgres)]
-  N --> P[PayMongo page]
-  P -->|signed webhook| N
-  N --> E[Resend email]
-  A[Client admin] --> N
-```
+## 5. How it is built
 
 | Layer | Choice | Why |
 |---|---|---|
-| Framework | Next.js 16.5+, React 19.3, TypeScript | Already in place. Upgrade closes the advisories |
-| Runtime | Current Node LTS | The project runs on Node 20 today |
-| Data | Neon with Prisma 7 | Already in place. Major upgrade from 5.22 done early, while there is little to break |
-| 3D | Three.js with React Three Fiber | Its supported React range covers 19.3 |
-| Animation | CSS first, GSAP for the two big moments | [GSAP is free for commercial use](https://gsap.com/licensing/) |
-| Sign-in | Better Auth | Accounts and admin roles in our own database |
-| Validation | Zod | Same rules in the form and on the server |
-| Payments | PayMongo behind a swappable interface | GCash, Maya, QR Ph and cards. A client can switch provider |
-| Email | Resend | Free tier covers a demo |
+| Framework | Next.js 16.5+, React 19.3, TypeScript | Already in place |
+| Perfumes and journal | Typed files in the project | Pages load instantly and keep working when the free database is asleep |
+| Orders | Neon Postgres with Prisma | Already in place. Only checkout and the order page use it |
+| Bag | Zustand, kept in the browser | Already in place |
+| Styles | CSS modules and one small set of shared values | Replaces the 2,917-line stylesheet |
+| Waves | `src/lib/waves.ts`, WebGL without a library | Nothing extra to download |
+| Tests | Node's test runner, plus Playwright for buying in a real browser | The first is in place |
 
-Exact library setup will be checked against current documentation when each piece is built. The Next.js docs bundled in this repo come first, as `AGENTS.md` requires.
+Next.js docs bundled in this repo come first, as `AGENTS.md` requires.
 
-### Environments
+**Online:** `main` on Vercel, with a preview for each pull request. One Neon database for the live site and one for testing.
 
-| Environment | Branch | Database | Payments |
-|---|---|---|---|
-| Local | feature branch | Neon dev branch | Test |
-| Preview | pull request | Neon branch per preview | Test |
-| Staging | `staging` | Neon staging branch | Test |
-| Production | `main` | Neon main branch | Test for the portfolio, live for a client |
+## 6. How an order stays correct
+
+1. **The browser is never trusted.** It sends product, choices and quantity. The server looks up prices and limits.
+2. **Money is whole centavos**, never decimals.
+3. **An order is marked paid only by the server**, after the payment step.
+4. **Pressing Pay twice makes one order.**
+5. **The order keeps its own copy** of names, prices, vials and gift message.
+6. **Order pages need a private link** and are hidden from search engines.
+7. **Name, email and address are checked but never saved.** This is a demo, so there is no reason to keep them.
+
+**Data:** Order (token, status, total, gift message, date) and OrderItem (name, size, price, quantity, chosen vials). The old Product table goes. Removing it deletes data, so it needs your go-ahead when we get there.
+
+## 7. Quality targets
+
+| Area | Target |
+|---|---|
+| Main content visible (LCP) | 2.5 s or less on a mid-range phone |
+| Response to a tap (INP) | 200 ms or less |
+| Layout shift (CLS) | 0.1 or less |
+| First picture | 200 KB or less on a phone |
+| Whole home page | 1.5 MB or less on first load |
+| Accessibility | WCAG 2.2 AA, with the full purchase possible by keyboard |
+
+Checked on every pull request: prices and order rules, a full purchase in a browser, the same purchase by keyboard only, the sample set, less motion, accessibility and dependency warnings.
+
+## 8. Build order
+
+| Phase | What gets made | Done when |
+|---|---|---|
+| **0. Safe ground** | Upgrades, critical fixes, first tests | Done |
+| **1. Brand and home page** | Name, logo, bottle, pictures, home page mockup | Done. Home page approved on 2026-12-31: `docs/mockup/home/home.html` |
+| **2. Key mockups** | **a.** Perfume page and **d.** journal story: built directly in the approved style, waiting for your verdict on the real site. **b.** Sample set and gift message. **c.** Checkout and order page | You approve each one |
+| **3. Real pages** | Shared styles, perfume data, home, perfume pages, journal, bag. Old brands and photos removed | Built 2026-12-31, waiting for your verdict |
+| **4. Buying** | Bag, sample set, gift, checkout, test payment, order page | A visitor can buy from start to finish, and every rule in section 6 has a passing test |
+| **5. Polish** | Speed, phones, accessibility, sharing pictures, not-found page | All section 7 targets are met |
+| **6. Launch** | Online, `/about-this-project`, README with pictures | A link you can send to a client |
+
+### What the case study must show a client
+
+- The problem, the result and one minute of the site being used
+- The brand made from nothing: name, logo, bottle, pictures
+- Measured speed and accessibility scores
+- What can be changed for their shop, and how to get in touch
+
+## 9. Risks
+
+| Risk | Response |
+|---|---|
+| Plain looks empty | Strong pictures, large lettering, one clear action per section |
+| Rendered bottles look artificial | Settled in phase 1. The case study says openly that they are renders |
+| A visitor thinks the shop is real | Clear notice in the footer and at checkout, and no personal details kept |
+| The free database is slow to wake | Only checkout needs it, and it shows a progress message |
+| The project never ends | Anything not listed here goes to section 11 |
+
+## 10. Needed from you
+
+1. Your verdict on the perfume pages and the three stories.
+2. A pull request from `feat/safe-ground`. `staging` is only on this computer, so it has to go to GitHub first.
+3. How clients should contact you, for the case study page.
+4. A look at the site on your own phone in phase 5.
+5. A go-ahead before the old Product table is removed, in phase 4.
+
+## 11. Later, only if a client wants it for real
+
+Not part of this project: accounts, admin, live payments, stock holding, order emails, engraving, reviews and search. Real payments would go through PayMongo (GCash, Maya, QR Ph and cards), where only a verified message from PayMongo marks an order as paid.
 
 ### Running costs, from official pages on 2026-12-26
 
@@ -187,46 +276,6 @@ Exact library setup will be checked against current documentation when each piec
 
 Domain cost is not included.
 
-## 6. Integrity: how an order stays correct
-
-```mermaid
-flowchart LR
-  B[Bag] --> R[Server reprices]
-  R --> H[Stock held]
-  H --> W[Awaiting payment]
-  W -->|webhook verified| K[Paid]
-  W -->|time runs out| X[Expired]
-  X --> S[Stock released]
-  K --> F[Packed, shipped]
-```
-
-1. **The browser is never trusted.** It sends product, size and quantity. The server looks up prices and limits.
-2. **Money is whole centavos**, never decimals.
-3. **Only a verified webhook marks an order as paid.** Returning from the payment page does not.
-4. **Every webhook is recorded once**, so a repeat delivery changes nothing.
-5. **Stock is held in one database transaction**, so two people cannot buy the last bottle.
-6. **A payment that arrives after the hold expires** either takes stock again or is flagged for refund. It is never lost silently.
-7. **Orders keep their own copy** of name, size, price, engraving and gift message, so later edits never rewrite history.
-8. **Order pages need a private token or a signed-in owner**, and are hidden from search engines.
-9. **Every admin change is logged** with who, what and when.
-
-### Data model
-
-- **Catalogue:** Perfume, Variant (size, price, stock), Note, PerfumeNote (tier), Palette, Media
-- **Orders:** Order, OrderItem, Personalisation, Address, OrderEvent, StockHold
-- **Payments:** Payment, WebhookEvent
-- **People:** User, Session, ScentShelf, Subscriber
-- **Content and control:** JournalPost, SiteSetting, AuditLog
-
-### Security and privacy
-
-- Admin role checked inside every action, with two-step sign-in for admins
-- Rate limits on checkout, sign-in and newsletter
-- Content Security Policy and standard security headers
-- Automated dependency alerts, with a build that fails on critical advisories
-- Card details stay on PayMongo's page and never touch our server
-- Collect only what delivery needs, with a stated retention period and a deletion route
-
 ### Before a client sells for real in the Philippines
 
 These are the client's responsibility, and they should confirm them with a professional:
@@ -234,68 +283,3 @@ These are the client's responsibility, and they should confirm them with a profe
 - **FDA:** perfume is handled as a cosmetic. Selling needs a product notification and a License to Operate ([FDA](https://www.fda.gov.ph/?p=3908), [summary](https://ndvlaw.com/how-to-apply-for-a-cosmetic-product-notification-in-the-philippines/?amp=1)).
 - **Internet Transactions Act:** [RA 11967](https://lawphil.net/statutes/repacts/ra2023/ra_11967_2023.html) covers online sellers.
 - **Data Privacy Act:** the [National Privacy Commission](https://privacy.gov.ph/?p=13042) expects online sellers to protect customer data. Qualifying breaches must be reported within 72 hours.
-
-The portfolio version will carry a clear "concept store, nothing is sold" notice.
-
-## 7. Quality targets
-
-| Area | Target |
-|---|---|
-| Main content visible (LCP) | 2.5 s or less on a mid-range phone |
-| Response to a tap (INP) | 200 ms or less |
-| Layout shift (CLS) | 0.1 or less |
-| 3D code | Loads after first paint, 300 KB compressed or less |
-| Bottle model | 500 KB or less, textures 1 MB or less |
-| Organ frame rate | 60 on desktop, at least 30 on a mid-range Android |
-| Accessibility | WCAG 2.2 AA, with the full purchase possible by keyboard |
-
-Checks that run on every pull request, in parallel:
-
-- **Unit:** money, order states, palette contrast
-- **Database:** two shoppers buying the last bottle, repeated webhooks, late payments
-- **Browser:** full purchase, keyboard-only organ, reduced motion
-- **Audits:** accessibility, performance budget, dependency advisories
-
-## 8. Build order
-
-Each phase uses its own feature branches from `staging`. You review and open every pull request.
-
-| Phase | What gets built | Done when |
-|---|---|---|
-| **0. Safe ground** | `staging` branch, existing work committed in small steps, upgrades, critical fixes, automated checks | Builds pass even when the database is asleep, and no critical advisories remain |
-| **1. Brand** | Story, ten perfumes, palettes, type, logo, page sketches | You approve one style page |
-| **2. Organ prototype** | Rough organ and bottle on a hidden page | It meets the frame-rate target on your own phone. Otherwise we simplify here |
-| **3. Storefront** | Design system, new catalogue data, home, perfumes, perfume page, final organ | You can browse everything, with or without 3D |
-| **4. Commerce** | Bag, stock, checkout, test payments, emails, order page | Every rule in section 6 that applies to orders has a passing test |
-| **5. Admin and accounts** | Products, stock, orders, content, sign-in, scent shelf | A non-developer can add a perfume and ship an order |
-| **6. House services** | Discovery set, engraving, gifting, journal | Each can be bought or published end to end |
-| **7. Hardening** | Speed, accessibility, security review, restore drill, legal pages | All section 7 targets are met |
-| **8. Launch** | Deployment, portfolio case study, client handover kit | Live link, case study and setup guide are ready |
-
-The organ comes before the storefront on purpose. It is the riskiest idea, and changing course is cheapest before other pages depend on it.
-
-### Client handover kit
-
-- One brand settings file: name, logo, type, currency, menu
-- Perfumes, palettes, journal and prices edited in admin
-- Replaceable bottle model with a written size and format guide
-- Setup guide for keys, domain, payments and email, plus a launch checklist
-
-## 9. Risks
-
-| Risk | Response |
-|---|---|
-| The organ is slow on phones | Phase 2 test on real devices, three quality levels |
-| Beautiful but confusing | Normal menu always present, five people try to buy before launch |
-| 3D glass looks cheap | Settle the bottle in phase 2, use rendered images where live glass falls short |
-| Experimental View Transitions change | Used as an extra only |
-| Version 1 grows too large | Phase 6 can move after launch without blocking a sale |
-| A name is already taken | Trademark search in phase 1, before the logo |
-
-## 10. Needed from you
-
-1. Approve or change the Paris and Manila story and the ten working names.
-2. Say whether "François Grégoire" stays as the house name.
-3. Name the phone you will test on.
-4. Create a PayMongo account for test keys, before phase 4.
-5. Decide whether the GitHub repo, which is public today, stays public once it becomes client-ready.
