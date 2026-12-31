@@ -256,7 +256,7 @@ Checked on every pull request: prices and order rules, a full purchase in a brow
 ## 10. Needed from you
 
 1. Your verdict on the perfume pages and the three stories.
-2. A pull request from `feat/safe-ground`. `staging` is only on this computer, so it has to go to GitHub first.
+2. A pull request from `feat/karlisle-site`. `staging` is only on this computer, so it has to go to GitHub first.
 3. How clients should contact you, for the case study page.
 4. A look at the site on your own phone in phase 5.
 5. A go-ahead before the old Product table is removed, in phase 4.
