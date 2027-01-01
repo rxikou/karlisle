@@ -53,3 +53,13 @@ next-env.d.ts
 /design/build/
 /design/assets/
 __pycache__/
+
+# local only: drafts, options and recordings. Files that are already public stay public,
+# a new one needs "git add -f"
+/docs/
+/design/*options.py
+
+# local only: backups, logs and personal settings
+*.bundle
+*.log
+/.claude/settings.local.json
