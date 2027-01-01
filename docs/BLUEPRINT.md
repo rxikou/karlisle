@@ -121,15 +121,16 @@ The lists below describe the old shop, as it was found on 2026-12-26.
 
 | Route | Purpose |
 |---|---|
-| `/` | Home page: the six names, the story, the note finder, the journal and the sample set. The menu links to these sections, so they need no pages of their own. Built |
+| `/` | Home page: the six names, the story, the note finder, the journal and the sample set. Story and By note in the menu lead to their sections here, so they need no pages of their own. `/perfumes` leads here too. Built |
 | `/perfumes/[slug]` | Perfume page. Built |
-| `/journal/[slug]` | Three short stories. Built |
+| `/journal` | The three stories together, laid out as on the home page. Built |
+| `/journal/[slug]` | One story, with the other two and "All stories" at the end. Built |
 | `/sample-set` | Six vials in a box, one of each. Built |
 | `/checkout` | One page: contact, delivery, gift, payment. Built |
 | `/order/[token]` | What was ordered. Built |
 | `/about-this-project` | The case study, for visitors who might hire us |
 
-The bag is a panel that opens over any page. The banner is one thin line, "Free delivery in the Philippines", and can be closed. The header has only Menu, the logo and Bag; the menu is a full page with the six names, the bottle beside them, and links to Story, By note, Journal and Sample set. When you scroll, the name in the logo fades and its stamp glides to the middle. The footer is a band of the carved cap, then black with the white logo and every link. All four are parts in `src/components`.
+The bag is a panel that opens over any page. The banner is one thin line, "Free delivery in the Philippines", and can be closed. The header has only Menu, the logo and Bag; the menu is a full page with the six names, the bottle beside them, and links to Story, By note, Journal and Sample set. The page you are on stands on a small wave in the menu and the footer, and choosing it again goes back to its top. When you scroll, the name in the logo fades and its stamp glides to the middle. The footer is a band of the carved cap, then black with the white logo and every link. All four are parts in `src/components`.
 
 ### Perfume page
 
@@ -137,8 +138,8 @@ One layout for all six. Pictures on the left, the buying column on the right, wh
 
 1. **Pictures:** two photos of the perfume with what it is made of, wide and from above, and two plain studio photos, in low sun and open. Phones show the portrait photo first. No page has more than two photos with props, so it stays calm.
 2. **Buying column:** name, one line of story, ₱5,900, 50 ml, Add to bag, delivery line, the gift price, and a link to try it in the sample set.
-3. **When to wear it, and the notes:** the bottle is a sundial. Scrolling moves the sun, and its shadow points at the hour. It waits at the perfume's own hour with "Put it on now" and the visitor's own time beside it; then the three notes follow as the day goes on. After dark a full moon throws the shadow, twelve hours from the sun. With less motion it is one picture with all the words under it. The hours are in `src/data/hours.ts`.
-4. **The label:** its pattern shown large, with a line on what it stands for.
+3. **When to wear it, and the notes:** the bottle is a sundial. Scrolling moves the sun, and its shadow points at the hour. It waits at the perfume's own hour with "Put it on now" and the visitor's own time beside it; then the three notes follow as the day goes on. After dark a full moon throws the shadow, twelve hours from the sun. The film has one sharp picture for every 7.5 minutes; phones get every second one. With less motion it is one picture with all the words under it. The hours are in `src/data/hours.ts`.
+4. **The label:** up close on the bottle, with its paper and raised ink, and a line on what the pattern stands for. Scrolling takes the light from one side to the other. A link leads to all six labels in the journal.
 5. **Next perfume:** the other five in a row, so nobody reaches a dead end.
 
 ### Sample set
@@ -175,7 +176,13 @@ Stories are in `src/data/journal.ts`, not a content system.
 
 ### Motion
 
-The waves behave as on the first home page mockup and appear on paper-coloured sections only. Everything else fades in 150 to 500 ms. On the home page, scroll effects follow the scrollbar: the first screen’s words leave before the bottle, the notes darken one by one, journal photos move a little slower than the page, the sample vials fill, and the page uncovers the footer. The two photos under "Waves you can feel" open once from a wave-shaped edge. Native scrolling, no popups. Checkout is still. People who ask their device for less motion get still waves and instant changes.
+The waves behave as on the first home page mockup and appear on paper-coloured sections only. Everything else fades in 150 to 500 ms. The menu and the logo finish in about half a second.
+
+Two effects are the same on every page and play once: photos open from a wave-shaped edge, and words rise a little. Parts in a row arrive one after the other. A new page fades in, and going back shows it as it was left. `src/components/PageMotion.tsx` does this for everything marked `data-reveal`.
+
+Some effects follow the scrollbar: on the home page the first screen’s words leave before the bottle, the notes darken one by one and the sample vials fill. Journal photos move a little slower than the page, and every page uncovers the footer.
+
+Native scrolling, no popups. Checkout and the order page are still. People who ask their device for less motion get still waves and instant changes.
 
 ### Design system
 
@@ -257,12 +264,11 @@ Checked on every pull request: prices and order rules, a full purchase in a brow
 ## 10. Needed from you
 
 1. What to change in the three stories.
-2. Your verdict on the sundial films of the five new perfumes, and on the real checkout.
-3. Your go-ahead to remove the old shop's tables.
+2. Your verdict on the sharper sundial films and on the real checkout.
+3. Your go-ahead to remove the old shop's tables from the database.
 4. A pull request from `feat/karlisle-site`. `staging` is only on this computer, so it has to go to GitHub first.
 5. How clients should contact you, for the case study page.
 6. A look at the site on your own phone in phase 5.
-5. A go-ahead before the old Product table is removed, in phase 4.
 
 ## 11. Later, only if a client wants it for real
 
