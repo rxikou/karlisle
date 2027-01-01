@@ -7,7 +7,7 @@ Shots, where <i> is the perfume's number in PERFUMES:
     lay-<i>a  first screen, lying on paper      lay-0c  the empty paper    lay-0m  the bottle's outline
     sun-<i>   standing in window light          open-<i>  cap off          foot-<i>  glass base close up
     lab-0     all six labels, close. straight on
-    group     all six      cap-0  the caps      vials-0  sample set (vials-1 empty)        one, near  brand sheet, with the box
+    group     all six      cap-0  the caps      vials-0  sample set (vials-1 empty)      gift-0  wrapped box and an empty card      sampler-0  the sample set in its box (sampler-1 only the table)        one, near  brand sheet, with the box
 """
 import bpy, sys, os, math, time, json, random
 import numpy as np
@@ -337,14 +337,46 @@ def r_vials(a):
     scene(1800,1200,.06,.50); table(emboss(f'{R}/build/h-water-wide.png','#f1eee8',.5,.03,.92,.03),.115); q=[o for o in bpy.data.objects][-1]; q.scale=(4.6/16,3.0/12,1)
     softbox((-4.8,-6.0,4.6),(0,0,1),1.5,1.5,560,'#fffaf4',.5); softbox((-2.3,-4.2,1.1),(0,0,1.05),.42,3.4,26); softbox((3.6,-4.4,.4),(0,0,1.0),.9,3.6,34,'#f3f7ff')
     dark(3.0,5,-6.5,.03)
+    sixvials(a=='1'); cam((.03,-14,1.13),(.03,0,1.13),178)
+def sixvials(empty=False):
     global ring; R0=ring; ring=lambda w,d,r,z,n=24:R0(w,d,r,z,n); mt=metal(); pl=simple(Base_Color=(.97,.97,.97,1),Roughness=.1,Transmission_Weight=.9,IOR=1.44)
     for n,j in enumerate(range(6)):
         c_=lambda r,z0,H_,b:body(2*r,2*r,r,z0,H_,b,b,b,b); x=(n-2.5)*.40; h=.86; col,d=absorb(LIQUID[j],.36)
         o=glassware(c_(.112,.52,h,.022),c_(.090,.555,h-.05,.03),c_(.0912,.554,h*.70,.03),glassm(wave=0),glassm(1.36,col,d,0))
-        if a=='1': bpy.data.objects.remove(o.pop())   # vials-1: the same picture with empty vials, for the filling effect
+        if empty: bpy.data.objects.remove(o.pop())   # vials-1: the same picture with empty vials, for the filling effect
         o+=[solid(c_(.118,.52+h,.34,.012),mt),tubec([(0,0,1.36),(.004,0,1.0),(.03,.0,.60)],.010,pl,8)]
         for k_ in o: k_.location.x+=x
-    ring=R0; cam((.03,-14,1.13),(.03,0,1.13),178)
+    ring=R0
+def carve(o,cutters):
+    """cut shapes out of a solid"""
+    for c in cutters: q=o.modifiers.new('b','BOOLEAN'); q.operation='DIFFERENCE'; q.solver='EXACT'; q.object=c
+    bpy.context.view_layer.update(); me=bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get())); o.modifiers.clear(); o.data=me; me.shade_smooth(); me.set_sharp_from_angle(angle=math.radians(35))
+    for c in cutters: bpy.data.objects.remove(c)
+    return o
+def r_sampler(a):
+    """the sample set in its open box, seen from the front: six vials in fitted places, the logo on waved paper inside the lid (sampler-1: only the table, to level the background)"""
+    scene(1800,1350,-.04,.55); table(paperm('#f1eee8',60,.08),.30)
+    softbox((-5.6,-6.2,2.6),(0,0,1.2),1.6,1.6,560,'#fffaf4',.5); softbox((-2.3,-4.6,.6),(0,0,1.05),.42,3.4,24); softbox((3.8,-4.6,.2),(0,0,1.1),1.0,3.6,46,'#f3f7ff')
+    t=math.radians(28); at=(.10,0,1.80); cam((.10,-14*math.cos(t),at[2]-14*math.sin(t)),at,106)
+    if a=='1': return
+    dark(3.0,4.5,-5.6,0,4.2); W,H,D,Z=2.74,1.64,.42,1.12; up=(math.pi/2,0,0); pm=paperm('#efebe4',60,.07)
+    def lay(w,h,r_,z0,d,bev=.006): o=solid(body(w,h,r_,z0,d,bev,bev,bev,bev),pm); o.rotation_euler=up; o.location=(0,.30,Z); return o
+    carve(lay(W,H,.02,0,D),[lay(W-.09,H-.09,.012,.05,1)])
+    cut=[]
+    for n in range(6): c=lay(.268,1.275,.05,.17,1,.012); c.location.x=(n-2.5)*.40; cut.append(c)
+    carve(lay(W-.094,H-.094,.012,.04,.255,.004),cut); sixvials()
+    m=emboss(f'{R}/build/h-water-wide.png','#f1ede6',.45,.03,.9,.03); lid=[solid(body(W,.05,.004,0,H,.006,.006,.006,.006),pm),quad(W-.07,H-.07,(0,-.0262,H/2),m,up)]
+    for c in lid[1].data.uv_layers[0].data: c.uv=(.2+c.uv[0]*.6,.2+c.uv[1]*.5)
+    lid.append(mark('karlisle',(0,H*.52),.80,.62,-.0275)); place(lid,(0,-.095,Z+H/2+.004),tilt=(math.radians(63),0,0))
+def r_gift(a):
+    """the wrapped box from above, tied with black ribbon, and a card without words: the website writes the message on it"""
+    scene(1600,1120,.02,.50); table(paperm('#cfc8bd',60,.10),.30); softbox((-4.8,-6.0,5.2),(0,0,1),1.5,1.5,560,'#fffaf4',.5); softbox((3.6,-5.0,.4),(0,0,1.0),1.2,3.6,95,'#f3f7ff')
+    x,z,w,h=-.30,1.13,2.02,1.62; m=emboss(f'{R}/build/h-water-wide.png','#efebe3',.5,.03,.88,.04); o=[solid(body(w,.60,.03,z-h/2,h,.02,.02,.02,.02),paperm('#efebe3',60,.08)),quad(w-.012,h-.012,(0,-.3015,z),m,(math.pi/2,0,0))]
+    for c in o[1].data.uv_layers[0].data: c.uv=(.20+c.uv[0]*.46,.22+c.uv[1]*.55)   # only a part of the pattern, so the waves are large and calm
+    rb=simple(Base_Color=C('#1b1816'),Roughness=.42,Sheen_Weight=.3); o+=[solid(body(.105,.012,.004,z-h/2-.004,h+.008,.003,.003,.003,.003),rb),solid(body(w+.008,.012,.004,z+.30,.105,.003,.003,.003,.003),rb)]
+    for k,q in enumerate(o[2:]): q.location=(-.62 if not k else 0,-.306-.004*k,0)
+    seal=link('seal',*shell([(.30-e,.30-e,.15-e/2,q) for e,q in ((.006,0),(0,.004),(0,.010),(.006,.014))]),paperm('#f6f3ec',60,.06)); seal.rotation_euler=(math.pi/2,0,0); seal.location=(-.62,-.314,z+.3525); o+=[seal,mark('karlisle-stamp-small',(-.62,z+.3525),.205,.205,-.3295)]
+    place(o,(x,0,0)); place([solid(body(1.62,.014,.006,0,.98,.003,.003,.003,.003),paperm('#fbf9f5',60,.07))],(.36,-.345,.36)); cam((.0,-14,1.06),(.0,0,1.06),178)
 if __name__=='__main__':
     for a in names:
         f,_,k=a.partition('-'); t0=time.time(); globals()['r_'+f](k); s=bpy.context.scene; s.render.filepath=f'{R}/build/r-{a}{"" if os.environ.get("FINAL") else "-p"}.png'; s.render.image_settings.file_format='PNG'; bpy.ops.render.render(write_still=True); print('DONE',a,round(time.time()-t0,1),'s',flush=True)

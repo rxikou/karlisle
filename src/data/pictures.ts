@@ -13,7 +13,7 @@ import ylangSunriseBag from '@/images/bag/ylang-sunrise.webp';
 import burgosStBag from '@/images/bag/burgos-st.webp';
 import dalayapBag from '@/images/bag/dalayap.webp';
 import saresaBag from '@/images/bag/saresa.webp';
-import vials from '@/images/home/vials.webp';
+import sampleSetBag from '@/images/bag/sample-set.webp';
 
 /** Bottles cut out of their background, so they stand on the page itself. */
 export const bottles: Record<Slug, StaticImageData> = {
@@ -33,5 +33,5 @@ export const bagPictures: Record<ProductId, StaticImageData> = {
   'burgos-st': burgosStBag,
   dalayap: dalayapBag,
   saresa: saresaBag,
-  'sample-set': vials,
+  'sample-set': sampleSetBag,
 };
