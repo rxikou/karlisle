@@ -107,49 +107,6 @@
   }
 }
 
-/* The three columns get wider, because each note lasts longer than the one before */
-.notes {
-  padding: calc(var(--room) * 1.1) var(--g) calc(var(--room) * 0.3);
-}
-
-.notes ol {
-  display: grid;
-  grid-template-columns: repeat(12, 1fr);
-  column-gap: var(--gap);
-  margin-top: clamp(40px, 4.6vw, 80px);
-}
-
-.notes li {
-  grid-column: span 3;
-  border-top: 2px solid var(--ink);
-  padding-top: 18px;
-}
-
-.notes li:nth-child(2) {
-  grid-column: span 4;
-}
-
-.notes li:nth-child(3) {
-  grid-column: span 5;
-}
-
-.notes h3 {
-  font-size: clamp(30px, 3vw, 54px);
-  letter-spacing: -0.025em;
-}
-
-.notes p {
-  margin-top: 14px;
-  max-width: 30ch;
-  font-size: 19px;
-  text-wrap: pretty;
-}
-
-.notes b {
-  display: block;
-  font-weight: 500;
-}
-
 .label img {
   width: 100%;
   height: auto;
@@ -266,23 +223,6 @@
 
   .facts {
     margin: 22px 0 0;
-  }
-
-  .notes ol {
-    display: block;
-    margin-top: 30px;
-  }
-
-  .notes li {
-    padding: 16px 0 28px;
-  }
-
-  .notes h3 {
-    font-size: 32px;
-  }
-
-  .notes p {
-    margin-top: 8px;
   }
 
   .others ul {

@@ -4,14 +4,13 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { AddButton } from '@/components/AddButton';
 import { Picture } from '@/components/Picture';
+import { Sundial } from '@/components/Sundial';
 import { galleries } from '@/data/galleries';
 import { findPerfume, perfumes, slugs } from '@/data/perfumes';
 import { bottles } from '@/data/pictures';
 import { GIFT_PRICE, getProduct } from '@/data/products';
 import { formatPrice } from '@/lib/money';
 import styles from './page.module.css';
-
-const WHEN = ['The first minutes', 'The next few hours', 'Into the evening'];
 
 export const dynamicParams = false;
 export const generateStaticParams = () => slugs.map((slug) => ({ slug }));
@@ -29,7 +28,7 @@ export default async function PerfumePage({ params }: PageProps<'/perfumes/[slug
   const perfume = findPerfume((await params).slug);
   if (!perfume) notFound();
 
-  const { slug, name, story, notes, label, photos } = perfume;
+  const { slug, name, story, label, photos } = perfume;
   const gallery = galleries[slug];
   const at = perfumes.indexOf(perfume);
   const others = [...perfumes.slice(at + 1), ...perfumes.slice(0, at)];
@@ -73,7 +72,7 @@ export default async function PerfumePage({ params }: PageProps<'/perfumes/[slug
               <li>Free delivery in the Philippines</li>
               <li>Gift wrapping and a card, {formatPrice(GIFT_PRICE)} in your bag</li>
               <li>
-                <Link className="draw" href="/#set">
+                <Link className="draw" href="/sample-set">
                   Try it first in the sample set
                 </Link>
               </li>
@@ -86,19 +85,7 @@ export default async function PerfumePage({ params }: PageProps<'/perfumes/[slug
         </div>
       </section>
 
-      <section className={`${styles.notes} paper`}>
-        <h2 className="flat">How it changes as you wear it</h2>
-        <ol>
-          {notes.map((note, i) => (
-            <li key={note.name} className="flat">
-              <h3>{note.name}</h3>
-              <p>
-                <b>{WHEN[i]}</b> {note.text}
-              </p>
-            </li>
-          ))}
-        </ol>
-      </section>
+      <Sundial key={slug} slug={slug} />
 
       <section className={`${styles.label} section paper`}>
         <div className="left">

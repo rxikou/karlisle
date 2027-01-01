@@ -1,0 +1,232 @@
+/* The stage stays on screen while the section scrolls past. src/lib/sundial.ts plays the film on the canvas */
+.sundial {
+  position: relative;
+  height: 620svh;
+  margin-top: var(--room);
+}
+
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  background: #d9d3c9;
+}
+
+.stage canvas,
+.stage img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.stage canvas {
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+
+.sundial[data-ready] canvas {
+  opacity: 1;
+}
+
+/* The paper behind the words: a little calmer in golden light, and darker at night */
+.stage::before,
+.shade {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+
+.stage::before {
+  background: radial-gradient(60% 62% at 8% 46%, #f0dcc6 25%, #f0dcc600);
+}
+
+.shade {
+  background: linear-gradient(90deg, #0a1222b3, #0a122266 30%, #0a122200 55%);
+}
+
+.sundial[data-golden] .stage::before {
+  opacity: 0.8;
+}
+
+/* In the morning the shadow points at the words, so it has to stay visible */
+@media (min-width: 901px) {
+  .sundial[data-golden='morning'] .stage::before {
+    background: radial-gradient(32% 40% at 9% 36%, #f0dcc6 20%, #f0dcc600);
+  }
+}
+
+.sundial[data-dark] .shade {
+  opacity: 1;
+}
+
+.telling {
+  position: absolute;
+  z-index: 2;
+  left: var(--g);
+  top: 50%;
+  translate: 0 -50%;
+  width: calc(4 * var(--col) + 3 * var(--gap));
+  height: min(400px, 60svh);
+  transition: color 0.5s;
+}
+
+.sundial[data-dark] .telling {
+  color: #fff;
+}
+
+.clock {
+  font-size: clamp(19px, 1.35vw, 24px);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.telling ol {
+  position: relative;
+}
+
+.telling li {
+  position: absolute;
+  inset: 0 0 auto;
+  opacity: 0;
+  visibility: hidden;
+  translate: 0 14px;
+  transition: opacity 0.3s, translate 0.5s var(--calm), visibility 0s 0.3s;
+}
+
+.telling li[data-on] {
+  opacity: 1;
+  visibility: visible;
+  translate: 0;
+  transition: opacity 0.6s 0.3s, translate 0.8s 0.3s var(--calm), visibility 0s;
+}
+
+.telling h3 {
+  margin: 0.12em 0 0.22em -0.04em;
+  font-size: clamp(46px, 5.6vw, 108px);
+  letter-spacing: -0.035em;
+  line-height: 1;
+}
+
+.telling li p {
+  max-width: 29ch;
+  font-size: clamp(18px, 1.3vw, 23px);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.telling b {
+  font-weight: 500;
+}
+
+.telling li .now {
+  margin-top: 14px;
+}
+
+.still {
+  display: none;
+}
+
+/* Phones: words above the bottle */
+@media (max-width: 900px) {
+  .telling {
+    top: 84px;
+    bottom: calc(18px + var(--bar));
+    right: var(--g);
+    width: auto;
+    height: auto;
+    translate: none;
+  }
+
+  .stage::before {
+    background: linear-gradient(#f0dcc6 14%, #f0dcc600 34%);
+  }
+
+  .shade {
+    background: linear-gradient(#0a1222e6 12%, #0a1222b3 26%, #0a122200 46%, #0a122200 72%, #0a1222cc);
+  }
+}
+
+@media (max-width: 900px) and (prefers-reduced-motion: no-preference) {
+  .telling ol {
+    height: calc(100% - 30px);
+  }
+
+  .telling li {
+    bottom: 0;
+  }
+
+  .telling li .now {
+    position: absolute;
+    bottom: 0;
+    margin: 0;
+  }
+}
+
+/* Less motion: one picture, and all the words under it */
+@media (prefers-reduced-motion: reduce) {
+  .sundial {
+    height: auto;
+  }
+
+  .stage {
+    position: static;
+    height: auto;
+    overflow: visible;
+    background: none;
+  }
+
+  .stage::before,
+  .stage canvas,
+  .shade,
+  .clock,
+  .moving,
+  .telling li[data-waiting] {
+    display: none;
+  }
+
+  .still {
+    display: inline;
+  }
+
+  .stage img {
+    position: static;
+    height: auto;
+  }
+
+  .telling {
+    position: static;
+    width: auto;
+    height: auto;
+    padding: 40px var(--g) 0;
+    translate: none;
+  }
+
+  .telling ol {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 34px var(--gap);
+  }
+
+  .telling li {
+    position: static;
+    opacity: 1;
+    visibility: visible;
+    translate: none;
+  }
+
+  .telling h3 {
+    font-size: clamp(28px, 2.6vw, 44px);
+  }
+}
+
+@media (max-width: 900px) and (prefers-reduced-motion: reduce) {
+  .telling ol {
+    grid-template-columns: 1fr;
+  }
+}
