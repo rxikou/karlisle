@@ -264,11 +264,8 @@ Checked on every pull request: prices and order rules, a full purchase in a brow
 ## 10. Needed from you
 
 1. What to change in the three stories.
-2. Your verdict on the sharper sundial films and on the real checkout.
-3. Your go-ahead to remove the old shop's tables from the database.
-4. A pull request from `feat/karlisle-site`. `staging` is only on this computer, so it has to go to GitHub first.
-5. How clients should contact you, for the case study page.
-6. A look at the site on your own phone in phase 5.
+2. How clients should contact you, for the case study page and the README.
+3. A look at the site on your own phone in phase 5.
 
 ## 11. Later, only if a client wants it for real
 
