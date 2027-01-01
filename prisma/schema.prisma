@@ -7,6 +7,47 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
+/// An order from the shop. Names, emails and addresses are never saved.
+model ShopOrder {
+  /// Also the order number: order 7 is shown as K-1007
+  id        Int             @id @default(autoincrement())
+  /// The private part of the order's link
+  token     String          @unique
+  /// Made by the browser, so pressing Pay twice makes one order
+  key       String          @unique
+  status    ShopOrderStatus @default(PENDING)
+  /// Whole centavos, like every price here
+  total     Int
+  gift      Boolean
+  message   String
+  items     ShopOrderItem[]
+  createdAt DateTime        @default(now())
+
+  @@map("shop_orders")
+}
+
+/// Its own copy of the name and price, so an old order never changes
+model ShopOrderItem {
+  id        Int       @id @default(autoincrement())
+  orderId   Int
+  order     ShopOrder @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId String
+  name      String
+  price     Int
+  quantity  Int
+
+  @@index([orderId])
+  @@map("shop_order_items")
+}
+
+enum ShopOrderStatus {
+  PENDING
+  PAID
+  DECLINED
+}
+
+// ---------- The old shop. Nothing uses these tables any more. Removing them deletes their rows ----------
+
 model Product {
   id          String      @id @default(uuid())
   slug        String      @unique

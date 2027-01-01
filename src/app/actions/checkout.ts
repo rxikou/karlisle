@@ -1,30 +1,16 @@
-"use server";
+'use server';
 
-import { prisma } from '@/lib/prisma';
 import { draftOrder, type OrderInput } from '@/lib/order';
+import { orderStore } from '@/lib/orderStore';
+import { testPayment } from '@/lib/payment';
+import { placeOrder, type PlaceResult } from '@/lib/placeOrder';
 
-export async function createOrderAction(input: OrderInput) {
+export async function payAction(input: OrderInput): Promise<PlaceResult> {
   try {
-    const result = await draftOrder(input, (ids) =>
-      prisma.product.findMany({
-        where: { id: { in: ids } },
-        select: { id: true, price: true },
-      })
-    );
-
-    if (!result.success) {
-      return { success: false, error: result.error };
-    }
-
-    const { items, ...order } = result.order;
-    const saved = await prisma.order.create({
-      data: { ...order, orderItems: { create: items } },
-      select: { id: true },
-    });
-
-    return { success: true, orderId: saved.id };
+    const drafted = draftOrder(input);
+    return await placeOrder(drafted, orderStore, testPayment(drafted.success ? drafted.outcome : 'decline'));
   } catch (error) {
-    console.error('Error creating order:', error);
-    return { success: false, error: 'Failed to process order. Please try again.' };
+    console.error('Order failed:', error);
+    return { status: 'error', error: 'We could not finish your order. Please try again. It will not be placed twice.' };
   }
 }
