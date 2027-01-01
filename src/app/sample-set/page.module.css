@@ -1,0 +1,144 @@
+/* Words on the left, the box on the right over the full height */
+.set {
+  min-height: max(640px, 100svh - var(--ban));
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows: 1fr auto auto auto 1fr;
+  column-gap: var(--gap);
+  padding: calc(var(--hh) + 10px) var(--g) 40px;
+  overflow-x: clip;
+}
+
+.say,
+.names,
+.price {
+  grid-column: 1 / 6;
+  position: relative;
+  z-index: 1;
+}
+
+.say {
+  grid-row: 2;
+}
+
+.say h1 {
+  margin-top: -0.14em;
+  font-size: clamp(42px, 4.35vw, 84px);
+  letter-spacing: -0.035em;
+  line-height: 1;
+}
+
+.say p {
+  margin-top: 18px;
+  max-width: 36ch;
+  font-size: 19px;
+  text-wrap: pretty;
+}
+
+/* The photo's background is the color of the page, and its edges melt away */
+.box {
+  grid-column: 5 / 13;
+  grid-row: 1 / 6;
+  align-self: center;
+  justify-self: end;
+  width: min(100% + var(--g), (100svh - var(--ban) - var(--hh)) * 4 / 3);
+  max-width: none;
+  height: auto;
+  margin-right: calc(var(--g) * -1);
+  --melt: linear-gradient(90deg, #0000, #000 9%, #000 80%, #0000 99%),
+    linear-gradient(#0000, #000 4%, #000 94%, #0000);
+  -webkit-mask: var(--melt);
+  -webkit-mask-composite: source-in;
+  mask: var(--melt);
+  mask-composite: intersect;
+}
+
+.names {
+  grid-row: 3;
+  width: calc(4 * var(--col) + 3 * var(--gap));
+  margin: clamp(24px, 4svh, 44px) 0;
+}
+
+.names a {
+  display: grid;
+  grid-template-columns: minmax(8.2em, 2fr) 3fr;
+  gap: 4px 16px;
+  align-items: baseline;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.names li:last-child a {
+  border-bottom: 1px solid var(--line);
+}
+
+.names b {
+  font-size: 19px;
+  font-weight: 500;
+}
+
+.names span {
+  font-size: 16px;
+  line-height: 1.35;
+  color: var(--grey);
+}
+
+@media (hover: hover) {
+  .names a:hover {
+    color: var(--c);
+  }
+}
+
+.price {
+  grid-row: 4;
+  justify-self: start;
+}
+
+@media (max-width: 1250px) {
+  .names a {
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding: 7px 0;
+  }
+}
+
+/* Phones: words, box, price and button, then the six names */
+@media (max-width: 900px) {
+  .set {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    padding: calc(var(--hh) + 18px) var(--g) 0;
+  }
+
+  .say h1 {
+    margin: 0;
+    font-size: min(12vw, 68px);
+  }
+
+  .say p {
+    margin-top: 10px;
+    font-size: 17px;
+  }
+
+  .box {
+    align-self: center;
+    width: calc(100% + 3.4 * var(--g));
+    max-width: 640px;
+    margin: 14px -3.4vw 12px 0;
+  }
+
+  .price {
+    order: 1;
+    align-self: stretch;
+    justify-content: space-between;
+  }
+
+  .names {
+    order: 2;
+    width: auto;
+    margin: 28px 0 0;
+  }
+}

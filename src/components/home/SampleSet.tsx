@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import Link from 'next/link';
 import type { CSSProperties } from 'react';
 import { AddButton } from '@/components/AddButton';
 import { getProduct } from '@/data/products';
@@ -50,7 +51,12 @@ export function SampleSet() {
         <p>Six 2 ml vials, one of each perfume. Wear them for a week before you choose a bottle.</p>
         <div className="buy">
           <span>{formatPrice(getProduct('sample-set').price)}</span>
-          <AddButton id="sample-set" />
+          <div className="two">
+            <AddButton id="sample-set" />
+            <Link className="line" href="/sample-set">
+              See more<span className="sr"> about the sample set</span>
+            </Link>
+          </div>
         </div>
       </div>
     </section>
