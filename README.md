@@ -1,41 +1,64 @@
+<a href="https://karlisle.vercel.app"><img src="docs/readme/hero-screens.webp" alt="The Karlisle home page on a computer and a perfume page on a phone" width="100%"></a>
+
 # Karlisle
 
-A small online shop for a perfume brand that does not exist. Six perfumes from places and plants in the Philippines, in one simple glass bottle with a carved cap.
+**A perfume shop for a brand that does not exist.** The name, the logo, the bottle, the photos and the website were all made for this project, to show what a small shop can feel like. Nothing here is for sale.
 
-The brand, the bottles and the website were made from nothing for this portfolio. **Nothing here is for sale.**
+**[Visit the shop](https://karlisle.vercel.app)** · [See the brand standard](https://rxikou.github.io/karlisle/docs/brand/) · [Read the plan](docs/BLUEPRINT.md)
 
-## What you can do
+## The idea: one wave, everywhere
 
-- Look at the six perfumes, or start with a note you like
-- See when to wear each perfume: the bottle is a sundial, and scrolling moves the sun
-- Fill a bag, or take one small vial of each in the sample set. The bag is kept in your browser
-- Make it a gift and write the card
-- Check out with a test payment, which you can also let fail. Your name, email and address are checked but never saved
-- Read three short stories, with their sources
+Karlisle has one sign, an irregular wave. It is in the logo, carved into the cap, printed on the labels and pressed into the wrapping paper. On the website it rises out of the page under your pointer. Color comes only from the perfume in the bottle.
 
-What comes next is in [the blueprint](docs/BLUEPRINT.md).
+<img src="docs/readme/wave.webp" alt="The same wave in the logo, the cap, the label, the wrapping and the website" width="100%">
 
-## How it is made
+## The shop
 
-| Part | With |
+Most perfume pages list notes. Here the bottle is a sundial: scrolling moves the sun, and the shadow stops at the hour to put it on.
+
+<a href="https://karlisle.vercel.app/perfumes/ilocos#when"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/readme/sundial-still.webp"><img src="docs/readme/sundial.webp" alt="The Ilocos page through one day: the bottle's shadow turns from morning to night, and at 5:30 PM the page says Put it on now" width="100%"></picture></a>
+
+| A visitor can | How |
 |---|---|
-| Website | Next.js 16, React 19, TypeScript |
-| Styles | Plain CSS, one file beside each part |
-| Bag | Zustand, saved in the browser |
+| **Find a perfume** | Pick a name, or start with a note they like |
+| **Know when to wear it** | The sundial compares its best hour with the time where they are |
+| **Try before buying** | One small vial of all six in the sample set |
+| **Give it to someone** | Wrapping, and a card that shows their words while they type |
+| **Buy without an account** | One checkout page and a test payment they can also let fail |
+
+<img src="docs/readme/phones.webp" alt="Four phone screens: the home page, the sundial, a gift message in the bag, and checkout" width="100%">
+
+## The result
+
+Home page of the live site, measured with Lighthouse 12 on January 1, 2027:
+
+| | Computer | Phone |
+|---|:-:|:-:|
+| **Speed** | 100 | 96 |
+| **Accessibility** | 96 | 96 |
+| **Best practices** | 100 | 100 |
+| **Search engines** | 100 | 100 |
+| **Main content visible after** | 0.7 s | 2.7 s |
+
+Every purchase step also works with the keyboard alone, and people who ask their device for less motion get still pictures.
+
+## What could change for your shop
+
+- **Names, prices, notes and stories** are in one folder, [`src/data`](src/data)
+- **Payment** is one small file, [`payment.ts`](src/lib/payment.ts). A real provider can take its place
+- **Pictures** are drawn from one 3D bottle, so a new label or color does not need a photo shoot
+
+## Under the hood
+
+| Part | Made with |
+|---|---|
+| Website | Next.js 16, React 19, TypeScript, plain CSS |
 | Orders | Neon Postgres, Prisma |
-| Pictures and logo | Rendered from our own 3D bottle with Blender's Python, see [`design/`](design/README.md) |
+| Pictures and logo | Blender and Python, see [`design/`](design/README.md) |
+| Online | Vercel, with tests on every push to `main` |
 
-Every page except the order page is built ahead of time. Only paying and the order page need the database.
-
-| Folder | Holds |
-|---|---|
-| `src/data` | Names, notes, prices and stories. Change the text here |
-| `src/components` | The parts of a page. `home/` has the sections of the home page |
-| `src/images`, `public/film` | The pictures and the sundial films, made by `design/siteimages.py` |
-| `docs/brand/index.html` | The brand standard: logo, colors, type, spacing, photos and motion |
-| `docs/mockup/home` | The mockups the website was built from |
-
-## Run it
+<details>
+<summary><b>Run it on your computer</b></summary>
 
 You need Node 20 or newer.
 
@@ -45,15 +68,11 @@ npx prisma generate
 npm run dev
 ```
 
-Then open [http://localhost:3000](http://localhost:3000).
+Then open [localhost:3000](http://localhost:3000). Everything except paying works without a database.
 
-To place test orders, put a Postgres address in `.env` as `DATABASE_URL` and make the tables once in an empty database with `npx prisma db push`.
+To place test orders, put a Postgres address in `.env` as `DATABASE_URL`, then make the tables once in an empty database with `npx prisma db push`.
 
-Before a pull request:
+Before a pull request: `npm run lint`, `npm run typecheck`, `npm test` and `npm run build`.
+</details>
 
-```bash
-npm run lint
-npm run typecheck
-npm test
-npm run build
-```
+<img src="docs/readme/foot.webp" alt="The carved wave of the cap, up close" width="100%">
