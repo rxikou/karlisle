@@ -8,7 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "test": "tsx --test tests/order.test.ts tests/bag.test.ts tests/perfumes.test.ts tests/sundial.test.ts"
+    "test": "tsx --test tests/order.test.ts tests/bag.test.ts tests/perfumes.test.ts tests/links.test.ts tests/sundial.test.ts"
   },
   "dependencies": {
     "@prisma/client": "^5.22.0",
