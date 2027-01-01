@@ -125,6 +125,11 @@ h3 {
   outline-offset: 4px;
 }
 
+/* A new page takes the focus, so Tab goes on from there. That needs no frame around the page */
+main:focus {
+  outline: none;
+}
+
 .sr {
   position: absolute;
   width: 1px;
@@ -252,6 +257,13 @@ html[data-waves='off'] .flat {
   text-decoration: none;
 }
 
+/* A link inside or under text. The wave goes along when the words break into two lines */
+.link {
+  padding-bottom: 5px;
+  background: var(--wave) 0 100% / 64px 8px repeat-x;
+  text-decoration: none;
+}
+
 .line::after,
 .draw::after {
   content: '';
@@ -272,7 +284,9 @@ html[data-waves='off'] .flat {
   transition: opacity 0.25s, clip-path 0s 0.25s;
 }
 
+/* Also under the page you are on */
 .draw:focus-visible::after,
+.draw[aria-current]::after,
 a:focus-visible .draw::after {
   opacity: 1;
   clip-path: inset(0);
@@ -292,6 +306,10 @@ a:focus-visible .draw::after {
   a:hover .line::after {
     -webkit-mask-image: var(--wave-bold);
     mask-image: var(--wave-bold);
+  }
+
+  .link:hover {
+    background-image: var(--wave-bold);
   }
 
   .draw:hover::after,
@@ -327,6 +345,11 @@ a:focus-visible .draw::after {
   row-gap: clamp(28px, 3vw, 48px);
   padding: var(--room) var(--g);
   align-items: last baseline;
+}
+
+/* A link to a part of the page stops with its heading close under the header, not with the empty space above it */
+section[id] {
+  scroll-margin-top: calc(44px - var(--room));
 }
 
 .section p {
@@ -387,6 +410,60 @@ a:focus-visible .draw::after {
   .left,
   .right {
     grid-column: 1 / -1;
+  }
+}
+
+/* ---------- Scroll effects. src/components/PageMotion.tsx sets data-seen ----------
+   Photos open once from a wave-shaped edge and words rise a little. --i is the place in a row, so parts arrive one after the other.
+   Effects that belong to one part, such as the vials that fill, are in the file of that part. */
+
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    --edge: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 9C7 2 13 1 21 6S35 15 45 9 58 1 66 4 88 15 100 7V100H0z'/%3E%3C/svg%3E");
+  }
+
+  @keyframes open {
+    from {
+      -webkit-mask-position: 0 -400%;
+      mask-position: 0 -400%;
+    }
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      translate: 0 14px;
+    }
+  }
+
+  [data-reveal='photo'][data-seen] {
+    -webkit-mask: var(--edge) 0 100% / 100% 125% no-repeat;
+    mask: var(--edge) 0 100% / 100% 125% no-repeat;
+  }
+
+  [data-reveal='photo'][data-seen='wait'] {
+    -webkit-mask-position: 0 -400%;
+    mask-position: 0 -400%;
+  }
+
+  [data-reveal='photo'][data-seen='in'] {
+    animation: open 1.5s calc(var(--i, 0) * 0.12s) var(--calm) backwards;
+  }
+
+  [data-reveal='words'][data-seen='wait'] {
+    opacity: 0;
+  }
+
+  [data-reveal='words'][data-seen='in'] {
+    animation: rise 0.8s calc(var(--i, 0) * 0.07s) var(--calm) backwards;
+  }
+}
+
+@media print {
+  [data-seen] {
+    opacity: 1 !important;
+    -webkit-mask: none !important;
+    mask: none !important;
   }
 }
 

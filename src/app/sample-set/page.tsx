@@ -29,8 +29,8 @@ export default function SampleSetPage() {
         preload
       />
       <ul className={`${styles.names} flat`}>
-        {perfumes.map(({ slug, name, summary, notes }) => (
-          <li key={slug}>
+        {perfumes.map(({ slug, name, summary, notes }, i) => (
+          <li key={slug} data-reveal="words" style={{ '--i': i } as CSSProperties}>
             <Link href={`/perfumes/${slug}`} style={{ '--c': notes.find((note) => summary.startsWith(note.name))!.color } as CSSProperties}>
               <b>{name}</b>
               <span>{summary}</span>

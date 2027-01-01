@@ -8,6 +8,7 @@ import { BANNER_SCRIPT } from '@/components/bannerScript';
 import { Footer, QuietFooter } from '@/components/Footer';
 import { Header } from '@/components/Header';
 import { Menu } from '@/components/Menu';
+import { PageMotion } from '@/components/PageMotion';
 import { ShopOnly } from '@/components/ShopOnly';
 import { Status } from '@/components/Status';
 import { Waves } from '@/components/Waves';
@@ -48,7 +49,10 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
         </ShopOnly>
         <Banner />
         <Header />
-        <main id="main">{children}</main>
+        <main id="main" tabIndex={-1}>
+          {children}
+        </main>
+        <PageMotion />
         <ShopOnly instead={<QuietFooter />}>
           <Footer />
           <Menu />

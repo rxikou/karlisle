@@ -218,8 +218,8 @@
     font-size: 16px;
     font-weight: 400;
     letter-spacing: 0;
-    text-decoration: underline;
-    text-underline-offset: 4px;
+    padding-bottom: 5px;
+    background: var(--wave) 0 100% / 64px 8px repeat-x;
   }
 
   .summary [open] h2::after {

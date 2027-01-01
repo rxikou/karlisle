@@ -18,8 +18,12 @@ export function Notes() {
   return (
     <section id="notes" className={`${styles.notes} paper`}>
       <div className={styles.pick}>
-        <h2 className="flat">Start with a note you like</h2>
-        <p className="flat">Choose one and we’ll show you the perfume it’s in.</p>
+        <h2 className="flat" data-reveal="words">
+          Start with a note you like
+        </h2>
+        <p className="flat" data-reveal="words">
+          Choose one and we’ll show you the perfume it’s in.
+        </p>
         <ul className="flat">
           {allNotes.map(({ name, color }, i) => (
             <li key={name} style={{ '--i': i, '--c': color } as CSSProperties}>

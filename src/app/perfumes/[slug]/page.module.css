@@ -94,19 +94,6 @@
   border-bottom: 1px solid var(--line);
 }
 
-.facts a {
-  --drop: -6px;
-  text-decoration: underline 1px;
-  text-underline-offset: 4px;
-  transition: text-decoration-color 0.2s;
-}
-
-@media (hover: hover) {
-  .facts a:hover {
-    text-decoration-color: transparent;
-  }
-}
-
 .label img {
   width: 100%;
   height: auto;
@@ -198,6 +185,13 @@
     max-height: 62svh;
     aspect-ratio: 4 / 5;
     scroll-snap-align: start;
+  }
+
+  /* These are swiped, not scrolled to */
+  .photos li[data-seen] {
+    -webkit-mask: none;
+    mask: none;
+    animation: none;
   }
 
   .buying {

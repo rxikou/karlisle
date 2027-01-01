@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import type { CSSProperties } from 'react';
 import { AddButton } from '@/components/AddButton';
 import { Picture } from '@/components/Picture';
 import { Sundial } from '@/components/Sundial';
@@ -52,13 +53,13 @@ export default async function PerfumePage({ params }: PageProps<'/perfumes/[slug
               tallSizes="92vw"
             />
           </li>
-          <li>
+          <li data-reveal="photo">
             <Image src={gallery.sun} alt={`${name} in low sun, with a long shadow in front of it`} sizes="(max-width: 900px) 92vw, 33vw" />
           </li>
-          <li>
+          <li data-reveal="photo" style={{ '--i': 1 } as CSSProperties}>
             <Image src={gallery.above} alt={`${name} ${photos.above}`} sizes="(max-width: 900px) 92vw, 41vw" />
           </li>
-          <li className={styles.wide}>
+          <li className={styles.wide} data-reveal="photo">
             <Image src={gallery.open} alt={`An open bottle of ${name} with its carved cap beside it`} sizes="(max-width: 900px) 92vw, 66vw" />
           </li>
         </ul>
@@ -72,7 +73,7 @@ export default async function PerfumePage({ params }: PageProps<'/perfumes/[slug
               <li>Free delivery in the Philippines</li>
               <li>Gift wrapping and a card, {formatPrice(GIFT_PRICE)} in your bag</li>
               <li>
-                <Link className="draw" href="/sample-set">
+                <Link className="link" href="/sample-set">
                   Try it first in the sample set
                 </Link>
               </li>
@@ -88,20 +89,22 @@ export default async function PerfumePage({ params }: PageProps<'/perfumes/[slug
       <Sundial key={slug} slug={slug} />
 
       <section className={`${styles.label} section paper`}>
-        <div className="left">
+        <div className="left" data-reveal="photo">
           <Image src={gallery.label} alt={`The pattern on the ${name} label`} sizes="(max-width: 900px) 92vw, 57vw" />
         </div>
-        <div className="right flat">
+        <div className="right flat" data-reveal="words">
           <h2>{label.title}</h2>
           <p>{label.text}</p>
         </div>
       </section>
 
       <section className={`${styles.others} paper`}>
-        <h2 className="flat">The other five</h2>
+        <h2 className="flat" data-reveal="words">
+          The other five
+        </h2>
         <ul tabIndex={0} aria-label="The other five perfumes">
-          {others.map((other) => (
-            <li key={other.slug}>
+          {others.map((other, i) => (
+            <li key={other.slug} data-reveal="words" style={{ '--i': i } as CSSProperties}>
               <Link href={`/perfumes/${other.slug}`}>
                 <div className={styles.bottle}>
                   <Image src={bottles[other.slug]} alt="" sizes="(max-width: 900px) 56vw, 32vw" />

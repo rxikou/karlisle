@@ -35,7 +35,9 @@ const strips = Array.from({ length: 6 }, (_, i) => {
 export function SampleSet() {
   return (
     <section id="set" className={`${styles.set} section paper`}>
-      <h2 className="flat">Try all six first</h2>
+      <h2 className="flat" data-reveal="words">
+        Try all six first
+      </h2>
       <div className={styles.vials}>
         {/* Not resized, so it matches the photo of the empty vials exactly */}
         <Image src={vials} alt="Six small sample vials lying on waved paper" unoptimized />
@@ -47,7 +49,7 @@ export function SampleSet() {
           ])}
         </div>
       </div>
-      <div className={`${styles.words} flat`}>
+      <div className={`${styles.words} flat`} data-reveal="words">
         <p>Six 2 ml vials, one of each perfume. Wear them for a week before you choose a bottle.</p>
         <div className="buy">
           <span>{formatPrice(getProduct('sample-set').price)}</span>
