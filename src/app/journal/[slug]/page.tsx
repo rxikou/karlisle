@@ -11,6 +11,7 @@ import { galleries } from '@/data/galleries';
 import { findStory, stories } from '@/data/journal';
 import { getPerfume, perfumes } from '@/data/perfumes';
 import { bottles } from '@/data/pictures';
+import { share } from '@/lib/share';
 import styles from './page.module.css';
 
 export const dynamicParams = false;
@@ -18,7 +19,9 @@ export const generateStaticParams = () => stories.map(({ slug }) => ({ slug }));
 
 export async function generateMetadata({ params }: PageProps<'/journal/[slug]'>): Promise<Metadata> {
   const story = findStory((await params).slug);
-  return story ? { title: story.title, description: story.intro } : {};
+  if (!story) return {};
+  const { title, intro, cover } = story;
+  return { title, description: intro, openGraph: share(title, cover.share, cover.alt) };
 }
 
 export default async function StoryPage({ params }: PageProps<'/journal/[slug]'>) {

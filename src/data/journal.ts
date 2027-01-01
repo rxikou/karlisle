@@ -7,6 +7,9 @@ import elemiTall from '@/images/perfumes/elemi-tall.webp';
 import elemiWide from '@/images/perfumes/elemi-wide.webp';
 import ylangTall from '@/images/perfumes/ylang-sunrise-tall.webp';
 import ylangWide from '@/images/perfumes/ylang-sunrise-wide.webp';
+import capShare from '@/images/share/cap.jpg';
+import elemiShare from '@/images/share/elemi.jpg';
+import ylangShare from '@/images/share/ylang-sunrise.jpg';
 
 export interface Part {
   title: string;
@@ -26,7 +29,8 @@ export interface Story {
   photo: StaticImageData;
   alt: string;
   /** At the top of the story. */
-  cover: { wide: StaticImageData; tall: StaticImageData; alt: string };
+  /** `share` is what an app shows when someone shares the story's link. */
+  cover: { wide: StaticImageData; tall: StaticImageData; share: StaticImageData; alt: string };
   parts: readonly Part[];
   sources: readonly { name: string; href: string }[];
 }
@@ -42,7 +46,7 @@ export const stories: readonly Story[] = [
     perfume: 'ylang-sunrise',
     photo: ylangTall,
     alt: 'A bottle of Ylang Sunrise and its reflection in still water',
-    cover: { wide: ylangWide, tall: ylangTall, alt: 'A bottle of Ylang Sunrise in still water at sunrise' },
+    cover: { wide: ylangWide, tall: ylangTall, share: ylangShare, alt: 'A bottle of Ylang Sunrise in still water at sunrise' },
     parts: [
       {
         title: 'Two hours in the morning',
@@ -93,7 +97,7 @@ export const stories: readonly Story[] = [
     perfume: 'elemi',
     photo: elemi,
     alt: 'A bottle of Elemi among pale resin, bark and pink peppercorns',
-    cover: { wide: elemiWide, tall: elemiTall, alt: 'A bottle of Elemi with bark behind it' },
+    cover: { wide: elemiWide, tall: elemiTall, share: elemiShare, alt: 'A bottle of Elemi with bark behind it' },
     parts: [
       {
         title: 'One tree',
@@ -146,7 +150,7 @@ export const stories: readonly Story[] = [
     perfume: 'saresa',
     photo: open,
     alt: 'An open bottle of Saresa with its carved cap beside it',
-    cover: { wide: cap, tall: cap, alt: 'A bottle cap up close, carved with irregular waves' },
+    cover: { wide: cap, tall: cap, share: capShare, alt: 'A bottle cap up close, carved with irregular waves' },
     parts: [
       {
         title: 'No two the same',
