@@ -4,7 +4,7 @@
 
 **The perfume that tells you when to wear it.**
 
-Karlisle is a concept perfume brand with six scents from places and plants in the Philippines, from tobacco leaf in Ilocos to warm rain on Burgos St. They share one simple glass bottle with a carved black cap. In the shop, that bottle is a sundial, and its shadow points at the best hour to put the perfume on.
+Karlisle is a concept perfume brand, inspired by my love for perfumes. Its six scents come from places and plants in the Philippines, from tobacco leaf in Ilocos to warm rain on Burgos St. They share one simple glass bottle with a carved black cap. In the shop, that bottle is a sundial, and its shadow points at the best hour to put the perfume on.
 
 **[Visit the shop](https://karlisle.vercel.app)** · [See the brand](https://rxikou.github.io/karlisle/docs/brand/) · [Get in touch](#want-a-shop-like-this)
 
