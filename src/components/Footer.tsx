@@ -7,7 +7,7 @@ import { pages } from './links';
 import { PageLink } from './PageLink';
 import styles from './Footer.module.css';
 
-const ABOUT = 'Karlisle is a concept store made for a portfolio. Nothing here is for sale.';
+const ABOUT = 'Karlisle is a concept perfume brand. Orders here are a demo, and nothing is charged.';
 
 /** One line, for checkout. */
 export const QuietFooter = () => <footer className={styles.quiet}>{ABOUT}</footer>;
