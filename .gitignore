@@ -63,3 +63,5 @@ __pycache__/
 *.bundle
 *.log
 /.claude/settings.local.json
+/CLAUDE.md
+/AGENTS.md
