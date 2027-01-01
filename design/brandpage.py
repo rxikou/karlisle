@@ -27,7 +27,7 @@ color=sec('color','Color','The brand is paper and black. All other color comes f
  +''.join(f'<li><img src="{I}p-{s}-art.webp" alt="{n} label pattern"><b style="color:{c}">{n}</b><code>{c.upper()}</code></li>' for n,s,c in PERFUME)+'</ul>'
  +rules(('Where','A perfume’s color shows in its liquid, its label and its notes.'),('Never','No tinted pages and no colored buttons.'),('Readable','Every text color has at least 4.5 to 1 contrast on paper.')))
 rows=[('Perfume and page names','Ylang Sunrise','font-size:clamp(42px,4.35vw,84px);font-weight:500;letter-spacing:-.035em;line-height:1','Medium 500, from 42 px. The largest words on a page'),
- ('Main heading','Six perfumes, one simple bottle','font-size:clamp(34px,3.5vw,56px);font-weight:500;letter-spacing:-.025em;line-height:1.04','Medium 500, 32 to 56 px'),
+ ('Main heading','Six perfumes, one wave','font-size:clamp(34px,3.5vw,56px);font-weight:500;letter-spacing:-.025em;line-height:1.04','Medium 500, 32 to 56 px'),
  ('Small heading','Why ylang-ylang is picked early','font-size:clamp(24px,2vw,32px);font-weight:500;letter-spacing:-.02em;line-height:1.12','Medium 500, 24 to 32 px'),
  ('Notes','Pink pepper','font-size:clamp(25px,2.7vw,44px);color:#6d6660;letter-spacing:-.015em;line-height:1.2','Regular 400, 25 to 44 px'),
  ('Text','You reach the ylang-ylang before the sun does and pick while the flowers are cool.','font-size:19px;line-height:1.5','Regular 400, 17 to 22 px'),
