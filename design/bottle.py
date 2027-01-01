@@ -7,6 +7,7 @@ Shots, where <i> is the perfume's number in PERFUMES:
     lay-<i>a  first screen, lying on paper      lay-0c  the empty paper    lay-0m  the bottle's outline
     sun-<i>   standing in window light          open-<i>  cap off          foot-<i>  glass base close up
     lab-0     all six labels, close. straight on
+    print-<i>a  one label up close, light from the left (b: from the right)
     group     all six      cap-0  the caps      vials-0  sample set (vials-1 empty)      gift-0  wrapped box and an empty card      sampler-0  the sample set in its box (sampler-1 only the table)        one, near  brand sheet, with the box
 """
 import bpy, sys, os, math, time, json, random
@@ -278,6 +279,15 @@ def r_lab(a):
     scene(3000,860*2,.10,.45,'#f1f4f8'); sweep('#f1eee8',9,3); area((-9,-8,7.5),(0,.4,.6),.9,.9,3000,'#fff5ea'); softbox((4,-8,5),(0,0,1),7,5,420,'#f4f6ff')
     for i in range(6): place(rbottle(i),((i-2.5)*1.12,0,0),0)
     cam((0,-46,1.5),(0,0,.66),246)
+def r_print(a):
+    """the label up close, its ink a little raised. <i>a: low light from the left, <i>b: the same from the right"""
+    i,w=int(a[0]),a[1]; scene(2000,1600,.22,.26,'#f1f4f8'); sweep('#f1eee8',2.4,1.2); k=-1 if w=='a' else 1
+    o=rbottle(i); t=next(q for q in o if q.name.startswith('lab')).data.materials[0].node_tree; b=next(q for q in t.nodes if q.type=='BSDF_PRINCIPLED'); g=next(q for q in t.nodes if q.type=='TEX_IMAGE' and '-wrap' in q.image.filepath); l=t.links
+    ink=ramp(t,g.outputs[0],1,0,.30,.86); before=b.inputs['Normal'].links[0].from_socket
+    for h,f,d in ((noise(t,420,6),.30,.0016),(ink,.85,.0034)): q=t.nodes.new('ShaderNodeBump'); q.inputs['Strength'].default_value=f; q.inputs['Distance'].default_value=d; l.new(h,q.inputs['Height']); l.new(before,q.inputs['Normal']); before=q.outputs[0]
+    l.new(before,b.inputs['Normal']); l.new(ramp(t,ink,.94,.52),b.inputs['Roughness'])
+    softbox((k*3.4,-2.1,1.15),(0,-.3,.45),.7,.7,150,'#fff3e2',.4); softbox((-k*3.2,-3.0,2.2),(0,0,.5),1.2,3,34,'#eef3ff'); softbox((0,2.0,3.2),(0,2.4,.5),2.6,1.2,70,'#fff7ee',.5)
+    place(o,(0,0,0),-9); cam((-1.205,-6.2,1.25),(-.022,-.40,.452),292,5.0,(0,-.43,.45))
 def r_row(a):
     """the whole range in one line, evenly spaced so a page can put a name under each bottle"""
     scene(2880,1440,.10,.45,'#f1f4f8'); sweep('#f1eee8',9,3); area((-9,-8,7.5),(0,.4,.6),.9,.9,3000,'#fff5ea'); softbox((4,-8,5),(0,0,1),7,5,420,'#f4f6ff')
