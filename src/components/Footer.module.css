@@ -125,5 +125,17 @@
       animation-timeline: --foot;
       animation-range: entry 0% entry 100%;
     }
+
+    /* The words come in once enough of the footer is uncovered, so a narrow strip never shows half a word */
+    @keyframes words {
+      from {
+        opacity: 0;
+      }
+    }
+
+    .footer > :not(.band) {
+      animation-name: under, words;
+      animation-range: entry 0% entry 100%, entry 35% entry 75%;
+    }
   }
 }
