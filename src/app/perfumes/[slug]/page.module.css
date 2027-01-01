@@ -146,6 +146,16 @@
   overflow-x: clip;
 }
 
+/* The last part of a page fills the screen, so the footer does not show until you scroll past it */
+@media (min-width: 901px) {
+  .others {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: calc(100svh - var(--room));
+  }
+}
+
 .others :is(h2, h3, p) {
   position: relative;
   z-index: 1;
@@ -255,6 +265,11 @@
 
   .facts {
     margin: 22px 0 0;
+  }
+
+  /* The price bar covers the bottom of the screen */
+  .others {
+    padding-bottom: 88px;
   }
 
   .others ul {

@@ -138,6 +138,16 @@
   padding: calc(var(--room) * 1.2) var(--g) 0;
 }
 
+/* The last part of a page fills the screen, so the footer does not show until you scroll past it */
+@media (min-width: 901px) {
+  .more {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: calc(100svh - var(--room));
+  }
+}
+
 .heading {
   display: flex;
   flex-wrap: wrap;
@@ -220,6 +230,7 @@
 
   .more {
     padding-top: 110px;
+    padding-bottom: 44px;
   }
 
   .cards {
