@@ -4,7 +4,7 @@ import { bagTotal, cleanBag, countItems, useBag } from '@/store/bagStore';
 
 const bag = () => useBag.getState();
 
-beforeEach(() => useBag.setState({ lines: [], gift: false }));
+beforeEach(() => bag().empty());
 
 test('adds one line per product and totals it in centavos', () => {
   bag().add('elemi');
@@ -37,6 +37,7 @@ test('gift wrapping is one price for the order, and nothing for an empty bag', (
 test('a saved bag keeps only real products and possible quantities', () => {
   const saved = {
     gift: 'yes',
+    message: 7,
     lines: [
       { id: 'elemi', quantity: 40, price: 1 },
       { id: 'soir', quantity: 1 },
@@ -49,6 +50,22 @@ test('a saved bag keeps only real products and possible quantities', () => {
   assert.deepEqual(cleanBag(saved), {
     lines: [{ id: 'elemi', quantity: 10 }, { id: 'ilocos', quantity: 2 }],
     gift: false,
+    message: '',
   });
-  for (const broken of [null, undefined, 'x', { lines: 'x' }]) assert.deepEqual(cleanBag(broken), { lines: [], gift: false });
+  for (const broken of [null, undefined, 'x', { lines: 'x' }]) assert.deepEqual(cleanBag(broken), { lines: [], gift: false, message: '' });
+});
+
+test('the gift message stays on one line and fits on the card', () => {
+  bag().setMessage('Happy birthday,\n  Lola');
+  assert.equal(bag().message, 'Happy birthday, Lola');
+  bag().setMessage('a'.repeat(300));
+  assert.equal(bag().message.length, 120);
+});
+
+test('an order leaves an empty bag behind', () => {
+  bag().add('elemi');
+  bag().setGift(true);
+  bag().setMessage('For you');
+  bag().empty();
+  assert.deepEqual([bag().lines, bag().gift, bag().message], [[], false, '']);
 });

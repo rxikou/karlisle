@@ -1,0 +1,136 @@
+.switch {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 12px;
+  align-items: center;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+  cursor: pointer;
+}
+
+.switch input {
+  appearance: none;
+  position: relative;
+  width: 42px;
+  height: 24px;
+  margin: 0;
+  border: 1.5px solid var(--ink);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.switch input::before {
+  content: '';
+  position: absolute;
+  left: 3px;
+  top: 3px;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--ink);
+  transition: translate 0.3s var(--calm), background 0.3s;
+}
+
+.switch input:checked {
+  background: var(--ink);
+}
+
+.switch input:checked::before {
+  translate: 18px 0;
+  background: #fff;
+}
+
+/* Opens downwards */
+.more {
+  display: grid;
+  grid-template-rows: 0fr;
+  margin: 0 -2px; /* .inside keeps 2px free for the focus outline */
+  opacity: 0;
+  transition: grid-template-rows 0.45s var(--calm), opacity 0.4s;
+}
+
+.box[data-on] .more {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.more > div {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.inside {
+  display: grid;
+  gap: 16px;
+  padding: 2px 2px 22px;
+}
+
+/* The message is written on the empty card in the photo */
+.card {
+  position: relative;
+  margin: 0;
+  container-type: inline-size;
+  overflow: hidden;
+}
+
+.card img {
+  width: 100%;
+  height: auto;
+}
+
+.card p {
+  position: absolute;
+  left: 33.75%;
+  top: 35.55%;
+  width: 58.6%;
+  height: 50.4%;
+  max-width: none;
+  margin: 0;
+  padding: 4cqw 5cqw;
+  display: flex;
+  align-items: center;
+  line-height: 1.32;
+  font-size: 5cqw;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+.card p[data-empty] {
+  color: var(--grey);
+}
+
+.write label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+
+.write textarea {
+  display: block;
+  width: 100%;
+  min-height: 5.6em;
+  padding: 11px 13px;
+  font: inherit;
+  font-size: 18px;
+  line-height: 1.4;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid #8b837b;
+  border-radius: 0;
+  resize: none;
+  field-sizing: content;
+}
+
+.write textarea:focus-visible {
+  outline-offset: 0;
+  border-color: var(--ink);
+}
+
+.write p {
+  margin-top: 6px;
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--grey);
+}

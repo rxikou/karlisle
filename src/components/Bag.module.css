@@ -1,7 +1,7 @@
 .bag {
   margin-left: auto;
   width: min(440px, 100vw);
-  padding: 26px;
+  padding: 26px 0 0;
   background: #fff;
   flex-direction: column;
 }
@@ -14,18 +14,27 @@
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  margin-bottom: 24px;
+  margin: 0 26px 24px;
 }
 
-.lines {
+.none {
+  margin: 0 26px;
+}
+
+/* Only the middle scrolls, so the total and the button stay in view */
+.middle {
+  flex: 1;
+  min-height: 0;
   overflow: auto;
+  overscroll-behavior: contain;
+  padding: 0 26px;
 }
 
 .lines li {
   display: grid;
   grid-template-columns: 84px 1fr auto;
   gap: 16px;
-  align-items: center;
+  align-items: start;
   border-top: 1px solid var(--line);
   padding: 14px 0;
 }
@@ -54,34 +63,20 @@
   text-align: center;
 }
 
-.most,
-.soon {
+.small {
   font-size: 16px;
   line-height: 1.35;
   color: var(--grey);
 }
 
-.gift {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  gap: 12px;
-  align-items: center;
-  border-top: 1px solid var(--line);
-  padding: 16px 0;
-  margin-top: auto;
-  cursor: pointer;
-}
-
-.gift input {
-  width: 20px;
-  height: 20px;
-  margin: 0;
-  accent-color: var(--ink);
-}
-
 .total {
+  display: grid;
+  gap: 4px;
+  padding: 16px 26px 22px;
   border-top: 1px solid var(--ink);
-  padding-top: 18px;
+}
+
+.total p:first-child {
   display: flex;
   justify-content: space-between;
   font-size: 22px;
@@ -91,6 +86,8 @@
   font-weight: 500;
 }
 
-.soon {
-  margin-top: 14px;
+.total :global(.btn) {
+  margin-top: 12px;
+  padding: 15px;
+  text-align: center;
 }
