@@ -14,6 +14,12 @@ import burgosStBag from '@/images/bag/burgos-st.webp';
 import dalayapBag from '@/images/bag/dalayap.webp';
 import saresaBag from '@/images/bag/saresa.webp';
 import sampleSetBag from '@/images/bag/sample-set.webp';
+import ilocosShare from '@/images/share/ilocos.jpg';
+import elemiShare from '@/images/share/elemi.jpg';
+import ylangSunriseShare from '@/images/share/ylang-sunrise.jpg';
+import burgosStShare from '@/images/share/burgos-st.jpg';
+import dalayapShare from '@/images/share/dalayap.jpg';
+import saresaShare from '@/images/share/saresa.jpg';
 
 /** Bottles cut out of their background, so they stand on the page itself. */
 export const bottles: Record<Slug, StaticImageData> = {
@@ -34,4 +40,14 @@ export const bagPictures: Record<ProductId, StaticImageData> = {
   dalayap: dalayapBag,
   saresa: saresaBag,
   'sample-set': sampleSetBag,
+};
+
+/** The picture an app shows when someone shares a perfume's link. */
+export const sharePictures: Record<Slug, StaticImageData> = {
+  ilocos: ilocosShare,
+  elemi: elemiShare,
+  'ylang-sunrise': ylangSunriseShare,
+  'burgos-st': burgosStShare,
+  dalayap: dalayapShare,
+  saresa: saresaShare,
 };

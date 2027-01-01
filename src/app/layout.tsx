@@ -25,8 +25,12 @@ const peso = localFont({
 });
 
 export const metadata: Metadata = {
-  title: { default: 'Karlisle: six perfumes, one simple bottle', template: '%s | Karlisle' },
-  description: 'Six perfumes from places and plants in the Philippines, in one simple glass bottle with a carved cap.',
+  // Shared links need the full address of their picture
+  metadataBase: new URL('https://karlisle.vercel.app'),
+  title: { default: 'Karlisle', template: '%s | Karlisle' },
+  description: 'Six perfumes from places and plants in the Philippines, in one glass bottle with a cap carved in waves.',
+  openGraph: { type: 'website', siteName: 'Karlisle' },
+  twitter: { card: 'summary_large_image' },
 };
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {

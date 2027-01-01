@@ -6,12 +6,15 @@ import { AddButton } from '@/components/AddButton';
 import { perfumes } from '@/data/perfumes';
 import { getProduct } from '@/data/products';
 import box from '@/images/buying/box.webp';
+import shareBox from '@/images/share/sample-set.jpg';
 import { formatPrice } from '@/lib/money';
+import { share } from '@/lib/share';
 import styles from './page.module.css';
 
 export const metadata: Metadata = {
   title: 'Sample set',
   description: 'One 2 ml vial of each Karlisle perfume, in one box.',
+  openGraph: share('Sample set', shareBox, 'An open box with six small vials'),
 };
 
 export default function SampleSetPage() {

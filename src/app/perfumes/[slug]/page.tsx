@@ -8,9 +8,10 @@ import { Picture } from '@/components/Picture';
 import { Sundial } from '@/components/Sundial';
 import { galleries } from '@/data/galleries';
 import { findPerfume, perfumes, slugs } from '@/data/perfumes';
-import { bottles } from '@/data/pictures';
+import { bottles, sharePictures } from '@/data/pictures';
 import { GIFT_PRICE, getProduct } from '@/data/products';
 import { formatPrice } from '@/lib/money';
+import { share } from '@/lib/share';
 import styles from './page.module.css';
 
 export const dynamicParams = false;
@@ -21,7 +22,8 @@ export async function generateMetadata({ params }: PageProps<'/perfumes/[slug]'>
   if (!perfume) return {};
   return {
     title: perfume.name,
-    description: `${perfume.name} by Karlisle: ${perfume.summary.toLowerCase()}. 50 ml.`,
+    description: `${perfume.name} by Karlisle. ${perfume.summary}. 50 ml.`,
+    openGraph: share(perfume.name, sharePictures[perfume.slug], `${perfume.name} bottle`),
   };
 }
 
