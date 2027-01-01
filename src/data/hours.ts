@@ -85,15 +85,10 @@ export const hours: Record<Slug, Hours> = {
   },
 };
 
-const every = (step: number, from: number, to: number) =>
-  Array.from({ length: Math.round((to - from) / step) + 1 }, (_, i) => from + i * step);
-
-/** The hour shown on each frame of the film, in order. */
+/** The hour shown on each frame of the film, in order: one for every 7.5 minutes. */
 export function filmHours(slug: Slug): number[] {
   const { from, to } = hours[slug];
-  // Ilocos was drawn first, with fewer frames after dark
-  if (slug === 'ilocos') return [...every(0.25, 8, 18.25), ...every(0.375, 18.5, 23)];
-  return every(0.25, from, to);
+  return Array.from({ length: (to - from) * 8 + 1 }, (_, i) => from + i / 8);
 }
 
-export const frameUrl = (slug: Slug, frame: number) => `/film/${slug}/${String(frame).padStart(2, '0')}.webp`;
+export const frameUrl = (slug: Slug, frame: number) => `/film/${slug}/${String(frame).padStart(3, '0')}.avif`;

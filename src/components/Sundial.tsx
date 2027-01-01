@@ -39,13 +39,21 @@ export function Sundial({ slug }: { slug: Slug }) {
 
   useEffect(() => {
     const less = matchMedia('(prefers-reduced-motion: reduce)');
-    const list = filmHours(slug);
+    // Phones get every second frame, which is half the download
+    const phone = matchMedia('(max-width: 900px)').matches;
+    const film = filmHours(slug)
+      .map((hour, i) => ({ hour, url: frameUrl(slug, i) }))
+      .filter((_, i) => !phone || i % 2 === 0);
     let stop = () => {};
     const start = () => {
       stop();
       stop = less.matches
         ? () => {}
-        : startSundial(section.current!, { day: hours[slug], frames: list, urls: list.map((_, i) => frameUrl(slug, i)) });
+        : startSundial(section.current!, {
+            day: hours[slug],
+            frames: film.map(({ hour }) => hour),
+            urls: film.map(({ url }) => url),
+          });
     };
     start();
     less.addEventListener('change', start);
@@ -78,7 +86,7 @@ export function Sundial({ slug }: { slug: Slug }) {
         </ol>
       </div>
       <div className={styles.stage} aria-hidden="true">
-        <Image src={frameUrl(slug, frames.indexOf(day.best))} alt="" width={1512} height={792} unoptimized />
+        <Image src={frameUrl(slug, frames.indexOf(day.best))} alt="" width={2688} height={1408} sizes="100vw" />
         <canvas />
         <div className={styles.shade} />
         <div className={styles.telling}>

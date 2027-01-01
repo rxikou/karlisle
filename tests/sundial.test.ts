@@ -30,8 +30,8 @@ test('every film covers its hours, has one frame at the best hour, and all its p
     const { from, best, to } = hours[slug];
     const list = filmHours(slug);
     assert.deepEqual([list[0], list.at(-1)], [from, to]);
-    assert.ok(list.every((hour, i) => !i || hour > list[i - 1]), slug);
-    assert.ok(Number.isInteger(frameAt(best, list)), slug);
+    assert.ok(list.every((hour, i) => !i || hour - list[i - 1] === 1 / 8), slug);
+    assert.equal(frameAt(best, list) % 2, 0, `${slug}: phones get every second frame and need this one too`);
     list.forEach((_, i) => assert.ok(existsSync(`public${frameUrl(slug, i)}`), frameUrl(slug, i)));
     assert.equal(readdirSync(`public/film/${slug}`).length, list.length);
   }
