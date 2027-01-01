@@ -125,7 +125,7 @@
       mask: linear-gradient(#000 calc(var(--y) - 0.25%), #0000 calc(var(--y) + 0.35%));
       animation: fill linear both;
       animation-timeline: --vials;
-      animation-range: cover calc(25% + var(--i) * 1.4%) cover calc(40% + var(--i) * 1.4%);
+      animation-range: cover calc(23% + var(--i) * 2.6%) cover calc(50% + var(--i) * 2.6%);
     }
 
     .pour .paper {
