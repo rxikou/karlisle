@@ -1,0 +1,38 @@
+/* The title stands in the left seven columns and the words in the next five, like the two halves of the home page */
+.head {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: var(--gap);
+  align-items: last baseline;
+  padding: clamp(130px, 11vw, 200px) var(--g) clamp(32px, 3.6vw, 60px);
+}
+
+.head h1 {
+  grid-column: 1 / 8;
+  font-size: clamp(42px, 4.35vw, 84px);
+  letter-spacing: -0.035em;
+  line-height: 1;
+}
+
+.head p {
+  grid-column: 8 / 13;
+  max-width: 34ch;
+  font-size: 19px;
+  text-wrap: pretty;
+}
+
+@media (max-width: 900px) {
+  .head {
+    display: block;
+    padding-top: 92px;
+    padding-bottom: 26px;
+  }
+
+  .head h1 {
+    font-size: min(11vw, 64px);
+  }
+
+  .head p {
+    margin-top: 16px;
+  }
+}

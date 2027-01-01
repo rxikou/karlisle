@@ -1,12 +1,11 @@
 'use client';
 
-import Link from 'next/link';
-import { usePathname } from 'next/navigation';
 import { useRef } from 'react';
 import { useScrolled, useStamped } from '@/lib/useScrolled';
 import { countItems, useBag } from '@/store/bagStore';
 import { useUi } from '@/store/uiStore';
 import { Logo } from './Logo';
+import { PageLink } from './PageLink';
 import { useAtCheckout } from './ShopOnly';
 import styles from './Header.module.css';
 
@@ -16,7 +15,6 @@ export function Header() {
   const stamped = useStamped();
   const count = useBag((state) => countItems(state.lines));
   const openPanel = useUi((state) => state.openPanel);
-  const home = usePathname() === '/';
   const checkout = useAtCheckout();
 
   function openMenu() {
@@ -37,19 +35,9 @@ export function Header() {
           Menu
         </button>
       )}
-      <Link
-        className={styles.logo}
-        href="/"
-        aria-label="Karlisle home"
-        data-logo
-        onClick={(event) => {
-          if (!home || event.metaKey || event.ctrlKey) return;
-          event.preventDefault();
-          scrollTo({ top: 0 });
-        }}
-      >
+      <PageLink className={styles.logo} href="/" aria-label="Karlisle home" data-logo>
         <Logo stamped={stamped} />
-      </Link>
+      </PageLink>
       {!checkout && (
         <button type="button" className={`${styles.word} draw`} aria-haspopup="dialog" onClick={() => openPanel('bag')}>
           Bag <span>({count})</span>

@@ -1,10 +1,10 @@
 import Image from 'next/image';
-import Link from 'next/link';
 import { perfumes } from '@/data/perfumes';
 import { GIFT_PRICE } from '@/data/products';
 import logo from '@/images/karlisle-white.svg';
 import { formatPrice } from '@/lib/money';
 import { pages } from './links';
+import { PageLink } from './PageLink';
 import styles from './Footer.module.css';
 
 const ABOUT = 'Karlisle is a concept store made for a portfolio. Nothing here is for sale.';
@@ -26,9 +26,9 @@ export function Footer() {
           <ul>
             {perfumes.map(({ slug, name }) => (
               <li key={slug}>
-                <Link className="draw" href={`/perfumes/${slug}`}>
+                <PageLink className="draw" href={`/perfumes/${slug}`}>
                   {name}
-                </Link>
+                </PageLink>
               </li>
             ))}
           </ul>
@@ -38,9 +38,9 @@ export function Footer() {
           <ul>
             {pages.map(({ href, name }) => (
               <li key={href}>
-                <Link className="draw" href={href}>
+                <PageLink className="draw" href={href}>
                   {name}
-                </Link>
+                </PageLink>
               </li>
             ))}
           </ul>

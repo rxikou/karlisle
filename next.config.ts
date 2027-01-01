@@ -5,7 +5,9 @@ const nextConfig: NextConfig = {
     // The photos have soft shadows on plain paper. Lower qualities show bands and blocks there.
     qualities: [90],
   },
-  // Files in "public" are checked again on every visit by default. A film has about 50 of them
+  // Nobody should end at "not found" by shortening an address. The six perfumes are on the home page
+  redirects: async () => [{ source: "/perfumes", destination: "/", permanent: false }],
+  // Files in "public" are checked again on every visit by default. A film has about 100 of them
   headers: async () => [
     {
       source: "/film/:path*",

@@ -31,6 +31,8 @@ export interface Story {
   sources: readonly { name: string; href: string }[];
 }
 
+export const JOURNAL_INTRO = 'Each perfume starts from a place or a plant in the Philippines.';
+
 /** The facts come from the sources listed with each story. */
 export const stories: readonly Story[] = [
   {

@@ -1,35 +1,15 @@
-/* Headings stand in the left five columns and the text in the next six, like the two halves of the home page */
-.head,
+/* Headings stand in the left five columns and the text in the next six */
 .part {
   display: grid;
   grid-template-columns: repeat(12, 1fr);
   column-gap: var(--gap);
-  align-items: last baseline;
+  align-items: start;
   padding: 0 var(--g);
-}
-
-.head {
-  padding-top: clamp(130px, 11vw, 200px);
-  padding-bottom: clamp(32px, 3.6vw, 60px);
-}
-
-.head h1 {
-  grid-column: 1 / 8;
-  font-size: clamp(42px, 4.35vw, 84px);
-  letter-spacing: -0.035em;
-  line-height: 1;
-  text-wrap: balance;
-}
-
-.head p {
-  grid-column: 8 / 13;
-  max-width: 34ch;
-  font-size: 19px;
-  text-wrap: pretty;
 }
 
 .cover {
-  padding: 0 var(--g);
+  margin: 0 var(--g);
+  overflow: clip;
 }
 
 .cover img {
@@ -40,7 +20,6 @@
 }
 
 .part {
-  align-items: start;
   row-gap: clamp(30px, 3vw, 48px);
   padding-top: clamp(60px, 5.6vw, 100px);
 }
@@ -70,10 +49,6 @@
 
 .sources li + li {
   margin-top: 8px;
-}
-
-.sources a {
-  text-underline-offset: 4px;
 }
 
 .numbers {
@@ -159,7 +134,15 @@
   padding: calc(var(--room) * 1.2) var(--g) 0;
 }
 
-.more > div {
+.heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px 24px;
+}
+
+.cards {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: var(--gap);
@@ -167,20 +150,6 @@
 }
 
 @media (max-width: 900px) {
-  .head {
-    display: block;
-    padding-top: 92px;
-    padding-bottom: 26px;
-  }
-
-  .head h1 {
-    font-size: min(11vw, 64px);
-  }
-
-  .head p {
-    margin-top: 16px;
-  }
-
   .cover img {
     height: auto;
     aspect-ratio: 4 / 5;
@@ -249,8 +218,30 @@
     padding-top: 110px;
   }
 
-  .more > div {
+  .cards {
     grid-template-columns: minmax(0, 1fr);
     gap: 22px;
+  }
+}
+
+/* The photo moves a little slower than the page */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .cover {
+      view-timeline: --cover block 0px;
+    }
+
+    @keyframes slower {
+      to {
+        translate: 0 46px;
+      }
+    }
+
+    .cover img {
+      animation: slower linear both;
+      animation-timeline: --cover;
+      animation-range: exit-crossing 0% exit-crossing 100%;
+      will-change: translate;
+    }
   }
 }

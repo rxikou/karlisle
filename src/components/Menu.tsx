@@ -1,7 +1,6 @@
 'use client';
 
 import Image from 'next/image';
-import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import { findPerfume, perfumes } from '@/data/perfumes';
 import { bottles } from '@/data/pictures';
@@ -10,6 +9,7 @@ import { useUi } from '@/store/uiStore';
 import { BOTTLE_SIZES } from './bottleSizes';
 import { pages } from './links';
 import { Logo } from './Logo';
+import { PageLink } from './PageLink';
 import { Panel } from './Panel';
 import styles from './Menu.module.css';
 
@@ -34,14 +34,14 @@ export function Menu() {
         <ul>
           {perfumes.map(({ slug, name }) => (
             <li key={slug}>
-              <Link
+              <PageLink
                 href={`/perfumes/${slug}`}
                 data-on={slug === current || undefined}
                 onPointerEnter={() => point(slug)}
                 onFocus={() => point(slug)}
               >
                 {name}
-              </Link>
+              </PageLink>
             </li>
           ))}
         </ul>
@@ -55,9 +55,9 @@ export function Menu() {
         <ul>
           {pages.map(({ href, name }) => (
             <li key={href}>
-              <Link className="draw" href={href}>
+              <PageLink className="draw" href={href}>
                 {name}
-              </Link>
+              </PageLink>
             </li>
           ))}
         </ul>
