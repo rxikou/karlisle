@@ -41,7 +41,7 @@ export default async function StoryPage({ params }: PageProps<'/journal/[slug]'>
           />
         </div>
         {story.parts.map((part) => (
-          <section key={part.title} className={styles.part}>
+          <section key={part.title} id={part.labels && 'labels'} className={styles.part}>
             <h2 className="flat" data-reveal="words">
               {part.title}
             </h2>

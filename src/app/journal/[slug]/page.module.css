@@ -24,6 +24,10 @@
   padding-top: clamp(60px, 5.6vw, 100px);
 }
 
+.part[id] {
+  scroll-margin-top: calc(44px - clamp(60px, 5.6vw, 100px));
+}
+
 .part h2 {
   grid-column: 1 / 6;
   font-size: clamp(24px, 2vw, 32px);

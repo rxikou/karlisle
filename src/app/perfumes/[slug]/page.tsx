@@ -89,12 +89,17 @@ export default async function PerfumePage({ params }: PageProps<'/perfumes/[slug
       <Sundial key={slug} slug={slug} />
 
       <section className={`${styles.label} section paper`}>
-        <div className="left" data-reveal="photo">
-          <Image src={gallery.label} alt={`The pattern on the ${name} label`} sizes="(max-width: 900px) 92vw, 57vw" />
+        {/* The same picture twice: scrolling takes the light from one side to the other */}
+        <div className={`${styles.print} left`} data-reveal="photo">
+          <Image src={gallery.print} alt={`The ${name} label up close, printed in two colors on rough paper`} sizes="(max-width: 900px) 92vw, 57vw" />
+          <Image src={gallery.printRight} alt="" sizes="(max-width: 900px) 92vw, 57vw" />
         </div>
         <div className="right flat" data-reveal="words">
           <h2>{label.title}</h2>
           <p>{label.text}</p>
+          <Link className="line" href="/journal/from-a-wave-to-a-bottle-cap#labels">
+            See all six labels
+          </Link>
         </div>
       </section>
 
