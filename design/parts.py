@@ -4,7 +4,7 @@ import os,re
 FINAL=os.path.dirname(os.path.abspath(__file__))+'/../docs/brand/logo/final/'
 P=[('ilocos','Ilocos'),('elemi','Elemi'),('ylang-sunrise','Ylang Sunrise'),('burgos-st','Burgos St.'),('dalayap','Dalayap'),('saresa','Saresa')]
 LINKS=[('story','Story'),('notes','By note'),('journal','Journal'),('set','Sample set')]
-SAY='Karlisle is a concept store made for a portfolio. Nothing here is for sale.'
+SAY='Karlisle is a concept perfume brand. Orders here are a demo, and nothing is charged.'
 path=lambda f: re.search(r' d="([^"]+)"',open(FINAL+f+'.svg',encoding='utf-8').read()).group(1)
 # the wide logo in two pieces, so the name can fade and leave the stamp
 LOGO=f'<span class="lk" aria-hidden="true"><svg class="st" viewBox="0 0 1000 1000"><path d="{path("karlisle-stamp-small")}"/></svg><svg class="nm" viewBox="1856 0 5187 1319"><path transform="translate(1855.9 302.9)" d="{path("karlisle-name")}"/></svg></span>'

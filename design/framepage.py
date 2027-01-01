@@ -20,7 +20,7 @@ links='<li><a href="#story">Story</a></li><li><a href="#notes">By note</a></li><
 names=''.join(f'<li><a href="perfume-{k}.html">{n}</a></li>' for k,n,_ in P)
 shelf='<div class="shelf" id="shelf"><ul>'+''.join(f'<li><a href="perfume-{k}.html"><img src="images/{k}-s.webp" alt="" loading="lazy"><b>{n}</b><span>{d}</span></a></li>' for k,n,d in P)+'</ul></div>'
 big=f'<dialog class="big" aria-label="Menu"><div class="bar"><button class="line" data-shut>Close</button><img src="{L}karlisle-wide.svg" alt="Karlisle"></div><nav class="names" aria-label="Perfumes">'+''.join(f'<a href="perfume-{k}.html" data-p="{k}">{n}</a>' for k,n,_ in P)+'</nav><div class="see" aria-hidden="true">'+''.join(f'<img src="images/{k}.webp" alt="" data-p="{k}" loading="lazy">' for k,_,_ in P)+'</div><nav class="more" aria-label="More">'+re.sub(r'</?li>','',links)+'</nav></dialog>'
-say='Karlisle is a concept store made for a portfolio. Nothing here is for sale.'
+say='Karlisle is a concept perfume brand. Orders here are a demo, and nothing is charged.'
 cols=lambda first: f'<div class="cols"><div class="c1" data-flat>{first}</div><nav class="c2" aria-label="Perfumes" data-flat><h2>Perfumes</h2><ul>{names}</ul></nav><nav class="c3" aria-label="More pages" data-flat><h2>Explore</h2><ul>{links}</ul></nav><div class="c4" data-flat><h2>Good to know</h2><p>Free delivery in the Philippines. Any order can be a gift for ₱250.</p></div></div>'
 foot=f'''<footer class="foot a paper">{cols(f'<img src="{L}karlisle-wide.svg" alt="Karlisle"><p>Six perfumes, one simple bottle.</p>')}<p class="end" data-flat>{say}</p></footer>
 <footer class="foot b"><div class="band"></div>{cols(f'<img src="{L}karlisle-white.svg" alt="Karlisle">')}<p class="end">{say}</p></footer>
