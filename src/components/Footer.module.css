@@ -58,10 +58,22 @@
   max-width: 36ch;
 }
 
-.footer .end {
+.end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px var(--gap);
   padding: clamp(40px, 4vw, 68px) var(--g) calc(30px + var(--bar));
   color: var(--line);
+}
+
+.footer .end p {
   max-width: none;
+}
+
+.end a {
+  color: #fff;
 }
 
 .footer a {

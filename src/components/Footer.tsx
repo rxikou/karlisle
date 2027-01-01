@@ -50,7 +50,19 @@ export function Footer() {
           <p>Free delivery in the Philippines. Any order can be a gift for {formatPrice(GIFT_PRICE)}.</p>
         </div>
       </div>
-      <p className={styles.end}>{ABOUT}</p>
+      <div className={styles.end}>
+        <p>{ABOUT}</p>
+        <p>
+          Want a shop like this?{' '}
+          <a className="line" href="mailto:tech.seanekarl@gmail.com">
+            tech.seanekarl@gmail.com
+          </a>{' '}
+          or{' '}
+          <a className="line" href="https://www.linkedin.com/in/seane-garcia/">
+            LinkedIn
+          </a>
+        </p>
+      </div>
     </footer>
   );
 }
