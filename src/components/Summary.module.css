@@ -1,0 +1,50 @@
+.lines li {
+  display: grid;
+  grid-template-columns: 84px 1fr auto;
+  gap: 16px;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+
+.lines img {
+  width: 84px;
+  height: 96px;
+  object-fit: cover;
+  background: var(--paper);
+}
+
+.lines b {
+  font-weight: 500;
+}
+
+.lines p {
+  margin-top: 2px;
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--grey);
+}
+
+.costs {
+  margin: 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.costs div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 4px 0;
+}
+
+.costs dd {
+  margin: 0;
+}
+
+.costs .total {
+  margin-top: 12px;
+  padding-top: 14px;
+  border-top: 1px solid var(--ink);
+  font-size: 22px;
+  font-weight: 500;
+}

@@ -5,9 +5,10 @@ import localFont from 'next/font/local';
 import { Bag } from '@/components/Bag';
 import { Banner } from '@/components/Banner';
 import { BANNER_SCRIPT } from '@/components/bannerScript';
-import { Footer } from '@/components/Footer';
+import { Footer, QuietFooter } from '@/components/Footer';
 import { Header } from '@/components/Header';
 import { Menu } from '@/components/Menu';
+import { ShopOnly } from '@/components/ShopOnly';
 import { Status } from '@/components/Status';
 import { Waves } from '@/components/Waves';
 
@@ -42,12 +43,16 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
         <a className="skip" href="#main">
           Skip to content
         </a>
-        <Waves />
+        <ShopOnly>
+          <Waves />
+        </ShopOnly>
         <Banner />
         <Header />
         <main id="main">{children}</main>
-        <Footer />
-        <Menu />
+        <ShopOnly instead={<QuietFooter />}>
+          <Footer />
+          <Menu />
+        </ShopOnly>
         <Bag />
         <Status />
       </body>

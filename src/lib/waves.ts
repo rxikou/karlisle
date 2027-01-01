@@ -274,5 +274,6 @@ export function startWaves(canvas: HTMLCanvasElement): () => void {
     watch.disconnect();
     clearTimeout(timer);
     cancelAnimationFrame(frame);
+    delete root.dataset.waves; // hidden until the next canvas has drawn something
   };
 }

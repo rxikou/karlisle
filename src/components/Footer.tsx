@@ -7,6 +7,11 @@ import { formatPrice } from '@/lib/money';
 import { pages } from './links';
 import styles from './Footer.module.css';
 
+const ABOUT = 'Karlisle is a concept store made for a portfolio. Nothing here is for sale.';
+
+/** One line, for checkout. */
+export const QuietFooter = () => <footer className={styles.quiet}>{ABOUT}</footer>;
+
 /** A band of the carved cap, then black. It lies under the page, and the page uncovers it. */
 export function Footer() {
   return (
@@ -45,7 +50,7 @@ export function Footer() {
           <p>Free delivery in the Philippines. Any order can be a gift for {formatPrice(GIFT_PRICE)}.</p>
         </div>
       </div>
-      <p className={styles.end}>Karlisle is a concept store made for a portfolio. Nothing here is for sale.</p>
+      <p className={styles.end}>{ABOUT}</p>
     </footer>
   );
 }

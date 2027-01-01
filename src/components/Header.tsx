@@ -7,6 +7,7 @@ import { useScrolled, useStamped } from '@/lib/useScrolled';
 import { countItems, useBag } from '@/store/bagStore';
 import { useUi } from '@/store/uiStore';
 import { Logo } from './Logo';
+import { useAtCheckout } from './ShopOnly';
 import styles from './Header.module.css';
 
 export function Header() {
@@ -16,6 +17,7 @@ export function Header() {
   const count = useBag((state) => countItems(state.lines));
   const openPanel = useUi((state) => state.openPanel);
   const home = usePathname() === '/';
+  const checkout = useAtCheckout();
 
   function openMenu() {
     // The menu's logo has to sit exactly on this one, also while the banner is still there
@@ -26,9 +28,15 @@ export function Header() {
 
   return (
     <header ref={header} className={styles.header} data-scrolled={scrolled || undefined}>
-      <button type="button" className={`${styles.word} draw`} aria-haspopup="dialog" onClick={openMenu}>
-        Menu
-      </button>
+      {checkout ? (
+        <button type="button" className={`${styles.word} draw`} aria-haspopup="dialog" onClick={() => openPanel('bag')}>
+          Back to bag
+        </button>
+      ) : (
+        <button type="button" className={`${styles.word} draw`} aria-haspopup="dialog" onClick={openMenu}>
+          Menu
+        </button>
+      )}
       <Link
         className={styles.logo}
         href="/"
@@ -42,9 +50,11 @@ export function Header() {
       >
         <Logo stamped={stamped} />
       </Link>
-      <button type="button" className={`${styles.word} draw`} aria-haspopup="dialog" onClick={() => openPanel('bag')}>
-        Bag <span>({count})</span>
-      </button>
+      {!checkout && (
+        <button type="button" className={`${styles.word} draw`} aria-haspopup="dialog" onClick={() => openPanel('bag')}>
+          Bag <span>({count})</span>
+        </button>
+      )}
     </header>
   );
 }

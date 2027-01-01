@@ -5,6 +5,13 @@
   font-size: 18px;
 }
 
+.quiet {
+  padding: 22px var(--g);
+  border-top: 1px solid var(--line);
+  font-size: 16px;
+  color: var(--grey);
+}
+
 .band {
   height: clamp(120px, 13vw, 220px);
   background: url('../images/textures/cap-band.webp') 50% 50% / cover;

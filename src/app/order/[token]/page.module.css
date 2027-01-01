@@ -1,0 +1,102 @@
+.order {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: var(--gap);
+  row-gap: var(--room);
+  padding: calc(var(--hh) + 34px) var(--g) 0;
+}
+
+.say {
+  grid-column: 1 / 6;
+  align-self: center;
+}
+
+.say h1 {
+  font-size: clamp(42px, 4.35vw, 84px);
+  letter-spacing: -0.035em;
+  line-height: 1;
+}
+
+.say p {
+  margin-top: 20px;
+  max-width: 38ch;
+  font-size: 19px;
+  text-wrap: pretty;
+}
+
+.say .number {
+  font-size: 17px;
+  color: var(--grey);
+}
+
+.say :global(.btn) {
+  margin-top: 28px;
+}
+
+.picture {
+  grid-column: 6 / 13;
+}
+
+.picture > img {
+  width: 100%;
+  height: auto;
+  max-height: 70svh;
+  object-fit: cover;
+}
+
+.picture > .box {
+  max-height: none;
+  --melt: linear-gradient(90deg, #0000, #000 9%, #000 80%, #0000 99%),
+    linear-gradient(#0000, #000 4%, #000 94%, #0000);
+  -webkit-mask: var(--melt);
+  -webkit-mask-composite: source-in;
+  mask: var(--melt);
+  mask-composite: intersect;
+}
+
+.list {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  align-items: start;
+}
+
+.list h2 {
+  grid-column: 1 / 6;
+  font-size: clamp(24px, 1.7vw, 30px);
+  line-height: 1.2;
+}
+
+.list > div {
+  grid-column: 6 / 13;
+}
+
+@media (max-width: 900px) {
+  .order {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    padding-top: calc(var(--hh) + 18px);
+  }
+
+  .say {
+    align-self: start;
+  }
+
+  .say p {
+    margin-top: 12px;
+    font-size: 17px;
+  }
+
+  .picture {
+    margin: 0 calc(var(--g) * -1);
+  }
+
+  .list {
+    display: block;
+  }
+
+  .list h2 {
+    margin-bottom: 16px;
+  }
+}

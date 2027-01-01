@@ -19,7 +19,7 @@
   visibility: hidden;
 }
 
-:global(html[data-banner='closed']) .banner {
+:global(html[data-banner='closed']) .banner:not(.demo) {
   display: none;
 }
 
@@ -52,5 +52,12 @@
 
   .close {
     right: 6px;
+  }
+
+  .demo {
+    height: auto;
+    min-height: 40px;
+    padding: 8px var(--g);
+    font-size: 15px;
   }
 }
