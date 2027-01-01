@@ -32,6 +32,7 @@ Everything that makes the logo and pictures. The finished files are in `docs/bra
 | `buypages.py` | The mockups of the sample set, checkout and order page, `docs/mockup/home/sample-set.html`, `checkout.html` and `order.html`. The bag in them is `buy-bag.js` |
 | `notesfilm.py` | The sundial films on the perfume pages, one picture of 2688 by 1408 for every 7.5 minutes. About 10 minutes per perfume, with Blender's Python: `python notesfilm.py 160 32 elemi`, then `python siteimages.py film`, which only converts pictures that are new. To draw a film again, delete its pictures in `build/film/hd` first |
 | `siteimages.py` | The pictures of the real website, in `src/images`. Run it after new renders: `python siteimages.py` |
+| `readme.html` | The pictures of the README and the cover for shared links, in `docs/readme`. The sundial film there is a recording of the Ilocos page |
 | `layouts.py` | The layout proposals A to F and the page that compares them, `docs/mockup/home/layouts.html` |
 
 `docs/brand/index.html` is written by `brandpage.py`; change the text there.
