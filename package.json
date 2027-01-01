@@ -28,8 +28,5 @@
     "eslint-config-next": "^16.5.3",
     "tsx": "^4.23.15",
     "typescript": "^5"
-  },
-  "prisma": {
-    "seed": "tsx prisma/seed.ts"
   }
 }

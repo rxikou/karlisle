@@ -217,7 +217,7 @@ Next.js docs bundled in this repo come first, as `AGENTS.md` requires.
 6. **Order pages need a private link** and are hidden from search engines.
 7. **Name, email and address are checked but never saved.** This is a demo, so there is no reason to keep them.
 
-**Data:** `shop_orders` (token, key, status, total, gift, message, date) and `shop_order_items` (product, name, price, quantity). The old shop's tables (`Product` with 8 rows, `Order` and `OrderItem`, both empty) are still there but nothing uses them. Removing them deletes data, so it needs your go-ahead.
+**Data:** `shop_orders` (token, key, status, total, gift, message, date) and `shop_order_items` (product, name, price, quantity). The old shop's tables were removed on 2027-01-01.
 
 ## 7. Quality targets
 
