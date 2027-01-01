@@ -29,6 +29,8 @@ Everything that makes the logo and pictures. The finished files are in `docs/bra
 | `perfumepage.py` | The six perfume pages, `docs/mockup/home/perfume-*.html`. It also runs `layouts.py` |
 | `motion.py` | The chosen scroll effects, put into the home page by `layouts.py`. Styles are in `docs/mockup/home/motion.css`, behaviour in `motion.js` |
 | `scrollpage.py` | The page they were chosen from, `home-scroll.html`. Kept to look back at; it no longer runs |
+| `buypages.py` | The mockups of the sample set, checkout and order page, `docs/mockup/home/sample-set.html`, `checkout.html` and `order.html`. The bag in them is `buy-bag.js` |
+| `notesfilm.py` | The sundial films on the perfume pages, one picture for every 15 minutes. About 4 minutes per perfume, with Blender's Python: `python notesfilm.py 90 44 elemi`, then `python siteimages.py film`. Ilocos is called `sundial`. The hours must match `src/data/hours.ts` |
 | `siteimages.py` | The pictures of the real website, in `src/images`. Run it after new renders: `python siteimages.py` |
 | `layouts.py` | The layout proposals A to F and the page that compares them, `docs/mockup/home/layouts.html` |
 

@@ -21,7 +21,7 @@ Karlisle is an original perfume brand with six perfumes in one simple glass bott
 | Shop size | Focused shop: browse, buy with a test payment, see the order. No customer accounts and no admin |
 | Imagery | Still pictures rendered from one bottle design that we own. No live 3D on the site |
 | Motion | The paper is plain until the pointer moves over it. Carved waves then rise slowly and softly under it, stay while it rests and sink back, as on Immersive Garden but fainter. Faint patches also appear by themselves about every 2 seconds, each time somewhere new and away from the pointer. The waves themselves never move. On hover, black buttons turn into the carved cap, slightly lighter than the button, and outline buttons into carved paper. Text buttons and the chosen note stand on a still wave, never a straight line. Menu words get the small wave when pointed at. Everything else only fades |
-| Extras | Build your sample set (six vials, ₱1,450), gift option, journal |
+| Extras | Sample set (one vial of each perfume, ₱1,450), gift option, journal |
 | Way of working | Mock up the key pages, get them approved, then build |
 | Git | Create `staging` from `main`, then work on feature branches |
 
@@ -83,7 +83,9 @@ Not reviewed: Aesop blocked automated visits. Officine Universelle Buly, Perfume
 
 ## 3. Where the project stands today
 
-**Built on 2026-12-31:** the home page, six perfume pages, three stories, the menu, the bag, and pages for "not found" and "something went wrong". The old shop, its photos and its styles are gone from the site; they are still in the git history. The order checks on the server and their tests are kept for phase 4.
+**Built on 2026-12-31:** the home page, six perfume pages, three stories, the menu, the bag, and pages for "not found" and "something went wrong". The old shop, its photos and its styles are gone from the site; they are still in the git history.
+
+**Built on 2027-01-01:** the sundial on each perfume page, the sample set page, the gift message, checkout with a test payment, and the order page.
 
 The lists below describe the old shop, as it was found on 2026-12-26.
 
@@ -122,9 +124,9 @@ The lists below describe the old shop, as it was found on 2026-12-26.
 | `/` | Home page: the six names, the story, the note finder, the journal and the sample set. The menu links to these sections, so they need no pages of their own. Built |
 | `/perfumes/[slug]` | Perfume page. Built |
 | `/journal/[slug]` | Three short stories. Built |
-| `/sample-set` | Choose six vials |
-| `/checkout` | One page: contact, delivery, gift, payment |
-| `/order/[token]` | What was ordered |
+| `/sample-set` | Six vials in a box, one of each. Built |
+| `/checkout` | One page: contact, delivery, gift, payment. Built |
+| `/order/[token]` | What was ordered. Built |
 | `/about-this-project` | The case study, for visitors who might hire us |
 
 The bag is a panel that opens over any page. The banner is one thin line, "Free delivery in the Philippines", and can be closed. The header has only Menu, the logo and Bag; the menu is a full page with the six names, the bottle beside them, and links to Story, By note, Journal and Sample set. When you scroll, the name in the logo fades and its stamp glides to the middle. The footer is a band of the carved cap, then black with the white logo and every link. All four are parts in `src/components`.
@@ -135,16 +137,15 @@ One layout for all six. Pictures on the left, the buying column on the right, wh
 
 1. **Pictures:** two photos of the perfume with what it is made of, wide and from above, and two plain studio photos, in low sun and open. Phones show the portrait photo first. No page has more than two photos with props, so it stays calm.
 2. **Buying column:** name, one line of story, ₱5,900, 50 ml, Add to bag, delivery line, the gift price, and a link to try it in the sample set.
-3. **The notes:** what you smell in the first minutes, the next few hours and into the evening, in plain words. They are not links, because each note is in only one perfume.
+3. **When to wear it, and the notes:** the bottle is a sundial. Scrolling moves the sun, and its shadow points at the hour. It waits at the perfume's own hour with "Put it on now" and the visitor's own time beside it; then the three notes follow as the day goes on. After dark a full moon throws the shadow, twelve hours from the sun. With less motion it is one picture with all the words under it. The hours are in `src/data/hours.ts`.
 4. **The label:** its pattern shown large, with a line on what it stands for.
 5. **Next perfume:** the other five in a row, so nobody reaches a dead end.
 
 ### Sample set
 
-- Six places, already filled with one of each, so buying takes one press.
-- Pressing a place swaps its perfume. The same perfume can be chosen more than once.
-- The vials in the picture change colour with a short fade.
-- ₱1,450 whatever the mix. The chosen six are listed in the bag and on the order.
+- One fixed set: a 2 ml vial of each of the six perfumes, shown in its own open box. Nothing to choose.
+- ₱1,450, one press to buy. The bag and the order say "One of each, 2 ml".
+- The six names and their notes are listed beside the picture and lead to the perfume pages.
 
 ### Gift option
 
@@ -205,11 +206,11 @@ Next.js docs bundled in this repo come first, as `AGENTS.md` requires.
 2. **Money is whole centavos**, never decimals.
 3. **An order is marked paid only by the server**, after the payment step.
 4. **Pressing Pay twice makes one order.**
-5. **The order keeps its own copy** of names, prices, vials and gift message.
+5. **The order keeps its own copy** of names, prices and gift message.
 6. **Order pages need a private link** and are hidden from search engines.
 7. **Name, email and address are checked but never saved.** This is a demo, so there is no reason to keep them.
 
-**Data:** Order (token, status, total, gift message, date) and OrderItem (name, size, price, quantity, chosen vials). The old Product table goes. Removing it deletes data, so it needs your go-ahead when we get there.
+**Data:** `shop_orders` (token, key, status, total, gift, message, date) and `shop_order_items` (product, name, price, quantity). The old shop's tables (`Product` with 8 rows, `Order` and `OrderItem`, both empty) are still there but nothing uses them. Removing them deletes data, so it needs your go-ahead.
 
 ## 7. Quality targets
 
@@ -230,9 +231,9 @@ Checked on every pull request: prices and order rules, a full purchase in a brow
 |---|---|---|
 | **0. Safe ground** | Upgrades, critical fixes, first tests | Done |
 | **1. Brand and home page** | Name, logo, bottle, pictures, home page mockup | Done. Home page approved on 2026-12-31: `docs/mockup/home/home.html` |
-| **2. Key mockups** | **a.** Perfume page and **d.** journal story: built directly in the approved style, waiting for your verdict on the real site. **b.** Sample set and gift message. **c.** Checkout and order page | You approve each one |
-| **3. Real pages** | Shared styles, perfume data, home, perfume pages, journal, bag. Old brands and photos removed | Built 2026-12-31, waiting for your verdict |
-| **4. Buying** | Bag, sample set, gift, checkout, test payment, order page | A visitor can buy from start to finish, and every rule in section 6 has a passing test |
+| **2. Key mockups** | **a.** Perfume page and **d.** journal story: built directly in the approved style, now on the real site. **b.** Sample set and gift message. **c.** Checkout and order page | Done. Approved 2027-01-01 |
+| **3. Real pages** | Shared styles, perfume data, home, perfume pages, journal, bag. Old brands and photos removed | Built 2026-12-31. Perfume pages approved 2027-01-01. The three stories need changes |
+| **4. Buying** | Bag, sample set, gift, checkout, test payment, order page | Built 2027-01-01, waiting for your verdict. A visitor can buy from start to finish. Left: remove the old tables, and run a purchase in a browser on every pull request |
 | **5. Polish** | Speed, phones, accessibility, sharing pictures, not-found page | All section 7 targets are met |
 | **6. Launch** | Online, `/about-this-project`, README with pictures | A link you can send to a client |
 
@@ -255,10 +256,12 @@ Checked on every pull request: prices and order rules, a full purchase in a brow
 
 ## 10. Needed from you
 
-1. Your verdict on the perfume pages and the three stories.
-2. A pull request from `feat/karlisle-site`. `staging` is only on this computer, so it has to go to GitHub first.
-3. How clients should contact you, for the case study page.
-4. A look at the site on your own phone in phase 5.
+1. What to change in the three stories.
+2. Your verdict on the sundial films of the five new perfumes, and on the real checkout.
+3. Your go-ahead to remove the old shop's tables.
+4. A pull request from `feat/karlisle-site`. `staging` is only on this computer, so it has to go to GitHub first.
+5. How clients should contact you, for the case study page.
+6. A look at the site on your own phone in phase 5.
 5. A go-ahead before the old Product table is removed, in phase 4.
 
 ## 11. Later, only if a client wants it for real
