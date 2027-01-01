@@ -4,7 +4,7 @@
 
 **A perfume shop for a brand that does not exist.** The name, the logo, the bottle, the photos and the website were all made for this project, to show what a small shop can feel like. Nothing here is for sale.
 
-**[Visit the shop](https://karlisle.vercel.app)** · [See the brand standard](https://rxikou.github.io/karlisle/docs/brand/) · [Read the plan](docs/BLUEPRINT.md)
+**[Visit the shop](https://karlisle.vercel.app)** · [See the brand standard](https://rxikou.github.io/karlisle/docs/brand/) · [Read the plan](docs/BLUEPRINT.md) · [Get in touch](#want-a-shop-like-this)
 
 ## The idea: one wave, everywhere
 
@@ -47,6 +47,12 @@ Every purchase step also works with the keyboard alone, and people who ask their
 - **Names, prices, notes and stories** are in one folder, [`src/data`](src/data)
 - **Payment** is one small file, [`payment.ts`](src/lib/payment.ts). A real provider can take its place
 - **Pictures** are drawn from one 3D bottle, so a new label or color does not need a photo shoot
+
+## Want a shop like this?
+
+Tell me what you sell and what your shop needs.
+
+**[tech.seanekarl@gmail.com](mailto:tech.seanekarl@gmail.com)** · [LinkedIn](https://www.linkedin.com/in/seane-garcia/)
 
 ## Under the hood
 
