@@ -2,7 +2,7 @@
 
 Status: home page approved and first real pages built 2026-12-31. Brand chosen 2026-12-30. First written 2026-12-26.
 
-**What changed on 2026-12-30:** the shop has a new brand, Karlisle, which replaces François Grégoire. It is a portfolio piece meant to win clients, so the plan is now a focused shop that can be finished and polished. It is a minimal luxury shop. The live 3D ideas moved to a separate future project in the `modern-3d-ecommerce` folder, outside this repo. The status of phase 0 is in section 3.
+**What changed on 2026-12-30:** the shop has a new brand, Karlisle, which replaces François Grégoire. It is a concept perfume brand with a minimal luxury shop: small, focused and polished. The live 3D ideas moved to a separate future project in the `modern-3d-ecommerce` folder, outside this repo. The status of phase 0 is in section 3.
 
 ## 1. The idea in one paragraph
 
@@ -17,7 +17,7 @@ Karlisle is an original perfume brand with six perfumes in one simple glass bott
 | Bottle | Straight glass cylinder, wide dark metal cap carved with waves, white label |
 | Typography | Jost for everything |
 | Mood | Minimal luxury. Warm white paper on every page, near-black text. White only for the bag |
-| Audience | Shop owners who might hire us. The look, easy buying, phones and speed come first |
+| Audience | People who love perfume, and owners of small shops. The look, easy buying, phones and speed come first |
 | Shop size | Focused shop: browse, buy with a test payment, see the order. No customer accounts and no admin |
 | Imagery | Still pictures rendered from one bottle design that we own. No live 3D on the site |
 | Motion | The paper is plain until the pointer moves over it. Carved waves then rise slowly and softly under it, stay while it rests and sink back, as on Immersive Garden but fainter. Faint patches also appear by themselves about every 2 seconds, each time somewhere new and away from the pointer. The waves themselves never move. On hover, black buttons turn into the carved cap, slightly lighter than the button, and outline buttons into carved paper. Text buttons and the chosen note stand on a still wave, never a straight line. Menu words get the small wave when pointed at. Everything else only fades |
@@ -128,7 +128,7 @@ The lists below describe the old shop, as it was found on 2026-12-26.
 | `/sample-set` | Six vials in a box, one of each. Built |
 | `/checkout` | One page: contact, delivery, gift, payment. Built |
 | `/order/[token]` | What was ordered. Built |
-| `/about-this-project` | The case study, for visitors who might hire us |
+| `/about-this-project` | The story of how Karlisle was made, with a way to get in touch |
 
 The bag is a panel that opens over any page. The banner is one thin line, "Free delivery in the Philippines", and can be closed. The header has only Menu, the logo and Bag; the menu is a full page with the six names, the bottle beside them, and links to Story, By note, Journal and Sample set. The page you are on stands on a small wave in the menu and the footer, and choosing it again goes back to its top. When you scroll, the name in the logo fades and its stamp glides to the middle. The footer is a band of the carved cap, then black with the white logo and every link. All four are parts in `src/components`.
 
@@ -240,23 +240,23 @@ Checked on every pull request: prices and order rules, a full purchase in a brow
 | **1. Brand and home page** | Name, logo, bottle, pictures, home page mockup | Done. Home page approved on 2026-12-31: `docs/mockup/home/home.html` |
 | **2. Key mockups** | **a.** Perfume page and **d.** journal story: built directly in the approved style, now on the real site. **b.** Sample set and gift message. **c.** Checkout and order page | Done. Approved 2027-01-01 |
 | **3. Real pages** | Shared styles, perfume data, home, perfume pages, journal, bag. Old brands and photos removed | Built 2026-12-31. Perfume pages approved 2027-01-01. The three stories need changes |
-| **4. Buying** | Bag, sample set, gift, checkout, test payment, order page | Built 2027-01-01, waiting for your verdict. A visitor can buy from start to finish. Left: remove the old tables, and run a purchase in a browser on every pull request |
+| **4. Buying** | Bag, sample set, gift, checkout, test payment, order page | Built 2027-01-01. A visitor can buy from start to finish. Left: run a purchase in a browser on every pull request |
 | **5. Polish** | Speed, phones, accessibility, sharing pictures, not-found page | All section 7 targets are met |
-| **6. Launch** | Online, `/about-this-project`, README with pictures | A link you can send to a client |
+| **6. Launch** | Online, `/about-this-project`, README with pictures | A link you can send to anyone |
 
-### What the case study must show a client
+### What the story must show
 
-- The problem, the result and one minute of the site being used
+- The idea, the result and one minute of the site being used
 - The brand made from nothing: name, logo, bottle, pictures
 - Measured speed and accessibility scores
-- What can be changed for their shop, and how to get in touch
+- What another shop could take from it, and how to get in touch
 
 ## 9. Risks
 
 | Risk | Response |
 |---|---|
 | Plain looks empty | Strong pictures, large lettering, one clear action per section |
-| Rendered bottles look artificial | Settled in phase 1. The case study says openly that they are renders |
+| Rendered bottles look artificial | Settled in phase 1. The journal says openly that they are made in 3D |
 | A visitor thinks the shop is real | Clear notice in the footer and at checkout, and no personal details kept |
 | The free database is slow to wake | Only checkout needs it, and it shows a progress message |
 | The project never ends | Anything not listed here goes to section 11 |
@@ -266,13 +266,13 @@ Checked on every pull request: prices and order rules, a full purchase in a brow
 1. What to change in the three stories.
 2. A look at the site on your own phone in phase 5.
 
-## 11. Later, only if a client wants it for real
+## 11. Later, if Karlisle opens for real
 
-Not part of this project: accounts, admin, live payments, stock holding, order emails, engraving, reviews and search. Real payments would go through PayMongo (GCash, Maya, QR Ph and cards), where only a verified message from PayMongo marks an order as paid.
+Not part of the concept: accounts, admin, live payments, stock holding, order emails, engraving, reviews and search. Real payments would go through PayMongo (GCash, Maya, QR Ph and cards), where only a verified message from PayMongo marks an order as paid.
 
 ### Running costs, from official pages on 2026-12-26
 
-| Service | Portfolio | Client store |
+| Service | Concept shop | Open shop |
 |---|---|---|
 | Vercel | Hobby, $0. Its [terms](https://vercel.com/legal/terms) allow personal or non-commercial use only | Pro, [$20 a month](https://vercel.com/pricing) |
 | Neon | [Free](https://neon.com/pricing): 1 GB per project, sleeps after 5 minutes | Launch: pay for usage, no minimum |
@@ -281,9 +281,9 @@ Not part of this project: accounts, admin, live payments, stock holding, order e
 
 Domain cost is not included.
 
-### Before a client sells for real in the Philippines
+### Before selling for real in the Philippines
 
-These are the client's responsibility, and they should confirm them with a professional:
+Confirm these with a professional first:
 
 - **FDA:** perfume is handled as a cosmetic. Selling needs a product notification and a License to Operate ([FDA](https://www.fda.gov.ph/?p=3908), [summary](https://ndvlaw.com/how-to-apply-for-a-cosmetic-product-notification-in-the-philippines/?amp=1)).
 - **Internet Transactions Act:** [RA 11967](https://lawphil.net/statutes/repacts/ra2023/ra_11967_2023.html) covers online sellers.
