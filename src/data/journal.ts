@@ -170,7 +170,7 @@ export const stories: readonly Story[] = [
       {
         title: 'Made without a factory',
         text: [
-          'Karlisle is a concept, so none of these bottles exist yet. A small program draws the waves. The bottles, the light and the water are built in 3D and photographed there, the way you would in a studio.',
+          'Every Karlisle bottle starts as a 3D design. A small program draws the waves. The bottles, the light and the water are built in 3D and photographed there, the way you would in a studio.',
         ],
       },
     ],
