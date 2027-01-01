@@ -2,7 +2,7 @@
 
 # Karlisle
 
-**Six perfumes, one wave.**
+**Carved by one wave.**
 
 Karlisle is a concept perfume brand, inspired by my love for perfumes. Its six scents come from places and plants in the Philippines, from tobacco leaf in Ilocos to warm rain on Burgos St. They share one simple glass bottle with a carved black cap. In the shop, that bottle is a sundial, and its shadow points at the best hour to put the perfume on.
 

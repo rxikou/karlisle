@@ -6,7 +6,7 @@ import { SampleSet } from '@/components/home/SampleSet';
 import { Story } from '@/components/home/Story';
 import { share } from '@/lib/share';
 
-export const metadata: Metadata = { openGraph: share('Karlisle: six perfumes, one wave') };
+export const metadata: Metadata = { openGraph: share('Karlisle: carved by one wave') };
 
 export default function Home() {
   return (

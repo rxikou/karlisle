@@ -23,7 +23,7 @@ export function Hero() {
 
   return (
     <section className={`${styles.hero} paper`}>
-      <h1 className="flat">Six perfumes, one wave</h1>
+      <h1 className="flat">Carved by one wave</h1>
       <fieldset>
         <legend className="sr">Choose a perfume to see</legend>
         {perfumes.map(({ slug, name }) => (
