@@ -11,6 +11,11 @@
   overscroll-behavior: contain;
 }
 
+/* The menu covers the whole page, so the veil behind it would only show as a grey flash */
+dialog.menu::backdrop {
+  background: none;
+}
+
 .menu[open] {
   display: grid;
 }
@@ -49,7 +54,7 @@
   font-weight: 500;
   text-decoration: none;
   color: var(--grey);
-  transition: color 0.4s;
+  transition: color 0.25s;
 }
 
 .names a:is(:hover, :focus-visible, [data-on]) {
@@ -70,7 +75,7 @@
   max-width: none;
   transform: translate(-46%, -50%);
   opacity: 0;
-  transition: opacity 0.55s;
+  transition: opacity 0.4s;
 }
 
 .bottles img[data-on] {
@@ -100,39 +105,39 @@
 .names li,
 .more,
 .bottles {
-  transition: opacity 0.6s ease, transform 0.8s var(--calm);
+  transition: opacity 0.35s ease, transform 0.45s var(--calm);
 }
 
 .names li {
-  transition-delay: 60ms;
+  transition-delay: 30ms;
 }
 
 .names li:nth-child(2) {
-  transition-delay: 105ms;
+  transition-delay: 55ms;
 }
 
 .names li:nth-child(3) {
-  transition-delay: 150ms;
+  transition-delay: 80ms;
 }
 
 .names li:nth-child(4) {
-  transition-delay: 195ms;
+  transition-delay: 105ms;
 }
 
 .names li:nth-child(5) {
-  transition-delay: 240ms;
+  transition-delay: 130ms;
 }
 
 .names li:nth-child(6) {
-  transition-delay: 285ms;
+  transition-delay: 155ms;
 }
 
 .bottles {
-  transition-delay: 0.12s;
+  transition-delay: 0.05s;
 }
 
 .more {
-  transition-delay: 0.34s;
+  transition-delay: 0.18s;
 }
 
 @starting-style {

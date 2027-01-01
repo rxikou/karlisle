@@ -6,7 +6,7 @@
   height: 100dvh;
   color: var(--ink);
   opacity: 0;
-  transition: opacity 0.4s ease, overlay 0.4s allow-discrete, display 0.4s allow-discrete;
+  transition: opacity 0.25s ease, overlay 0.25s allow-discrete, display 0.25s allow-discrete;
 }
 
 .panel[open] {
@@ -16,7 +16,7 @@
 .panel::backdrop {
   background: #19161566;
   opacity: 0;
-  transition: opacity 0.4s ease, overlay 0.4s allow-discrete, display 0.4s allow-discrete;
+  transition: opacity 0.25s ease, overlay 0.25s allow-discrete, display 0.25s allow-discrete;
 }
 
 .panel[open]::backdrop {
